@@ -3,6 +3,7 @@ import type { NavigationMenu } from '~/types/brzn'
 
 /** Rodapé (como o do FANZO): logo e redes, colunas de links reais e a barra legal com os créditos. */
 defineProps<{ navigation?: NavigationMenu | null }>()
+const { current: region } = useRegion()
 </script>
 
 <template>
@@ -21,7 +22,7 @@ defineProps<{ navigation?: NavigationMenu | null }>()
           <div v-for="col in [
             { title: 'Esportes', links: navigation.sports },
             { title: 'Competições', links: navigation.competitions },
-            { title: 'Bairros', links: navigation.neighborhoods },
+            { title: `Bairros · ${region?.name ?? ''}`, links: navigation.neighborhoods },
           ]" :key="col.title" class="footer-column">
             <h3 class="footer-column-title">{{ col.title }}</h3>
             <ul class="footer-column-list">

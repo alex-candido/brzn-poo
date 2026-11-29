@@ -7,6 +7,7 @@ import type { SearchResults } from '~/types/brzn'
 const open = defineModel<boolean>('open', { default: false })
 
 const { search } = useSite()
+const { slug: region } = useRegion()
 const query = ref('')
 const debounced = refDebounced(query, 250)
 const results = ref<SearchResults | null>(null)
@@ -17,7 +18,7 @@ const shortcuts = [
 ]
 
 watch(debounced, async (q) => {
-  results.value = q.trim().length >= 2 ? await search(q) : null
+  results.value = q.trim().length >= 2 ? await search(q, region.value) : null
 })
 
 const route = useRoute()
@@ -36,7 +37,7 @@ watch(() => route.fullPath, () => { open.value = false })
         </label>
       </div>
       <div class="search-dialog-body">
-        <p v-if="!results" class="meta">Digite pelo menos 2 letras. Ex.: Fortaleza, Meireles, UFC.</p>
+        <p v-if="!results" class="meta">Digite pelo menos 2 letras. Ex.: Ceará, Meireles, UFC.</p>
         <p v-else-if="results.empty" class="meta">Nada encontrado para "{{ results.query }}".</p>
         <div v-else class="search-dialog-groups">
           <section v-for="group in results.groups" :key="group.title">

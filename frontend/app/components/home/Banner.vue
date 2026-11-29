@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { MapPin } from '@lucide/vue'
+
+const { current } = useRegion()
 </script>
 
 <template>
@@ -10,7 +12,7 @@ import { MapPin } from '@lucide/vue'
     <SharedBrandSymbol class="banner-symbol" />
     <div class="banner-content container-page">
       <div>
-        <p class="eyebrow text-volt-400">Fortaleza · bares que transmitem jogos</p>
+        <p class="eyebrow text-volt-400">{{ current?.label }} · bares que transmitem jogos</p>
         <h1 class="banner-title hero-title">Onde assistir o jogo</h1>
         <p class="banner-text">Escolha o jogo e veja os bares perto de você que vão passar, com telão e som do jogo.</p>
       </div>

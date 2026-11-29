@@ -6,7 +6,7 @@ export function useVenues() {
     return $fetch<VenueSearchResult>('/api/v1/venues', { query: toQuery(query) })
   }
 
-  function fetchOptions(query: Pick<VenueSearchQuery, 'neighborhood' | 'type' | 'amenities'>) {
+  function fetchOptions(query: Pick<VenueSearchQuery, 'region' | 'neighborhood' | 'type' | 'amenities'>) {
     return $fetch<SearchOptions>('/api/v1/search-options', { query: toQuery(query) })
   }
 

@@ -11,8 +11,10 @@ export function useVenueSearch(eventCode?: string) {
   const route = useRoute()
   const router = useRouter()
   const { search } = useVenues()
+  const { slug: region } = useRegion()
 
   const filters = computed<VenueSearchQuery>(() => ({
+    region: region.value,
     neighborhood: str(route.query.neighborhood),
     lat: num(route.query.lat),
     lng: num(route.query.lng),

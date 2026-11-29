@@ -2,7 +2,7 @@
 import { Check, ChevronDown, LocateFixed, MapPin } from '@lucide/vue'
 import type { SearchOptions } from '~/types/brzn'
 
-/** "Perto de": bairros de Fortaleza ou "usar minha localização" (geolocalização do navegador). */
+/** "Perto de": bairros da região ativa ou "usar minha localização" (geolocalização do navegador). */
 const props = defineProps<{ neighborhoods?: SearchOptions['neighborhoods']; label: string }>()
 const emit = defineEmits<{ neighborhood: [slug: string]; device: [lat: number, lng: number] }>()
 const open = ref(false)

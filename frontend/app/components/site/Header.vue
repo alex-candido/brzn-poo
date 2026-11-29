@@ -2,7 +2,7 @@
 import { Menu, Search } from '@lucide/vue'
 import type { NavigationMenu } from '~/types/brzn'
 
-/** Cabeçalho fixo: menu lateral, logo, links, busca global e o CTA para bares. */
+/** Cabeçalho fixo: menu lateral, logo, região ativa, links, busca global e o CTA para bares. */
 defineProps<{ navigation?: NavigationMenu | null }>()
 
 const route = useRoute()
@@ -23,6 +23,7 @@ const links = [
         <Menu class="icon-md" />
       </button>
       <SharedBrandLogo />
+      <SiteRegionPicker />
       <nav class="header-nav">
         <NuxtLink
           v-for="link in links" :key="link.to" :to="link.to"

@@ -1,8 +1,12 @@
+<script setup lang="ts">
+const { current } = useRegion()
+</script>
+
 <template>
   <section class="brzn-bars-page-header">
     <div class="page-header-inner container-page">
       <h1 class="page-title text-ink">Bares e pubs<SharedBrandMark /></h1>
-      <p class="page-header-lead">Busque pela sua região para achar bares que transmitem jogos perto de você.</p>
+      <p class="page-header-lead">Bares que transmitem jogos em {{ current?.label }}. Escolha um bairro ou use sua localização.</p>
     </div>
   </section>
 </template>

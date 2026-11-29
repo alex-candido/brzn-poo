@@ -37,5 +37,3 @@ export const MAP_STYLES = {
 /** Estilo usado pela aplicação. */
 export const BRZN_MAP_STYLE = MAP_STYLES["openfreemap-positron"].url;
 
-/** Centro de Fortaleza (Praça do Ferreira). */
-export const FORTALEZA: [number, number] = [-38.527, -3.7275];

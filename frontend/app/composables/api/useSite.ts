@@ -1,14 +1,18 @@
-import type { NavigationMenu, SearchResults } from '~/types/brzn'
+import type { NavigationMenu, RegionView, SearchResults } from '~/types/brzn'
 
-/** O que todas as páginas usam: menu (lateral e rodapé) e busca global. */
+/** O que todas as páginas usam: regiões atendidas, menu (lateral e rodapé) e busca global. */
 export function useSite() {
-  function fetchNavigation() {
-    return $fetch<NavigationMenu>('/api/v1/navigation')
+  function fetchRegions() {
+    return $fetch<RegionView[]>('/api/v1/regions')
   }
 
-  function search(q: string) {
-    return $fetch<SearchResults>('/api/v1/search', { query: { q } })
+  function fetchNavigation(region?: string) {
+    return $fetch<NavigationMenu>('/api/v1/navigation', { query: { region } })
   }
 
-  return { fetchNavigation, search }
+  function search(q: string, region?: string) {
+    return $fetch<SearchResults>('/api/v1/search', { query: { q, region } })
+  }
+
+  return { fetchRegions, fetchNavigation, search }
 }

@@ -1,8 +1,9 @@
 <script setup lang="ts">
 // Home: banner, "Próximos jogos" (Destaques + dias, como o FANZO), "Como funciona" e o CTA para bares.
+const { current } = useRegion()
 useSeoMeta({
-  title: 'BRZN · Onde assistir o jogo em Fortaleza',
-  description: 'Os jogos da semana e os bares de Fortaleza que vão transmitir cada um.',
+  title: () => `BRZN · Onde assistir o jogo em ${current.value?.label ?? ''}`,
+  description: () => `Os jogos da semana e os bares em ${current.value?.label ?? ''} que vão transmitir cada um.`,
 })
 
 const route = useRoute()

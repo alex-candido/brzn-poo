@@ -11,9 +11,11 @@ export type VenueDetail = Schemas['VenueDetail']
 export type SearchOptions = Schemas['SearchOptions']
 export type SearchResults = Schemas['SearchResults']
 export type NavigationMenu = Schemas['NavigationMenu']
+export type RegionView = Schemas['RegionView']
 
 /** Parâmetros da busca de bares (GET /api/v1/venues). */
 export interface VenueSearchQuery {
+  region?: string
   neighborhood?: string
   lat?: number
   lng?: number

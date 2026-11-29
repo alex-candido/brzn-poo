@@ -1,6 +1,10 @@
 <script setup lang="ts">
+// Região ativa primeiro: menu, rodapé e buscas dependem dela.
+const { slug, loadRegions } = useRegion()
+await loadRegions()
+
 const { fetchNavigation } = useSite()
-const { data: navigation } = await useAsyncData('navigation', fetchNavigation)
+const { data: navigation } = await useAsyncData(() => `navigation:${slug.value}`, () => fetchNavigation(slug.value))
 </script>
 
 <template>

@@ -1,7 +1,7 @@
 <template>
   <SharedHero class="brzn-about-hero">
     <h1 class="page-title">Sobre o BRZN<SharedBrandMark /></h1>
-    <p class="about-hero-lead">O BRZN junta a torcida nos melhores bares de Fortaleza para viver o jogo junto, do apito inicial ao gol no último minuto.</p>
+    <p class="about-hero-lead">O BRZN junta a torcida nos melhores bares da cidade para viver o jogo junto, do apito inicial ao gol no último minuto.</p>
   </SharedHero>
 </template>
 

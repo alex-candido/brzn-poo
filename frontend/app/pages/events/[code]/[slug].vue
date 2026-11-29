@@ -7,7 +7,8 @@ const { data: fixture, error } = await useAsyncData(`fixture:${code}`, () => fet
 if (error.value || !fixture.value) {
   throw createError({ statusCode: 404, statusMessage: 'Jogo não encontrado', fatal: true })
 }
-useSeoMeta({ title: `${fixture.value.displayTitle}: onde assistir em Fortaleza · BRZN` })
+const { current } = useRegion()
+useSeoMeta({ title: () => `${fixture.value?.displayTitle}: onde assistir em ${current.value?.label ?? ''} · BRZN` })
 </script>
 
 <template>

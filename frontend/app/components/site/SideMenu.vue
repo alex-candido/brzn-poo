@@ -3,6 +3,7 @@ import type { NavigationMenu } from '~/types/brzn'
 
 /** Gaveta lateral (como o menu do FANZO): links principais e "Bares por esporte / competição / bairro". */
 defineProps<{ navigation?: NavigationMenu | null }>()
+const { current: region } = useRegion()
 const open = defineModel<boolean>('open', { default: false })
 
 const route = useRoute()
@@ -31,7 +32,7 @@ const mainLinks = [
             v-for="group in [
               { key: 'sports', title: 'Bares por esporte', links: navigation.sports },
               { key: 'competitions', title: 'Bares por competição', links: navigation.competitions },
-              { key: 'neighborhoods', title: 'Bares por bairro', links: navigation.neighborhoods },
+              { key: 'neighborhoods', title: `Bares por bairro · ${region?.name ?? ''}`, links: navigation.neighborhoods },
             ]"
             :key="group.key" :value="group.key" class="side-menu-group"
           >
