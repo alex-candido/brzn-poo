@@ -88,10 +88,10 @@ As duas vêm do Google Fonts, carregadas no layout.
 
 | Peça | Descrição |
 |---|---|
-| **Símbolo** | um pino de mapa limão com uma bola (pentágono e raios) num círculo verde-campo: "onde" + "o jogo" |
+| **Símbolo** | **"Arquibancada"**: o estádio visto de cima, com dois anéis de arquibancada em volta do gramado, inclinado (-12°) para dar movimento. É abstrato, em uma cor (`currentColor`): limão sobre o escuro e verde-campo sobre o claro. Mixin `+symbol(cls)` e o arquivo `assets/images/brzn-symbol.svg` |
 | **Wordmark** | `BRZN` em Barlow Condensed ExtraBold Itálico |
 | **Selo** (`+brandMark`) | duas barras inclinadas em limão (velocidade), ao lado dos títulos grandes |
-| **Favicon** | o símbolo, em `static/favicon.svg` |
+| **Ícone de app / favicon** | o símbolo em limão sobre um quadrado arredondado verde-campo (`assets/images/favicon.svg`) |
 
 ## 5. Ícones
 **Lucide**, com o mesmo traço fino e monocromático dos ícones do FANZO. Uso: `+icon('map-pin', 'h-4 w-4')`.

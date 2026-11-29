@@ -14,37 +14,19 @@ block content
 
   div(class="container-page space-y-10 py-10")
     section(class="panel")
-      h2(class="section-title") Marca
+      h2(class="section-title") Marca · Arquibancada
       div(class="mt-6 grid gap-4 sm:grid-cols-3")
         div(class="flex h-32 items-center justify-center rounded-2xl bg-pitch-900")
           +logo('light')
         div(class="flex h-32 items-center justify-center rounded-2xl bg-mist ring-1 ring-line")
           +logo('dark')
-        div(class="flex h-32 items-center justify-center gap-6 rounded-2xl bg-pitch-800 bg-stripes")
-          +symbol('h-16 w-auto')
-          span(class="display text-5xl text-white")
-            | Gol
-            +brandMark
-
-    section(class="panel")
-      h2(class="section-title") Abstract logo · estádio
-      p(class="lead mt-2") Leituras diferentes do tema estádio, em uma cor e inclinadas para dar movimento. As duas primeiras são as favoritas, como referência.
-      div(class="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4")
-        each v in logoVariants
-          div(class="overflow-hidden rounded-2xl ring-1 ring-line")
-            div(class="flex h-40 items-center justify-center gap-3 bg-pitch-900")
-              span(class="text-volt-400")
-                +logoMark(v.key, 'h-14 w-14')
-              span(class="display text-4xl text-white") BRZN
-            div(class="flex h-24 items-center justify-center gap-3 bg-white")
-              span(class="text-pitch-900")
-                +logoMark(v.key, 'h-10 w-10')
-              span(class="display text-4xl text-pitch-900") BRZN
-              span(class="ml-6 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-volt-400 text-pitch-900")
-                +logoMark(v.key, 'h-6 w-6')
-            div(class="flex items-center justify-between bg-mist px-4 py-3")
-              span(class="card-title")= v.name
-              span(class="text-xs text-muted")= v.idea
+        div(class="flex h-32 items-center justify-center gap-4 rounded-2xl bg-pitch-800 bg-stripes")
+          span(class="inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-volt-400 text-pitch-900")
+            +symbol('h-10 w-10')
+          span(class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-pitch-900 text-volt-400 ring-1 ring-white/10")
+            +symbol('h-6 w-6')
+          span(class="text-volt-400")
+            +symbol('h-5 w-5')
 
     section(class="panel")
       h2(class="section-title") Cores

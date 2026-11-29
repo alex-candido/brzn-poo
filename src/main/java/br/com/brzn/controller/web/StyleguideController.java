@@ -26,18 +26,6 @@ public class StyleguideController {
 			Map.of("name", "muted", "hex", "#6b756e", "cls", "bg-muted"),
 			Map.of("name", "live", "hex", "#ff3b30", "cls", "bg-live"));
 
-	private static final List<Map<String, String>> LOGO_VARIANTS = List.of(
-			Map.of("key", "arquibancada", "name", "2 · Arquibancada", "idea", "favorita (referência)"),
-			Map.of("key", "perspectiva", "name", "6 · Perspectiva", "idea", "favorita (referência)"),
-			Map.of("key", "fachada", "name", "15 · Fachada", "idea", "a cobertura e os arcos de entrada"),
-			Map.of("key", "refletor", "name", "16 · Refletor", "idea", "a torre de luz do estádio"),
-			Map.of("key", "planta", "name", "17 · Planta", "idea", "o campo visto de cima"),
-			Map.of("key", "degraus", "name", "18 · Degraus", "idea", "o corte da arquibancada"),
-			Map.of("key", "ola", "name", "19 · Ola", "idea", "a onda da torcida"),
-			Map.of("key", "tunel", "name", "20 · Túnel", "idea", "a entrada em campo, com a luz do gramado"),
-			Map.of("key", "coliseu", "name", "21 · Coliseu", "idea", "o estádio visto de lado"),
-			Map.of("key", "cobertura", "name", "22 · Cobertura", "idea", "o teto moderno sobre o gramado"));
-
 	private final EventService eventService;
 
 	public StyleguideController(EventService eventService) {
@@ -49,7 +37,6 @@ public class StyleguideController {
 		EventPanel panel = eventService.panel("futebol", "today");
 		model.addAttribute("nav", "");
 		model.addAttribute("swatches", SWATCHES);
-		model.addAttribute("logoVariants", LOGO_VARIANTS);
 		model.addAttribute("days", panel.days());
 		model.addAttribute("sample", panel.groups().isEmpty() ? null : panel.groups().getFirst().events().getFirst());
 		return "pages/styleguide";
