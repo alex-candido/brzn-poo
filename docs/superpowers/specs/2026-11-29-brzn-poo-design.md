@@ -1,295 +1,164 @@
 # BRZN POO: design
 
-**Data:** 2026-11-29 · **Status:** aprovado (pelo desenvolvedor em 2026-11-29) · **Projeto:** `projects/brzn-poo`
+**Data:** 2026-11-29 · **Versão:** 2 · **Status:** aprovado (pelo desenvolvedor em 2026-11-29) · **Projeto:** `projects/brzn-poo`
+
+> **v2:** o modelo passou a ser exatamente o do `brzn`, com Postgres + PostGIS + Flyway. As hierarquias inventadas da v1 (`Match`/`Fight`/`Race`, `Bar`/`SportsBar`/`Restaurant`, `Address`/`GeoPoint`, `SearchOrigin`) foram descartadas. Os critérios de POO do trabalho ficam para uma **fase 2**, resolvidos com os padrões que o `brzn` já usa e sem quebrar o modelo.
 
 ## 1. Intenção
 
 Trabalho final da disciplina **SMD0017 · Programação Orientada a Objetos**. É uma versão simplificada do BRZN (`projects/brzn`), a plataforma que conecta torcedores a bares que transmitem jogos ao vivo.
 
-O projeto existe para **tirar a nota máxima nos critérios de POO** do enunciado, num domínio real. Ele não reproduz o produto inteiro. Cada critério precisa ser cumprido de forma **genuína**: a herança e as interfaces têm que ser usadas de modo polimórfico para resolver algo do domínio.
+**Fase 1 (este design):** construir o produto simplificado seguindo à risca o padrão de desenvolvimento do `brzn`: as mesmas entidades, convenções, stack e organização.
+
+**Fase 2 (depois):** cobrir os critérios de POO do enunciado (heranças, interfaces, polimorfismo, static, associações, diagrama e manual) usando os padrões do próprio `brzn` (classes base em `model/support`, `Archivable`, hierarquia de exceções, adaptadores como o `SportsDataProvider`), **sem criar entidades artificiais**.
 
 A equipe entrega este projeto completo, e depois reimplementa por conta própria, como foi combinado com o professor.
-
-### Critérios de avaliação (enunciado)
-
-| Item | Pontos | Exigência |
-|---|---|---|
-| a | 2,0 | ≥ 7 classes |
-| b | 2,0 | ≥ 3 heranças genuínas (subclasses usadas pela generalização) |
-| c | 1,5 | ≥ 5 associações, incluindo ao menos 1 associação simples, 1 dependência, 1 agregação e 1 composição |
-| d | 1,5 | 2 classes abstratas ou interfaces que abstraiam uma funcionalidade |
-| e | 1,5 | ≥ 3 chamadas polimórficas |
-| f | 1,5 | `public`, `protected` e `private` |
-| g | 1,0 | ≥ 1 atributo estático e ≥ 1 método estático (o `main` não conta) |
-| h | 1,0 | O diagrama de classes representa o código entregue |
-| i | 1,0 | Manual de instruções claro e objetivo |
-
-Entrega no SOLAR: um arquivo da equipe (nome, matrícula, papel e quem fez o quê), o diagrama de classes, o código-fonte e o manual.
 
 ## 2. Objetivos, não objetivos e antiobjetivos
 
 **Objetivos**
-- Ser um monolito Spring Boot que sobe com um único comando (`docker compose up --build`), com todo o ambiente em Docker, e tem páginas navegáveis no estilo do BRZN e do FANZO.
-- Cumprir todos os critérios de a a i, com um mapeamento explícito de "critério → arquivo".
-- Seguir os nomes e as convenções do `brzn` (`backend/CLAUDE.md`).
+- Ser um monolito Spring Boot com páginas Pug no estilo do BRZN e do FANZO, rodando inteiro em Docker com `docker compose up --build`.
+- Usar as mesmas entidades, tabelas e convenções do `brzn`.
 
 **Não objetivos**
-- Login e contas, área do cliente (`/app`), área admin (`/admin`) e moderação de locais.
-- Sync com provedor esportivo, curadoria de eventos e canais de TV.
-- Postgres/PostGIS, Flyway e Testcontainers.
-- Geocoding externo (ViaCEP/Nominatim), avaliações, reservas, fotos e planos.
+- Contas e login, permissões, moderação de contas, `OrganizationMember`, área do cliente (`/app`) e área admin (`/admin`).
+- Sync com a API-Sports (`TrackedCompetition`, `SyncRun`, `client/`), curadoria (`EventCuration`) e geocoding (ViaCEP/Nominatim).
 
-**Antiobjetivos** (o que faria o projeto falhar, mesmo que funcione)
-- Herança ou interface "decorativa", sem nenhum código que use o tipo base.
-- Um diagrama que não bate com o código.
-- Um manual que exija mais do que Docker + um comando, ou que dependa de internet ou de serviço externo para a demonstração (os CDNs de front são a única exceção aceita, ver §9).
-- POO escondida pelo framework, ou seja, critérios que só existem graças a anotações do Spring.
+**Antiobjetivos**
+- Entidades que não representam um conceito real (subclasses por esporte ou por tipo de local).
+- Divergir do `brzn` em nome, tabela, coluna ou convenção sem um motivo registrado.
 
-## 3. Abordagens consideradas
+## 3. Stack (igual ao `brzn`, sem as partes de fora do recorte)
 
-| Abordagem | Prós | Contras | Decisão |
-|---|---|---|---|
-| Java puro em linha de comando, com dados em memória | Diagrama limpo e manual trivial | Fica longe do BRZN, e a equipe queria Spring | Descartada |
-| **Monolito Spring Boot com telas renderizadas no servidor** | Um projeto e um comando. Reaproveita a stack e os nomes do `brzn`. Telas navegáveis | Exige cuidado para a POO não ficar escondida pelo framework | **Escolhida** |
-| Spring Boot (API) + Nuxt separado | Mesma stack de front do `brzn` | Duas aplicações, Node/pnpm, CORS, manual frágil. Front não vale ponto | Descartada |
+| Peça | Versão / artefato |
+|---|---|
+| Java | 25 |
+| Spring Boot | 4.1.2 |
+| Web | `spring-boot-starter-webmvc` |
+| Persistência | `spring-boot-starter-data-jpa`, `hibernate-spatial`, `postgresql` |
+| Migrations | `spring-boot-starter-flyway`, `flyway-database-postgresql` |
+| Validação | `spring-boot-starter-validation` |
+| Documentação | `springdoc-openapi-starter-webmvc-ui` 3.2.0 |
+| Templates | `de.neuland-bfi:spring-pug4j` 3.6.0 |
+| Testes | `spring-boot-starter-webmvc-test`, `spring-boot-starter-data-jpa-test`, `spring-boot-starter-flyway-test` |
+| Banco | `postgis/postgis:16-3.5` (Docker) |
+| Front | Tailwind (Play CDN), HTMX, MapLibre GL JS, Lucide e tiles do OpenFreeMap, todos via CDN com versão fixa |
 
-**Template engine:** Pug (`spring-pug4j`), escolhido pela equipe por ser parecido com o Slim. Thymeleaf e JTE foram considerados; o JTE fica como plano B. A viabilidade do Pug com o Boot 4 foi verificada num teste rápido (ver §8.3).
+## 4. Convenções do `brzn` (seguidas sem adaptação, salvo onde indicado)
 
-## 4. Stack
+- Pacote raiz `br.com.brzn`, por camada: `config/`, `controller/` (`api/`, `web/`, `support/`), `dto/`, `model/` (`support/`), `repository/`, `service/` (`support/`) e `exception/`.
+- Fluxo controller → service → repository. A regra de negócio fica no service. Entidades nunca saem pela API nem chegam ao template: só DTOs `record`.
+- Identificadores (D16): PK `bigint` identity, nunca exposto. `public_id` UUID v7 em `organization` e `venue`. `slug` nos catálogos e nas páginas. `code` de 8 caracteres (Base32 Crockford) no evento.
+- Bases em `model/support`: `BaseEntity` → `TimestampedEntity` (auditing) → `PublicEntity`, e a interface `Archivable`. Copiadas do `brzn`.
+- Schema **só por migration Flyway** (`V{n}__descricao.sql`), com `ddl-auto=validate`. Dados de referência (esportes, comodidades) entram por migration de seed; dados de desenvolvimento entram pelo `config/DevSeeder`.
+- Erros: `BusinessException` (422) / `BusinessException.conflict` (409) / `NotFoundException` (404), com textos em `messages.properties`, `ApiExceptionHandler` devolvendo `ProblemDetail` e páginas de erro em Pug.
+- Swagger com `@Tag` e `@Operation` em pt-BR. Rotas da API com `ApiPaths.API` (`/api/v1`).
+- Código, rotas, parâmetros, tabelas e templates em inglês. Textos de UI e docs em pt-BR.
+- `Instant` no domínio, exibido em `America/Sao_Paulo`. O "agora" vem de um bean `Clock`.
+- Configuração por variáveis de ambiente, com padrões definidos no `docker-compose.yml`.
 
-| Peça | Versão / artefato | Papel |
+**Adaptações registradas:**
+- Os campos de sync (`provider`, `external_id`, `logo_source_url`) e de geocoding (`place.provider`, `provider_place_id`) não existem, porque os dados vêm de seed.
+- As migrations foram renumeradas a partir de `V1`, só com as tabelas do recorte, mas com o mesmo conteúdo das do `brzn`.
+- Os testes de persistência rodam contra um Postgres/PostGIS do compose (serviço `db`, base `brzn_test`), e não por Testcontainers, porque os testes já rodam dentro de um container.
+- O `SchemaAnnotationTest` (annotate) não entra.
+- Os locais do seed já nascem `APPROVED`, porque não há moderação.
+
+## 5. Modelo (o DER do `brzn`, recortado)
+
+| Grupo | Entidades | Base |
 |---|---|---|
-| Java | 25 | Igual ao `brzn` |
-| Spring Boot | 4.1.2 (`spring-boot-starter-parent`) | Igual ao `brzn` |
-| Maven Wrapper | `./mvnw` | Build sem Maven instalado |
-| `spring-boot-starter-webmvc` | — | Controllers de página e de API, Tomcat embutido |
-| `spring-boot-starter-data-jpa` | — | Hibernate e repositories |
-| `spring-boot-starter-validation` | — | `@Valid` nos DTOs de entrada |
-| `com.h2database:h2` | runtime | Banco em memória, com console em `/h2-console` |
-| `springdoc-openapi-starter-webmvc-ui` | 3.2.0 | Swagger UI |
-| `de.neuland-bfi:spring-pug4j` | 3.6.0 | Templates Pug |
-| `spring-boot-starter-webmvc-test`, `spring-boot-starter-data-jpa-test` | test | JUnit 5, AssertJ, MockMvc, `@DataJpaTest` |
-| Tailwind CSS (Play CDN), HTMX, MapLibre GL JS, Lucide | CDN, com versão fixa | Visual, filtros sem recarregar a página, mapa e ícones |
-| OpenFreeMap | URL de tiles | Mapa base gratuito e sem chave |
+| Catálogo esportivo | `Sport`, `Competition`, `Competitor`, `Event` | `Sport` → `BaseEntity`; os demais → `TimestampedEntity` |
+| Operação | `Channel` + junção `event_broadcast` (`Event.channels`, `@ManyToMany`) | `BaseEntity` |
+| Cliente | `Organization`, `Venue`, `Screening` | `Organization` e `Venue` → `PublicEntity` + `Archivable`; `Screening` → `BaseEntity` |
+| Geografia | `Place` (`location` geography Point 4326) | `TimestampedEntity` |
+| Taxonomia | `Amenity` + junção `venue_amenity` (`Venue.amenities`) | `BaseEntity` |
 
-Fica de fora do `brzn`: Security/OAuth2, Flyway, PostGIS/hibernate-spatial, Testcontainers, Datafaker, WireMock, Actuator e RestClient.
-
-## 5. Convenções herdadas do `brzn`
-
-- Pacote raiz `br.com.brzn`, organizado por camada: `config/`, `controller/` (com `controller/support/`), `dto/`, `model/` (com `model/support/`), `repository/`, `service/` (com `service/support/`) e `exception/`. Não se cria pacote vazio nem pacote `util`.
-- Fluxo controller → service → repository. O controller nunca usa repository diretamente. A regra de negócio fica no service.
-- As entidades não saem pela API nem chegam ao template: o controller recebe e devolve DTOs (`record`).
-- Rotas da API com `ApiPaths.API` (`/api/v1`).
-- Identificadores: PK `bigint` interno, que nunca aparece em URL nem em DTO. O local usa `slug` e o evento usa `code` (8 caracteres, Base32 Crockford) mais `slug` decorativo.
-- Erros: `BusinessException("chave")` (422), `BusinessException.conflict("chave")` (409) e `NotFoundException("chave")` (404), com textos em `messages.properties`. O `ApiExceptionHandler` devolve `ProblemDetail`. As páginas mostram uma página de erro em Pug.
-- Swagger: `@Tag` e `@Operation(summary)` em pt-BR.
-- Injeção por construtor. Código, tabelas e endpoints em inglês; páginas, docs e mensagens em pt-BR. Datas como `Instant` no domínio, exibidas em `America/Sao_Paulo`.
-- Dados de desenvolvimento no `config/DevSeeder` (`CommandLineRunner`), idempotente e com dados fixos e legíveis.
-- Testes com nomes que descrevem o comportamento (`shouldSortVenuesByDistance`).
-
-**Adaptações conscientes**, que serão documentadas no README:
-- H2 em vez de Postgres. O schema é gerado pelo JPA (`ddl-auto=create-drop`), sem Flyway. Os testes também rodam em H2.
-- Distância calculada em Java (Haversine), em vez do PostGIS.
-- `Place` deixa de ser uma entidade compartilhada e vira o `Address` embutido no `Venue`.
-- `Sport` vira enum. `Competitor` vira texto (`homeTeam`/`awayTeam`) no `Match`.
-
-## 6. Modelo de domínio
-
-### 6.1 Diagrama conceitual
+Enums: `CompetitorType`, `EventStatus`, `ChannelType`, `VenueType` (BAR, PUB, SPORTS_BAR, RESTAURANT, BREWERY, GYM, OTHER) e `VenueStatus`. Value object: `OpeningPeriod` (JSON em `venue.opening_hours`).
 
 ```mermaid
-classDiagram
-    class BaseEntity { <<abstract>> -Long id }
-    class Competition { -String slug -String name -Sport sport }
-    class Event { <<abstract>> -String code -String slug -Instant startsAt -EventStatus status +getDisplayTitle()* String }
-    class Match { -String homeTeam -String awayTeam }
-    class Fight { -String title -String mainEvent }
-    class Race { -String title -String circuit }
-    class Venue { <<abstract>> -String slug -String name -String description -String phone +describe()* String +distanceTo(GeoPoint) double }
-    class Bar
-    class SportsBar { -int screenCount }
-    class Restaurant { -boolean servesFullMeals }
-    class Address { <<embeddable>> -String street -String number -String neighborhood -String city -String state }
-    class GeoPoint { <<embeddable>> +double EARTH_RADIUS_KM$ -double latitude -double longitude +distanceKm(GeoPoint, GeoPoint)$ double }
-    class Amenity { -String slug -String name }
-    class Screening { -Instant createdAt }
-
-    BaseEntity <|-- Competition
-    BaseEntity <|-- Event
-    BaseEntity <|-- Venue
-    BaseEntity <|-- Amenity
-    BaseEntity <|-- Screening
-    Event <|-- Match
-    Event <|-- Fight
-    Event <|-- Race
-    Venue <|-- Bar
-    Venue <|-- SportsBar
-    Venue <|-- Restaurant
-
-    Event "N" --> "1" Competition : competition
-    Venue "1" *-- "1" Address : address
-    Address "1" *-- "1" GeoPoint : location
-    Venue "N" o-- "N" Amenity : amenities
-    Screening "N" --> "1" Venue : venue
-    Screening "N" --> "1" Event : event
+erDiagram
+    SPORT ||--o{ COMPETITION : "tem"
+    SPORT ||--o{ COMPETITOR : "tem"
+    COMPETITION ||--o{ EVENT : "tem"
+    COMPETITOR ||--o{ EVENT : "mandante / visitante"
+    EVENT ||--o{ EVENT_BROADCAST : "passa em"
+    CHANNEL ||--o{ EVENT_BROADCAST : "transmite"
+    ORGANIZATION ||--o{ VENUE : "possui"
+    PLACE ||--o{ VENUE : "abriga"
+    VENUE ||--o{ VENUE_AMENITY : "oferece"
+    AMENITY ||--o{ VENUE_AMENITY : ""
+    VENUE ||--o{ SCREENING : "catálogo de exibição"
+    EVENT ||--o{ SCREENING : "exibido em"
 ```
 
-Enums: `Sport` (FOOTBALL, MMA, FORMULA_1) e `EventStatus` (SCHEDULED, LIVE, FINISHED, POSTPONED, CANCELLED).
+As colunas, restrições e índices são os das migrations V4–V10 e V12 do `brzn`, menos os campos de sync e geocoding. O seed de `sport` (futebol, mma, f1, basquete) e o de `amenity` (as 10 comodidades da V7 do `brzn`) são migrations.
 
-### 6.2 Entidades
+**Regras de domínio** (do `brzn`):
+- Um `Event` tem `title` **ou** mandante + visitante. O título de exibição é `title`, ou `"{home.name} x {away.name}"`.
+- Só aparecem ao público os locais `APPROVED` e não arquivados (`Venue.isPublic()`).
+- Só é possível adicionar ao catálogo um evento que ainda não começou (RN23). O mesmo evento não entra duas vezes no catálogo de um local.
 
-| Entidade | Pacote | Notas |
-|---|---|---|
-| `BaseEntity` | `model/support` | `@MappedSuperclass` abstrata: `private Long id` (identity), `equals`/`hashCode` por id, seguro com proxies |
-| `Competition` | `model` | `slug`, `name`, `sport` |
-| `Event` | `model` | Abstrata, `@Inheritance(SINGLE_TABLE)` com discriminador `type`. Campos: `code` (gerado), `slug`, `competition` (N:1), `startsAt`, `status`. Métodos abstratos `getDisplayTitle()` e `getExpectedDuration()`. Métodos concretos `hasStarted(Instant now)` e `hasEnded(Instant now)` (`startsAt + getExpectedDuration()`) |
-| `Match` / `Fight` / `Race` | `model` | Títulos: "Fortaleza x Ceará" · "UFC 320: Pereira x Ankalaev" · "GP de São Paulo · Interlagos". Duração esperada: 2h · 5h (card inteiro) · 2h |
-| `Venue` | `model` | Abstrata, `@Inheritance(SINGLE_TABLE)` com discriminador `type` (BAR, SPORTS_BAR, RESTAURANT), a mesma coluna do `VenueType` do `brzn`. Campos: `slug`, `name`, `description`, `phone`, `instagram`, `@Embedded address` e `@ManyToMany amenities`. Método abstrato `describe()`. Métodos concretos `distanceTo(GeoPoint)` e `hasAmenity(String slug)`. Construtor `protected` |
-| `Bar` / `SportsBar` / `Restaurant` | `model` | `describe()` próprio, por exemplo "Sports bar com 8 telões" ou "Restaurante com cardápio completo" |
-| `Address` | `model` | `@Embeddable`: `street`, `number`, `neighborhood`, `city`, `state` e `@Embedded location` |
-| `GeoPoint` | `model` | `@Embeddable`: `latitude`, `longitude`. `public static final double EARTH_RADIUS_KM = 6371.0` e `public static double distanceKm(GeoPoint a, GeoPoint b)` (Haversine) |
-| `Amenity` | `model` | `slug`, `name`. Lista fixa do seed: `big_screen` (Telão), `outdoor_screen` (Tela na área externa), `outdoor_area` (Área externa), `wifi` (Wi-Fi), `serves_food` (Serve comida), `pet_friendly` (Pet friendly) |
-| `Screening` | `model` | `venue` (N:1), `event` (N:1), `createdAt`. Unicidade (`venue`, `event`) |
+## 6. Funcionalidades
 
-### 6.3 Código fora do modelo de dados
-
-| Classe | Pacote | Papel |
-|---|---|---|
-| `VenueFilter` (interface) | `service/support` | `boolean matches(Venue venue)`. Padrão Strategy |
-| `AmenityFilter`, `VenueTypeFilter`, `EventFilter` | `service/support` | Implementações. O `EventFilter` recebe o conjunto de ids de locais que têm `Screening` do evento |
-| `VenueFilters` | `service/support` | Fábrica estática: `static List<VenueFilter> from(SearchCriteria criteria, ...)` |
-| `VenueSearchService` | `service` | `search(SearchCriteria)`: carrega os candidatos, aplica `filters.allMatch(f -> f.matches(v))` (dependência de `VenueFilter`), calcula a distância a partir da origem, ordena e monta o `VenueCard` com o próximo jogo |
-| `EventService` | `service` | Painel: eventos por esporte e período, agrupados por competição. Página do jogo por `code` |
-| `ScreeningService` | `service` | Adiciona e remove jogos do catálogo de exibição de um local, aplicando as regras de §7.4 |
-| `PublicCode` | `model/support` | `static generate()` para o `code` do evento, igual ao `brzn` |
-| `Neighborhoods` | `service/support` | Bairros fixos de Fortaleza com o centro em `GeoPoint`, usados no campo de localização |
-| `SearchOrigin` (abstrata) | `service/support` | De onde parte a busca. `getPoint()` e `getLabel()` são abstratos. Subclasses: `NeighborhoodOrigin` ("Aldeota"), `DeviceLocationOrigin` ("Sua localização") e `DefaultOrigin` ("Centro de Fortaleza"). O `VenueSearchService` só conhece `SearchOrigin`. É a **terceira hierarquia genuína** (ver §6.4) |
-
-### 6.4 Mapa dos critérios
-
-| Critério | Onde |
-|---|---|
-| a) ≥ 7 classes | Só o domínio, os services e os filtros já somam mais de 25 classes. DTOs, controllers e config não são necessários para a contagem |
-| b) heranças | Três hierarquias usadas polimorficamente: `Venue` → `Bar`/`SportsBar`/`Restaurant`; `Event` → `Match`/`Fight`/`Race`; `SearchOrigin` → `NeighborhoodOrigin`/`DeviceLocationOrigin`/`DefaultOrigin`. `BaseEntity` → entidades é herança de infraestrutura e **não entra na contagem** |
-| c) associações | Associação simples: `Event` → `Competition`, `Screening` → `Venue`, `Screening` → `Event`. Composição: `Venue` ◆ `Address` ◆ `GeoPoint`. Agregação: `Venue` ◇ `Amenity`. Dependência: `VenueSearchService` ⇢ `VenueFilter` |
-| d) abstratas/interfaces | `Venue`, `Event` e `SearchOrigin` (abstratas) e `VenueFilter` (interface) |
-| e) polimorfismo | `event.getDisplayTitle()` no painel e nos cards; `event.getExpectedDuration()` na regra de "terminou"; `venue.describe()` na busca e na página do local; `filter.matches(venue)` e `origin.getPoint()` na busca |
-| f) modificadores | Campos `private`; construtores JPA e `id` acessível via `protected` nas bases; API `public` |
-| g) static | Atributos: `GeoPoint.EARTH_RADIUS_KM`, mais `PublicCode.ALPHABET` e `PublicCode.RANDOM`. Métodos: `GeoPoint.distanceKm(..)`, `PublicCode.generate()` e `VenueFilters.from(..)`. Há várias opções para o caso de o professor não aceitar uma constante |
-| h) diagrama | `docs/diagrama-classes.md` (Mermaid) + PNG, gerados a partir do código final. Cobre o domínio (`model`), os services e `service/support` (filtros, `SearchOrigin`, `VenueFilters`), incluindo a dependência `VenueSearchService` ⇢ `VenueFilter`. Controllers, DTOs e config ficam de fora para não poluir |
-| i) manual | `README.md` |
-
-## 7. Funcionalidades
-
-### 7.1 Páginas (seguem o BRZN: home = painel de jogos)
+### 6.1 Páginas (a home é o painel de jogos, como no BRZN)
 
 | Rota | Página | Origem no `brzn` |
 |---|---|---|
-Rotas, parâmetros e nomes de template em **inglês**, como manda a constituição do `brzn` (código, tabelas e endpoints em inglês). Só os textos da interface ficam em pt-BR.
+| `/` | **Painel de transmissões:** abas por esporte (`Sport.displayOrder`, só os visíveis e com jogos na janela), filtro Hoje · Amanhã · 5 dias seguintes, jogos agrupados por competição em ordem de horário, card com competição, horário, título, canais e "Ver bares", e a seção "Como funciona" | UC01 / spec 002 |
+| `/events/{code}/{slug}` | **Onde assistir este jogo:** o jogo em destaque, a lista de locais públicos com o jogo no catálogo ordenada por distância, o mapa e os filtros de localização, tipo e comodidades | UC02 |
+| `/venues` | **Locais por região**, sem jogo escolhido, com o próximo jogo de cada um | RF08 |
+| `/venues/{slug}` | **Página do local:** dados, tipo, endereço, mapa, comodidades, horário e programação | UC03 |
 
-| Rota | Página | Origem no `brzn` |
-|---|---|---|
-| `/` | **Painel de transmissões**: abas por esporte (só os que têm jogos na janela), filtro Hoje · Amanhã · próximos 7 dias, jogos agrupados por competição e em ordem de horário, card com competição, horário, título polimórfico e botão "Ver bares", e a seção "Como funciona" | UC01 / spec 002 |
-| `/events/{code}/{slug}` | **Onde assistir este jogo**: o jogo em destaque, a lista de locais que têm esse jogo no catálogo ordenada por distância, o mapa e os filtros de localização, tipo e comodidades | UC02 |
-| `/venues` | **Bares por região**, sem jogo escolhido: a mesma busca, com o card mostrando o próximo jogo de cada local | RF08 |
-| `/venues/{slug}` | **Página do local**: dados, `describe()`, endereço com mapa, comodidades e programação dos próximos jogos | UC03 |
+- Cabeçalho com os links Jogos (`/`) e Bares (`/venues`).
+- Parâmetros: `neighborhood` (lista fixa de bairros de Fortaleza com coordenadas), `lat`/`lng` ("usar minha localização"), `type` e `amenities`. Na home: `sport` (slug) e `day` (`today|tomorrow|YYYY-MM-DD`).
+- Os filtros usam HTMX: a mesma URL, com o cabeçalho `HX-Request`, devolve só o fragmento. `hx-push-url` mantém a URL compartilhável.
+- Sem localização informada, a origem é o centro de Fortaleza.
+- **Distância e ordenação calculadas no PostGIS** (`ST_Distance` sobre `place.location`), como no `brzn`.
+- Componentes como mixins Pug em `templates/components/`.
 
-- Cabeçalho com os links **Jogos** (`/`) e **Bares** (`/venues`).
-- Parâmetros da busca: `?neighborhood=aldeota`, `?lat=..&lng=..` ("usar minha localização", pelo navegador), `?type=SPORTS_BAR` e `?amenities=big_screen,wifi`. Na home: `?sport=FOOTBALL&day=today|tomorrow|YYYY-MM-DD`.
-- Os filtros usam HTMX: a mesma URL, com o cabeçalho `HX-Request`, devolve só o fragmento da lista, e `hx-push-url` mantém a URL compartilhável.
-- Sem localização informada, a origem padrão é o centro de Fortaleza.
-- Os componentes são mixins Pug em `templates/components/`: `venueCard`, `eventCard`, `fixture`, `badge`, `amenityChip` e `map`. O layout fica em `templates/layouts/default.pug`.
-
-### 7.2 API REST (`/api/v1`)
+### 6.2 API REST (`/api/v1`)
 
 | Método e rota | Função |
 |---|---|
-| `GET /api/v1/events?sport=&day=` | Painel de eventos |
-| `GET /api/v1/venues?lat=&lng=&type=&amenities=&event=` | Busca de locais |
+| `GET /api/v1/events?sport=&day=` | Painel |
+| `GET /api/v1/venues?neighborhood=&lat=&lng=&type=&amenities=&event=` | Busca de locais |
 | `GET /api/v1/venues/{slug}` | Página do local |
 | `POST /api/v1/venues/{slug}/screenings` `{ eventCode }` | Adiciona um jogo ao catálogo de exibição |
 | `DELETE /api/v1/venues/{slug}/screenings/{eventCode}` | Remove um jogo do catálogo |
 
-As páginas e a API usam os mesmos services e DTOs.
+Utilitários: `/swagger-ui.html`.
 
-### 7.3 Utilitários
-`/swagger-ui.html` e `/h2-console`.
-
-### 7.4 Regras de negócio (subconjunto do `brzn`)
-- Só é possível adicionar ao catálogo um evento que ainda não começou (RN23). Caso contrário, 422 `screening.event.started`.
-- O mesmo evento não entra duas vezes no catálogo de um local. Caso contrário, 409 `screening.duplicate`.
-- Local ou evento inexistente devolve 404.
-- O painel não mostra eventos `POSTPONED`, `CANCELLED` nem `FINISHED`, nem eventos que já terminaram pelo horário (`hasEnded(now)`). Um evento que já começou e ainda não terminou recebe o selo "Ao vivo".
-- "Terminou" é decidido pelo horário (`startsAt + getExpectedDuration()`), e não pelo status, porque nada atualiza o status sozinho e o seed é relativo ao momento em que a aplicação sobe. O status só serve para excluir `POSTPONED` e `CANCELLED`.
+### 6.3 Regras de exibição
+- O painel esconde eventos `POSTPONED`, `CANCELLED` e `FINISHED`. Um evento `LIVE` recebe o selo "Ao vivo".
+- O "próximo jogo" de um local é o `Screening` com o menor `startsAt` entre os eventos visíveis que ainda não começaram ou estão `LIVE`.
 - Horários exibidos em `America/Sao_Paulo`.
-- O "próximo jogo" de um local é o `Screening` com o menor `startsAt` entre os eventos visíveis que ainda não terminaram.
-- **Filtro de período da home**, como na spec 002 do `brzn`: um botão para Hoje, um para Amanhã e um para cada um dos 5 dias seguintes. Parâmetro `day=today|tomorrow|YYYY-MM-DD`, com padrão `today`. Um dia sem jogos mostra "Nenhum jogo neste dia" e um atalho para o próximo dia que tenha jogos. As abas de esporte consideram a janela inteira de 7 dias. A API `GET /api/v1/events` usa o mesmo contrato.
 
-### 7.5 Dados iniciais (`DevSeeder`)
-- **Competições:** Brasileirão, Copa do Brasil, UFC e Fórmula 1.
-- **Eventos:** cerca de 10, distribuídos entre hoje e os próximos 7 dias, relativos ao momento em que a aplicação sobe, para que a demonstração sempre tenha jogos futuros.
-- **Locais:** cerca de 8 em Fortaleza (Aldeota, Meireles, Benfica, Varjota, Praia de Iracema, Centro), dos três tipos, com comodidades variadas e programações sobrepostas.
+### 6.4 Dados de desenvolvimento (`DevSeeder`)
+Uma organização por grupo de bares, cerca de 8 locais em Fortaleza (Aldeota, Meireles, Varjota, Benfica, Praia de Iracema, Centro), competições (Brasileirão, Copa do Brasil, UFC, Fórmula 1), competidores, cerca de 10 eventos relativos ao momento em que a aplicação sobe, canais (Globo, Premiere, SporTV, Band, Prime Video...) e um catálogo de exibição sobreposto. O seeder é idempotente.
 
-## 8. Estrutura, versionamento e verificações
+## 7. Docker
 
-### 8.1 Pastas
-```
-brzn-poo/
-├── pom.xml, mvnw, .mvn/
-├── Dockerfile, docker-compose.yml, .dockerignore
-├── README.md                 ← manual
-├── EQUIPE.txt                ← equipe e mapeamento critério → arquivo
-├── docs/diagrama-classes.md (+ .png)
-└── src/main/java/br/com/brzn/{config,controller,controller/support,controller/web,dto,exception,model,model/support,repository,service,service/support}
-    src/main/resources/{application.properties,messages.properties,templates/{layouts,components,pages}}
-```
-Os controllers de página ficam em `controller/web/` e os de API em `controller/api/`, seguindo a ideia de subpacote por área do `brzn`.
+- `docker-compose.yml` com os serviços:
+  - `db`: `postgis/postgis:16-3.5`, com healthcheck;
+  - `app`: a imagem final, depende do `db` saudável. Comando do manual: `docker compose up --build`;
+  - `dev`: Maven com o código montado e os templates recarregados;
+  - `test`: Maven rodando `mvn verify` contra o `db`, na base `brzn_test`.
+- Os serviços Maven rodam com o usuário do host (`UID:GID`) e cache do Maven num volume.
+- `Dockerfile` em dois estágios (Maven + JDK 25 → JRE 25).
 
-### 8.2 Versionamento
-Repositório git próprio em `projects/brzn-poo`. Commits na `main` seguindo o padrão do `brzn` (Conventional Commits em pt-BR), com o **número da etapa** entre colchetes, de `[001]` a `[007]`. Exemplo: `feat(model): Venue abstrata com Bar, SportsBar e Restaurant [002]`. Os commits ficam no nome do autor configurado no git, com a linha `Co-Authored-By` do Claude. Tag `v1.0-entrega` no final.
+## 8. Versionamento
+Commits na `main` no padrão do `brzn` (Conventional Commits em pt-BR, com a etapa entre colchetes) e a tag `v1.0-entrega` no fim da fase 2.
 
-Os portões de aprovação do `brzn` (G0–G4) **não valem aqui**. Este projeto segue o fluxo de design → plano → execução, e o plano define os pontos de parada.
+## 9. Fase 2: critérios de POO (a definir depois da fase 1)
+Direções já levantadas, todas usando padrões do `brzn`:
+- **Herança:** `BaseEntity` → `TimestampedEntity` → `PublicEntity`, e a hierarquia de exceções de domínio.
+- **Interfaces:** `Archivable` e um adaptador de dados esportivos (`SportsDataProvider`, com um provedor manual).
+- **Static:** `PublicCode.generate()` e o fator de ponto geográfico do `Place`.
+- **Associações:** as que o modelo já tem (`Venue` → `Place`, `Organization` → `Venue`, `Venue` ↔ `Amenity`, `Screening` → `Venue`/`Event`).
+- **Diagrama de classes, README como manual e `EQUIPE.txt`.**
 
-O `EQUIPE.txt` traz o mapeamento "critério → arquivo", que o Claude preenche, e deixa **em branco** os campos de nome, matrícula, papel e "quem fez o quê", para a equipe preencher. O Claude não inventa autoria.
-
-Etapas:
-1. Setup
-2. Modelo de domínio e seed
-3. Busca
-4. API REST
-5. Telas em Pug
-6. Entregáveis (diagrama, README, EQUIPE.txt)
-7. Revisão dos critérios
-
-### 8.3 Achados do teste do Pug (Boot 4.1.2 + spring-pug4j 3.6.0 + Java 25)
-- A auto-configuração do pug4j não registra o `PugViewResolver`, porque o Boot 4 sempre tem um bean `viewResolver` e a condição `@ConditionalOnMissingBean(name = "viewResolver")` falha. Correção: declarar o `PugViewResolver` em `config/PugConfig`, injetando o `PugEngine` da auto-configuração.
-- Nos templates, `obj.name()` (chamada de método) **repete o valor do primeiro item** dentro de loops. Use sempre o acesso por propriedade (`obj.name`), que funciona com `record` e com getters.
-- Os acentos saem como entidades HTML (`&aacute;`), e o navegador exibe normalmente.
-- Mixins com `include` funcionam como componentes.
-
-### 8.4 Verificações
-- `docker compose run --rm test` (`mvn verify`) verde, com testes de domínio (`getDisplayTitle`, `describe`, Haversine), de busca (filtros, ordenação, próximo jogo), da API (404/409/422) e das páginas (renderizam e contêm os dados esperados).
-- Um checklist final dos critérios a–i contra o código, que também alimenta o `EQUIPE.txt`.
-
-### 8.5 Docker: todo o ambiente roda em containers
-A única exigência na máquina é **Docker com Compose**. Não é preciso JDK nem Maven.
-
-- **`Dockerfile`** em dois estágios:
-  - `build`: `maven:3-eclipse-temurin-25`, com cache das dependências (`dependency:go-offline` antes de copiar o `src`), roda `mvn package`;
-  - `runtime`: `eclipse-temurin:25-jre`, com usuário não root, executa `java -jar app.jar` e expõe a porta 8080.
-- **`docker-compose.yml`** com os serviços:
-  - `app`: a imagem final em `8080:8080`. É o comando do manual: `docker compose up --build`;
-  - `dev`: `maven:3-eclipse-temurin-25` com o código montado (`./:/app`) e o volume `m2` para o cache do Maven. Roda `mvn spring-boot:run` e permite editar templates Pug sem recriar a imagem (cache do Pug desligado nesse perfil);
-  - `test`: o mesmo container do `dev`, rodando `mvn verify`. Uso: `docker compose run --rm test`.
-- O H2 continua em memória, dentro do container `app`, sem serviço de banco separado.
-- O README documenta só os comandos Docker. Rodar sem Docker, com JDK 25 local e `./mvnw`, fica como nota secundária.
-
-## 9. Restrições e riscos
-- **Docker com Compose é obrigatório** na máquina de quem for executar (ver §8.5).
-- **CDNs do front:** sem internet, as páginas funcionam sem estilo e sem mapa. A API e o Swagger continuam funcionando. Fica registrado no README.
-- **spring-pug4j com Boot 4** não é oficialmente documentado. Mitigação: o teste da §8.3 e o JTE como plano B.
-
-## 10. Deixado para quem implementar
-- O visual exato (paleta e tipografia), dentro de uma identidade própria e sem copiar ativos do FANZO.
-- A lista exata de bairros e os dados do seed.
-- A divisão exata dos testes.
+## 10. Achados técnicos (teste do Pug com Boot 4.1.2 e spring-pug4j 3.6.0)
+- O `PugViewResolver` precisa ser declarado manualmente (`config/PugConfig`).
+- Nos templates, use acesso por propriedade (`obj.name`), nunca chamada de método (`obj.name()`), que repete o primeiro valor dentro de loops.
+- Os acentos saem como entidades HTML.

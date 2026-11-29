@@ -1,37 +1,72 @@
+# Ambiente completo do BRZN POO. Uso: docker compose up --build
+name: brzn-poo
+
+x-db-env: &db-env
+  BRZN_DB_USER: brzn
+  BRZN_DB_PASSWORD: brzn
+
+x-maven: &maven
+  image: maven:3-eclipse-temurin-25
+  working_dir: /app
+  user: "${UID:-1000}:${GID:-1000}"
+  volumes:
+    - ./:/app
+    - m2:/var/maven/.m2
+  depends_on:
+    db:
+      condition: service_healthy
+
 services:
-  # Aplicação empacotada (o que o manual usa): docker compose up --build
+  # Postgres + PostGIS, igual ao BRZN
+  db:
+    image: postgis/postgis:16-3.5
+    environment:
+      POSTGRES_DB: brzn
+      POSTGRES_USER: brzn
+      POSTGRES_PASSWORD: brzn
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./docker/db/init-test-db.sql:/docker-entrypoint-initdb.d/init-test-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U brzn -d brzn"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # Aplicação empacotada (o que o manual usa)
   app:
     build: .
+    environment:
+      <<: *db-env
+      BRZN_DB_URL: jdbc:postgresql://db:5432/brzn
     ports:
       - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
 
   # Desenvolvimento: código montado, templates Pug recarregados sem rebuild
   dev:
-    image: maven:3-eclipse-temurin-25
-    working_dir: /app
-    user: "${UID:-1000}:${GID:-1000}"
+    <<: *maven
     environment:
+      <<: *db-env
+      BRZN_DB_URL: jdbc:postgresql://db:5432/brzn
       MAVEN_CONFIG: /var/maven/.m2
       MAVEN_OPTS: -Duser.home=/var/maven
-    volumes:
-      - ./:/app
-      - m2:/var/maven/.m2
     ports:
       - "8080:8080"
     command: mvn -B spring-boot:run -Dspring-boot.run.profiles=dev
 
   # Testes: docker compose run --rm test
   test:
-    image: maven:3-eclipse-temurin-25
-    working_dir: /app
-    user: "${UID:-1000}:${GID:-1000}"
+    <<: *maven
     environment:
+      <<: *db-env
+      BRZN_DB_URL: jdbc:postgresql://db:5432/brzn_test
       MAVEN_CONFIG: /var/maven/.m2
       MAVEN_OPTS: -Duser.home=/var/maven
-    volumes:
-      - ./:/app
-      - m2:/var/maven/.m2
     command: mvn -B verify
 
 volumes:
   m2:
+  db-data:

@@ -1,28 +1,32 @@
 package br.com.brzn.model.support;
 
 import org.hibernate.Hibernate;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
+import jakarta.persistence.EntityListeners;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.MappedSuperclass;
 
 /**
- * Base de toda entidade: PK interno e igualdade (como no BRZN).
+ * Base de toda entidade (equivalente a um concern do Rails, via herança JPA): PK interno e igualdade.
  *
- * <p>O {@code id} é interno e nunca sai da API nem chega aos templates. A igualdade é pelo id e
- * segura com proxies do Hibernate; entidades novas (sem id) só são iguais a si mesmas.
+ * <ul>
+ * <li>O {@code id} é interno e nunca sai da API (D16).</li>
+ * <li>Igualdade pelo id, segura com proxies do Hibernate: duas instâncias são iguais se forem da mesma
+ * classe e tiverem o mesmo id. Entidades novas (sem id) só são iguais a si mesmas.</li>
+ * <li>O {@link AuditingEntityListener} preenche os campos {@code @CreatedDate}/{@code @LastModifiedDate}
+ * das subclasses (Spring Data JPA Auditing).</li>
+ * </ul>
  */
 @MappedSuperclass
+@EntityListeners(AuditingEntityListener.class)
 public abstract class BaseEntity {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
-
-	protected BaseEntity() {
-		// exigido pelo JPA
-	}
 
 	public Long getId() {
 		return id;

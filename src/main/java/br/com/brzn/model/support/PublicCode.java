@@ -3,8 +3,9 @@ package br.com.brzn.model.support;
 import java.security.SecureRandom;
 
 /**
- * Gera o {@code code} público do evento: 8 caracteres em Base32 Crockford (sem I, L, O e U), fáceis
- * de ler e digitar. Igual ao BRZN.
+ * Gera o {@code code} público (D16): 8 caracteres aleatórios em Base32 Crockford, o alfabeto sem
+ * I, L, O e U, que a pessoa consegue ler e digitar sem confusão. São ~1 trilhão de combinações;
+ * o índice único do banco garante que não haja repetição.
  */
 public final class PublicCode {
 
@@ -17,7 +18,7 @@ public final class PublicCode {
 	}
 
 	public static String generate() {
-		char[] code = new char[LENGTH];
+		var code = new char[LENGTH];
 		for (int i = 0; i < LENGTH; i++) {
 			code[i] = ALPHABET[RANDOM.nextInt(ALPHABET.length)];
 		}
