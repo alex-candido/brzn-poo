@@ -27,7 +27,7 @@ public class VenuePageController {
 	public String venues(@ModelAttribute VenueSearchParams params, HttpServletRequest request, Model model) {
 		model.addAttribute("nav", "venues");
 		searchModel.fill(model, "/venues", params, null);
-		return Htmx.isHtmx(request) ? "fragments/search" : "pages/venues";
+		return SearchModel.view(Htmx.isHtmx(request), params, "pages/venues");
 	}
 
 	@GetMapping("/venues/{slug}")

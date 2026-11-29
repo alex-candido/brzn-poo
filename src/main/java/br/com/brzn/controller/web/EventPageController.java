@@ -32,6 +32,6 @@ public class EventPageController {
 		model.addAttribute("nav", "events");
 		model.addAttribute("event", event);
 		searchModel.fill(model, event.path(), params, code);
-		return Htmx.isHtmx(request) ? "fragments/search" : "pages/event";
+		return SearchModel.view(Htmx.isHtmx(request), params, "pages/event");
 	}
 }

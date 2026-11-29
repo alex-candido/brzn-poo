@@ -1,34 +1,4 @@
-//- Painel de transmissões: abas por esporte, dias e jogos agrupados por competição.
-include ../components/badge
-include ../components/event-card
-div#event-panel
-  div(class="flex gap-2 overflow-x-auto pb-1")
-    each tab in panel.sports
-      a(href="/?sport=" + tab.slug + "&day=" + selectedDay hx-get="/?sport=" + tab.slug + "&day=" + selectedDay
-          hx-target="#event-panel" hx-swap="outerHTML" hx-push-url="true"
-          class=(tab.selected ? 'shrink-0 rounded-full bg-pitch-900 px-4 py-2 text-sm font-semibold text-white' : 'shrink-0 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:border-brand-500'))
-        | #{tab.name}
-        span(class="ml-1.5 rounded-full bg-white/20 px-1.5 text-xs")= tab.count
-  div(class="mt-3 flex gap-2 overflow-x-auto pb-1")
-    each day in panel.days
-      a(href="/?sport=" + selectedSport + "&day=" + day.param hx-get="/?sport=" + selectedSport + "&day=" + day.param
-          hx-target="#event-panel" hx-swap="outerHTML" hx-push-url="true"
-          class=(day.selected ? 'shrink-0 rounded-xl bg-brand-600 px-3 py-1.5 text-sm font-semibold capitalize text-white' : 'shrink-0 rounded-xl bg-white px-3 py-1.5 text-sm font-medium capitalize text-slate-600 border border-slate-200 hover:border-brand-500'))= day.label
-  div(class="mt-6 space-y-8")
-    if panel.groups
-      each group in panel.groups
-        section
-          h2(class="mb-3 text-sm font-bold uppercase tracking-wide text-slate-500")= group.competitionName
-          div(class="grid gap-3")
-            each event in group.events
-              +eventCard(event)
-    else
-      div(class="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center")
-        p(class="text-sm text-slate-600") Nenhum jogo neste dia.
-        if panel.nextDayWithEvents
-          a(href="/?sport=" + selectedSport + "&day=" + panel.nextDayWithEvents.param
-              hx-get="/?sport=" + selectedSport + "&day=" + panel.nextDayWithEvents.param
-              hx-target="#event-panel" hx-swap="outerHTML" hx-push-url="true"
-              class="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brand-700 hover:underline")
-            | Ver jogos de #{panel.nextDayWithEvents.label}
-            i(data-lucide="arrow-right" class="h-4 w-4")
+include ../components/atoms
+include ../components/molecules
+include ../components/organisms/fixtures
++fixturesBoard(panel, selectedSport, selectedDay)

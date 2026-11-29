@@ -1,0 +1,53 @@
+extends ../layouts/default
+
+block title
+  | Sobre · BRZN
+
+block content
+  section(class="section-dark relative overflow-hidden")
+    div(class="pointer-events-none absolute inset-0 bg-gradient-to-br from-pitch-700/60 via-pitch-900 to-pitch-950")
+    div(class="pointer-events-none absolute inset-0 bg-stripes")
+    div(class="container-page relative py-20 lg:py-28")
+      h1(class="page-title")
+        | Sobre o BRZN
+        +brandMark
+      p(class="mt-6 max-w-2xl text-xl text-white/80 sm:text-2xl") O BRZN junta a torcida nos melhores bares de Fortaleza para viver o jogo junto, do apito inicial ao gol no último minuto.
+
+  section(class="relative overflow-hidden bg-pitch-800 text-white")
+    div(class="pointer-events-none absolute inset-0 text-white/[0.06]")
+      +pitchLines('h-full w-full')
+    div(class="container-page relative py-16 lg:py-20")
+      h2(class="section-title max-w-4xl")
+        | Diga quem você é,
+        em(class="text-volt-400")  e a gente mostra
+        |  como o BRZN ajuda
+      div#para-bares(class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3")
+        +audienceCard('Sou torcedor', 'Descubra onde passa o jogo do seu time, com telão, som e clima de estádio.', '/', 'Ver jogos')
+        +audienceCard('Tenho um bar', 'Monte a programação de jogos do seu bar e apareça para quem procura onde assistir.', '/venues', 'Ver bares no BRZN')
+        +audienceCard('Sou uma marca', 'Leve sua marca para onde a torcida está nos dias de jogo.', 'mailto:contato@brzn.example', 'Falar com a gente')
+
+  section(class="bg-pitch-950 text-white")
+    div(class="container-page grid items-center gap-10 py-16 lg:grid-cols-2 lg:py-20")
+      div
+        h2(class="section-title")
+          | Por que existimos
+          +brandMark
+        div(class="mt-6 space-y-4 text-white/75")
+          p Futebol, luta e corrida são melhores com mais gente gritando junto. Mas descobrir qual bar vai passar o jogo, com som, telão e lugar para sentar, ainda é um trabalho de investigação.
+          p O BRZN resolve isso: mostra os jogos, os canais e os bares perto de você que vão transmitir cada um, e dá aos bares um jeito simples de divulgar a programação.
+          p É para quem quer transformar um gol no fim em uma lembrança dividida com a torcida.
+      div(class="cover aspect-[4/3] rounded-2xl")
+        div(class="absolute inset-0 flex items-center justify-center text-volt-400/30")
+          +symbol('h-48 w-48')
+        p(class="absolute bottom-4 left-5 text-xs text-white/50") Foto da torcida em breve
+
+  section(class="relative overflow-hidden bg-volt-400 text-pitch-900")
+    div(class="pointer-events-none absolute -bottom-24 -right-16 text-pitch-900/10")
+      +symbol('h-[26rem] w-[26rem]')
+    div(class="container-page relative py-16")
+      h2(class="section-title") Dados e parceiros
+      div(class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4")
+        each credit in credits
+          a(href=credit.href target="_blank" rel="noopener" class="flex h-24 flex-col justify-center rounded-2xl bg-white px-5 shadow-card transition hover:-translate-y-0.5")
+            span(class="card-title")= credit.name
+            span(class="text-xs text-muted")= credit.role

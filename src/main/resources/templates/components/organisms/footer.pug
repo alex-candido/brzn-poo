@@ -1,0 +1,43 @@
+//- Rodapé: logo + redes, colunas de links (dados reais) e a barra legal com os créditos de dados.
+mixin siteFooter(menu)
+  footer(class="bg-pitch-950 text-white/70")
+    div(class="container-page flex flex-col items-center gap-4 py-10 sm:flex-row sm:justify-center sm:gap-8")
+      +logo('light')
+      div(class="flex items-center gap-2")
+        a(href="#" class="btn-icon border-white/15 bg-transparent text-white hover:border-white" aria-label="Instagram")
+          +icon('instagram', 'h-4 w-4')
+        a(href="#" class="btn-icon border-white/15 bg-transparent text-white hover:border-white" aria-label="X")
+          +icon('twitter', 'h-4 w-4')
+        a(href="#" class="btn-icon border-white/15 bg-transparent text-white hover:border-white" aria-label="YouTube")
+          +icon('youtube', 'h-4 w-4')
+    div(class="border-y border-white/10")
+      div(class="container-page grid grid-cols-2 gap-y-8 py-10 sm:grid-cols-3 lg:grid-cols-5 lg:divide-x lg:divide-white/10")
+        +footerColumn('Esportes', menu.sports)
+        +footerColumn('Competições', menu.competitions)
+        +footerColumn('Bairros', menu.neighborhoods)
+        div(class="lg:px-6")
+          h3(class="eyebrow mb-4 text-white") BRZN
+          ul(class="space-y-2 text-sm")
+            li: a(href="/about" class="hover:text-white") Sobre
+            li: a(href="/venues" class="hover:text-white") Bares
+            li: a(href="/" class="hover:text-white") Jogos
+        div(class="lg:px-6")
+          h3(class="eyebrow mb-4 text-white") Para bares
+          ul(class="space-y-2 text-sm")
+            li: a(href="/about#para-bares" class="hover:text-white") Cadastre seu bar
+            li: a(href="/swagger-ui.html" class="hover:text-white") API
+            li: a(href="/styleguide" class="hover:text-white") Design system
+    div(class="container-page flex flex-col gap-2 py-5 text-xs sm:flex-row sm:justify-between")
+      span BRZN POO · trabalho final de Programação Orientada a Objetos (SMD0017)
+      span
+        | Locais &copy;&nbsp;
+        a(href="https://www.openstreetmap.org/copyright" class="underline hover:text-white" target="_blank" rel="noopener") colaboradores do OpenStreetMap
+        | . Programação de jogos fictícia.
+
+mixin footerColumn(title, links)
+  div(class="lg:px-6")
+    h3(class="eyebrow mb-4 text-white")= title
+    ul(class="space-y-2 text-sm")
+      each link in links
+        li
+          a(href=link.href class="hover:text-white")= link.label

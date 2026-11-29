@@ -1,5 +1,11 @@
 include ../components/atoms
 include ../components/molecules
+include ../components/organisms/header
+include ../components/organisms/footer
+include ../components/organisms/fixtures
+include ../components/organisms/venues
+include ../components/organisms/venue-detail
+include ../components/organisms/about
 doctype html
 html(lang="pt-BR")
   head
@@ -9,6 +15,8 @@ html(lang="pt-BR")
       block title
         | BRZN · Onde assistir o jogo em Fortaleza
     meta(name="description" content="Descubra os bares de Fortaleza que vão transmitir o jogo do seu time.")
+    style.
+      [x-cloak] { display: none !important; }
     meta(name="theme-color" content="#0a1f16")
     link(rel="icon" type="image/svg+xml" href="/assets/favicon.svg")
     link(rel="preconnect" href="https://fonts.googleapis.com")
@@ -16,31 +24,10 @@ html(lang="pt-BR")
     link(rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,600;1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap")
     link(rel="stylesheet" href="/assets/application.css")
     script(src="/assets/application.js" defer)
-  body(class="flex min-h-screen flex-col")
-    header(class="sticky top-0 z-40 bg-pitch-900 text-white")
-      div(class="container-page flex h-16 items-center gap-4 lg:h-20")
-        button(type="button" class="btn-icon border-white/15 bg-transparent text-white hover:border-white" data-menu-open aria-label="Abrir menu")
-          +icon('menu', 'h-5 w-5')
-        +logo('light')
-        nav(class="ml-2 hidden items-center md:flex")
-          a(href="/" class=(nav == 'events' ? 'nav-link nav-link-active' : 'nav-link')) Jogos
-          a(href="/venues" class=(nav == 'venues' ? 'nav-link nav-link-active' : 'nav-link')) Bares
-        button(type="button" data-search-open
-            class="ml-auto hidden h-11 w-full max-w-sm items-center gap-2 rounded-full bg-white/10 px-4 text-left text-sm text-white/60 ring-1 ring-white/10 transition hover:bg-white/15 sm:flex")
-          +icon('search', 'h-4 w-4')
-          | Busque times, competições e bares
-        a(href="/venues" class="btn-primary btn-sm ml-auto hidden lg:inline-flex sm:ml-0") Cadastre seu bar
+  body(class="flex min-h-screen flex-col" x-data)
+    +siteHeader(nav)
+    +sideMenu(menu)
+    +searchOverlay
     main(class="flex-1")
       block content
-    footer(class="bg-pitch-950 text-white/70")
-      div(class="container-page py-10")
-        div(class="flex flex-col items-center gap-3")
-          +logo('light')
-          p(class="text-sm") Onde assistir o jogo em Fortaleza.
-      div(class="border-t border-white/10")
-        div(class="container-page flex flex-col gap-2 py-5 text-xs sm:flex-row sm:justify-between")
-          span BRZN POO · trabalho final de Programação Orientada a Objetos (SMD0017)
-          span
-            | Locais &copy;&nbsp;
-            a(href="https://www.openstreetmap.org/copyright" class="underline hover:text-white" target="_blank" rel="noopener") colaboradores do OpenStreetMap
-            | . Programação de jogos fictícia.
+    +siteFooter(menu)

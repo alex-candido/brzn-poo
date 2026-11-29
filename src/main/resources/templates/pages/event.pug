@@ -4,25 +4,11 @@ block title
   | #{event.displayTitle}: onde assistir em Fortaleza · BRZN
 
 block content
-  section(class="bg-pitch-900 text-white")
-    div(class="max-w-6xl mx-auto px-4 py-8")
-      a(href="/" class="inline-flex items-center gap-1 text-sm text-white/70 hover:text-white")
-        i(data-lucide="arrow-left" class="h-4 w-4")
-        | Todos os jogos
-      div(class="mt-3 flex flex-wrap items-center gap-2 text-sm text-white/70")
-        span(class="font-semibold uppercase tracking-wide text-brand-500")= event.competitionName
-        span ·
-        span= event.startsAtLabel
-        if event.live
-          span(class="inline-flex items-center gap-1 rounded-full bg-red-500 px-2 py-0.5 text-xs font-bold text-white")
-            span(class="h-1.5 w-1.5 rounded-full bg-white animate-pulse")
-            | AO VIVO
-      h1(class="mt-2 text-3xl font-extrabold")= event.displayTitle
-      if event.channels
-        div(class="mt-3 flex flex-wrap items-center gap-2 text-sm")
-          i(data-lucide="tv" class="h-4 w-4 text-white/70")
-          each channel in event.channels
-            span(class="rounded-md bg-white/10 px-2 py-0.5")= channel
-  section(class="max-w-6xl mx-auto px-4 py-6")
-    h2(class="mb-3 text-lg font-bold") Bares que vão passar este jogo
-    include ../fragments/search
+  +fixtureHero(event)
+  section(class="bg-white")
+    div(class="container-page pb-2 pt-8")
+      h2(class="section-title")
+        | Bares que vão passar este jogo
+        +brandMark
+      p(class="lead mt-2") Busque pela sua região e filtre por telão, som do jogo, área externa e mais.
+  +venueResults(filters, search, loadMoreUrl)

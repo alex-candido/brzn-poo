@@ -1,0 +1,117 @@
+//-
+  Busca de bares: venueCard, filterBar (fixa), venueResults (lista + mapa sincronizado) e loadMore.
+  O mapa (js/map/venue-map.js) lê os data-* dos cards: hover destaca o pino, clique no pino rola até o card.
+
+//- Capa do card: foto quando houver (futuro); por enquanto, a capa gráfica com o símbolo e o tipo.
+mixin venueCover(venue, height)
+  div(class=('cover ' + height))
+    div(class="absolute -bottom-6 -right-4 text-white/10")
+      +symbol('h-32 w-32')
+    div(class="absolute left-4 top-4 flex gap-1.5")
+      span(class="badge-bookable")= venue.typeLabel
+    div(class="absolute bottom-3 left-4 flex items-center gap-1.5 text-xs font-semibold text-white/80")
+      +icon('map-pin', 'h-3.5 w-3.5')
+      | #{venue.neighborhood}
+
+mixin venueCard(venue)
+  article(id=('venue-' + venue.slug) class="card card-hover group transition-shadow"
+      data-marker data-slug=venue.slug data-name=venue.name data-lat=venue.latitude data-lng=venue.longitude)
+    a(href="/venues/" + venue.slug class="block")
+      +venueCover(venue, 'h-36')
+    div(class="p-4")
+      div(class="flex items-start justify-between gap-3")
+        a(href="/venues/" + venue.slug class="card-title text-lg hover:underline")= venue.name
+        span(class="shrink-0 text-xs font-bold text-pitch-700")= venue.distanceLabel
+      div(class="mt-1 flex items-center gap-2 text-xs text-muted")
+        span #{venue.neighborhood} · #{venue.city}
+        span(class="ml-auto flex items-center gap-1.5 text-ink/70")
+          if venue.gameSound
+            span(title="Jogo com som")
+              +icon('volume-2', 'h-4 w-4')
+          if venue.bigScreen
+            span(title="Telão")
+              +icon('monitor', 'h-4 w-4')
+      if venue.nextScreening
+        +fixtureMini(venue.nextScreening)
+      else
+        div(class="mt-3 rounded-xl border border-dashed border-line px-3 py-2.5 text-center text-xs text-muted") Sem jogos programados
+      if venue.amenities
+        div(class="mt-3 flex gap-1.5 overflow-x-auto [scrollbar-width:none]")
+          each amenity in venue.amenities
+            +tag(amenity)
+
+//- Barra de filtros fixa (localização, tipo e comodidades). Qualquer mudança refaz a busca (HTMX).
+mixin filterBar(filters)
+  div(class="sticky top-16 z-30 border-b border-line bg-white/95 backdrop-blur lg:top-20")
+    form#search-form(class="container-page py-3" action=filters.baseUrl method="get"
+        hx-get=filters.baseUrl hx-trigger="change" hx-target="#search" hx-swap="outerHTML" hx-push-url="true")
+      input#lat(type="hidden" name="lat" value=filters.lat)
+      input#lng(type="hidden" name="lng" value=filters.lng)
+      input(type="hidden" name="swLat" data-bounds="swLat")
+      input(type="hidden" name="swLng" data-bounds="swLng")
+      input(type="hidden" name="neLat" data-bounds="neLat")
+      input(type="hidden" name="neLng" data-bounds="neLng")
+      div(class="flex flex-col gap-3 lg:flex-row lg:items-center")
+        div(class="flex gap-2 lg:w-[26rem] lg:shrink-0")
+          div(class="relative flex-1" x-data="{ open: false }" x-on:click.outside="open = false")
+            button(type="button" class="input-pill justify-between text-left" x-on:click="open = !open")
+              span(class="flex items-center gap-2 truncate")
+                +icon('map-pin', 'h-4 w-4 text-muted')
+                span(class="truncate")= filters.locationLabel
+              +icon('chevron-down', 'h-4 w-4 text-muted')
+            div(x-show="open" x-cloak x-transition class="absolute left-0 right-0 top-12 z-40 max-h-80 overflow-y-auto rounded-2xl bg-white p-2 shadow-lift ring-1 ring-line")
+              button(type="button" data-use-location class="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-sm font-semibold text-pitch-700 hover:bg-mist")
+                +icon('locate-fixed', 'h-4 w-4')
+                | Usar minha localização
+              div(class="my-1 h-px bg-line")
+              each n in filters.neighborhoods
+                label(class=(n.selected ? 'flex cursor-pointer items-center justify-between rounded-xl bg-mist px-3 py-2 text-sm font-semibold' : 'flex cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-sm hover:bg-mist'))
+                  input(type="radio" name="neighborhood" value=n.slug checked=n.selected class="sr-only" data-clear-location)
+                  | #{n.name}
+                  if n.selected
+                    +icon('check', 'h-4 w-4 text-pitch-700')
+          select(name="type" class="select-pill w-40 shrink-0")
+            option(value="") Todos os tipos
+            each t in filters.types
+              option(value=t.value selected=t.selected)= t.label
+        div(class="hidden h-8 w-px bg-line lg:block")
+        div(class="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] lg:pb-0")
+          each option in filters.amenities
+            label(class=(option.selected ? 'chip chip-active' : 'chip'))
+              input(type="checkbox" name="amenities" value=option.slug checked=option.selected class="sr-only")
+              | #{option.name}
+
+//- Filtros + lista + mapa. A página inclui este bloco; com HX-Request o controller devolve só ele.
+mixin venueResults(filters, search, loadMoreUrl)
+  div#search
+    +filterBar(filters)
+    div(class="container-page py-6")
+      div(class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]")
+        div
+          p(class="mb-4 text-sm text-muted")
+            strong(class="text-ink") #{search.total} #{search.total == 1 ? 'bar' : 'bares'}
+            |  perto de #{search.originLabel}, do mais perto ao mais longe
+          if search.total == 0
+            +emptyState('search-x', 'Nenhum bar encontrado com esses filtros.')
+              a(href="?" class="btn-outline btn-sm") Limpar filtros
+          else
+            div#venue-list(class="grid gap-4")
+              each venue in search.venues
+                +venueCard(venue)
+            +loadMore(search, loadMoreUrl)
+        div(class="order-first lg:order-none")
+          div(class="map-frame h-72 lg:sticky lg:top-[9.5rem] lg:h-[calc(100vh-11rem)]")
+            div#venue-map(class="h-full w-full" data-origin-lat=search.originLatitude data-origin-lng=search.originLongitude)
+            button#search-area(type="button" class="map-control absolute bottom-4 left-4 z-10 hidden")
+              +icon('scan-search', 'h-4 w-4')
+              | Buscar nesta área
+            button#recenter(type="button" class="btn-icon absolute bottom-4 right-4 z-10 shadow-card" aria-label="Recentralizar")
+              +icon('locate', 'h-4 w-4')
+
+//- "Ver mais bares": busca a próxima página e acrescenta os cards na lista (HTMX).
+mixin loadMore(search, loadMoreUrl)
+  div#load-more(class="mt-4 text-center" hx-swap-oob="true")
+    if search.hasMore
+      button(type="button" class="btn-outline" hx-get=loadMoreUrl hx-target="#venue-list" hx-swap="beforeend")
+        | Ver mais bares
+        +icon('chevron-down', 'h-4 w-4')

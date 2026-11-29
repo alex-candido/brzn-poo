@@ -1,0 +1,96 @@
+//- Jogos: fixtureCard (card da grade), fixturesBoard (abas + grade) e fixtureHero (topo da página do jogo).
+
+//- Card de jogo, como o do FANZO: competição, data e hora, times (ou título), "Ver bares" e canais.
+mixin fixtureCard(event)
+  article(class="card card-hover flex flex-col")
+    div(class="truncate bg-mist px-4 py-2 text-[11px] font-semibold uppercase tracking-wider text-ink/70")= event.competitionName
+    div(class="flex items-center justify-between px-4 pt-3 text-xs font-semibold uppercase text-muted")
+      span= event.dateLabel
+      if event.live
+        +liveBadge
+      else
+        +timePill(event.timeLabel)
+    div(class="flex-1 px-4 py-4")
+      if event.title
+        p(class="display text-2xl text-ink")= event.title
+        p(class="mt-1 text-xs text-muted")= event.sportName
+      else
+        +teamRow(event.homeName, event.homeShort)
+        div(class="my-2 flex items-center gap-2 pl-12")
+          span(class="h-px flex-1 bg-line")
+          span.versus x
+          span(class="h-px flex-1 bg-line")
+        +teamRow(event.awayName, event.awayShort)
+    div(class="px-4 pb-4 text-right")
+      a(href=event.path class="btn-primary btn-sm")
+        | Ver bares
+        +icon('chevron-right', 'h-4 w-4')
+    div(class="truncate border-t border-line px-4 py-2 text-[11px] font-semibold uppercase tracking-wider text-muted")
+      if event.channelsLabel
+        | #{event.channelsLabel}
+      else
+        | Canal a confirmar
+
+//- Painel: abas de esporte, faixa de dias (com setas) e a grade de cards. Troca via HTMX.
+mixin fixturesBoard(panel, selectedSport, selectedDay)
+  div#event-panel
+    div(class="flex flex-wrap gap-2")
+      each tab in panel.sports
+        a(href="/?sport=" + tab.slug + "&day=" + selectedDay hx-get="/?sport=" + tab.slug + "&day=" + selectedDay
+            hx-target="#event-panel" hx-swap="outerHTML" hx-push-url="true"
+            class=(tab.selected ? 'chip chip-active' : 'chip'))
+          | #{tab.name}
+          span(class="rounded-full px-1 text-xs opacity-60")= tab.count
+    div(class="relative mt-4 border-b border-line" x-data="{ scroll(d) { $refs.days.scrollBy({ left: d * 240, behavior: 'smooth' }) } }")
+      div(class="flex items-center gap-2")
+        button(type="button" class="btn-icon shrink-0" x-on:click="scroll(-1)" aria-label="Dias anteriores")
+          +icon('chevron-left', 'h-4 w-4')
+        div(class="flex flex-1 gap-4 overflow-x-auto scroll-smooth [scrollbar-width:none]" x-ref="days")
+          each day in panel.days
+            a(href="/?sport=" + selectedSport + "&day=" + day.param hx-get="/?sport=" + selectedSport + "&day=" + day.param
+                hx-target="#event-panel" hx-swap="outerHTML" hx-push-url="true"
+                class=(day.selected ? 'date-tab date-tab-active' : 'date-tab'))= day.label
+        button(type="button" class="btn-icon shrink-0" x-on:click="scroll(1)" aria-label="Próximos dias")
+          +icon('chevron-right', 'h-4 w-4')
+    div(class="mt-6")
+      if panel.groups
+        div(class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4")
+          each group in panel.groups
+            each event in group.events
+              +fixtureCard(event)
+      else
+        +emptyState('calendar-x', 'Nenhum jogo neste dia.')
+          if panel.nextDayWithEvents
+            a(href="/?sport=" + selectedSport + "&day=" + panel.nextDayWithEvents.param
+                hx-get="/?sport=" + selectedSport + "&day=" + panel.nextDayWithEvents.param
+                hx-target="#event-panel" hx-swap="outerHTML" hx-push-url="true" class="btn-outline btn-sm")
+              | Ver jogos de #{panel.nextDayWithEvents.label}
+              +icon('arrow-right', 'h-4 w-4')
+
+//- Topo da página do jogo, como o do FANZO: trilha, "COMPETIÇÃO | DATA | HORA", times gigantes e canais.
+mixin fixtureHero(event)
+  section(class="section-dark relative overflow-hidden")
+    div(class="pointer-events-none absolute inset-0 bg-stripes opacity-60")
+    div(class="pointer-events-none absolute -right-24 -top-24 text-white/5")
+      +symbol('h-[28rem] w-[28rem]')
+    div(class="container-page relative py-10 text-center lg:py-14")
+      div(class="flex justify-center")
+        +breadcrumbs([{'label': 'Jogos', 'href': '/'}, {'label': event.competitionName, 'href': '/?sport=' + event.sportSlug}, {'label': event.displayTitle, 'href': null}])
+      p(class="mt-6 text-sm font-semibold uppercase tracking-widest text-white/80")
+        | #{event.competitionName} | #{event.dateLabel} |
+        span(class="text-volt-400")  #{event.timeLabel}
+      if event.title
+        h1(class="page-title mt-3")= event.title
+      else
+        div(class="mt-4 flex items-center justify-center gap-4 sm:gap-6")
+          +crest(event.homeShort, null, true)
+          h1(class="page-title")
+            | #{event.homeName}
+            span(class="mx-3 text-volt-400 sm:mx-5") x
+            | #{event.awayName}
+          +crest(event.awayShort, null, true)
+      div(class="mt-4 flex flex-wrap items-center justify-center gap-2")
+        if event.live
+          +liveBadge
+        each channel in event.channels
+          span(class="pill bg-white/10 uppercase tracking-wider text-white")= channel

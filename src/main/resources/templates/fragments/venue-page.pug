@@ -1,0 +1,7 @@
+//- Próxima página de bares ("Ver mais"): os cards vão para o fim da lista e o botão é trocado (oob).
+include ../components/atoms
+include ../components/molecules
+include ../components/organisms/venues
+each venue in search.venues
+  +venueCard(venue)
++loadMore(search, loadMoreUrl)

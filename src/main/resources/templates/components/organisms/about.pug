@@ -1,0 +1,23 @@
+//- About: hero, cards por público sobre o desenho de um campo, "por que existimos" e créditos/parceiros.
+
+//- Desenho de um campo em linhas finas (fundo decorativo, SVG próprio)
+mixin pitchLines(cls)
+  svg(viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" class=cls aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2")
+    rect(x="40" y="40" width="1120" height="560" rx="8")
+    path(d="M600 40v560")
+    circle(cx="600" cy="320" r="90")
+    circle(cx="600" cy="320" r="4" fill="currentColor")
+    rect(x="40" y="170" width="170" height="300")
+    rect(x="40" y="250" width="60" height="140")
+    rect(x="990" y="170" width="170" height="300")
+    rect(x="1100" y="250" width="60" height="140")
+    path(d="M210 260a80 80 0 0 1 0 120M990 260a80 80 0 0 0 0 120")
+
+mixin audienceCard(title, text, href, cta)
+  a(href=href class="group flex flex-col justify-between gap-6 rounded-2xl bg-pitch-800/80 p-5 ring-1 ring-white/10 backdrop-blur transition hover:bg-pitch-700")
+    div
+      h3(class="display text-3xl text-white")= title
+      p(class="mt-2 text-sm text-white/70")= text
+    span(class="flex items-center justify-between rounded-xl bg-white/5 px-4 py-2.5 text-sm font-semibold text-white group-hover:bg-white/10")
+      | #{cta}
+      +icon('chevron-right', 'h-4 w-4')
