@@ -38,9 +38,15 @@ class SearchAndPanelServiceTest {
 		return new VenueSearchParams(neighborhood, null, null, null, null);
 	}
 
+	/** Procura o card de um bar percorrendo as páginas da busca. */
 	VenueCard card(String slug) {
-		return search.search(from("centro"), null).venues().stream().filter(c -> c.slug().equals(slug)).findFirst()
-				.orElseThrow();
+		for (int page = 0; page < 10; page++) {
+			var result = search.search(new VenueSearchParams("centro", null, null, null, null, null, null, null, null, page), null);
+			var found = result.venues().stream().filter(c -> c.slug().equals(slug)).findFirst();
+			if (found.isPresent()) return found.get();
+			if (!result.hasMore()) break;
+		}
+		throw new AssertionError("bar não encontrado: " + slug);
 	}
 
 	@Test
@@ -55,7 +61,9 @@ class SearchAndPanelServiceTest {
 	void shouldFallBackToDefaultOriginWithIncompleteLocation() {
 		var result = search.search(new VenueSearchParams("xyz", -3.7, null, null, null), null);
 		assertThat(result.originLabel()).isEqualTo("Centro");
-		assertThat(result.venues()).hasSize(SeedData.venueCount());
+		assertThat(result.total()).isEqualTo(SeedData.venueCount());
+		assertThat(result.venues()).hasSize(VenueSearchService.PAGE_SIZE);
+		assertThat(result.hasMore()).isTrue();
 	}
 
 	@Test

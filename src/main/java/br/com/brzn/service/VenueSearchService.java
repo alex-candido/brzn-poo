@@ -59,6 +59,12 @@ public class VenueSearchService {
 		this.defaultOrigin = Neighborhoods.find(properties.search().defaultNeighborhood()).orElseThrow();
 	}
 
+	/** Locais por página na busca ("Ver mais bares" traz a próxima). */
+	public static final int PAGE_SIZE = 10;
+
+	/** Quantos bares próximos aparecem na página de um bar. */
+	public static final int NEARBY_SIZE = 6;
+
 	@Transactional(readOnly = true)
 	public VenueSearchResult search(VenueSearchParams params, String eventCode) {
 		Long eventId = null;
@@ -81,27 +87,36 @@ public class VenueSearchService {
 		}
 
 		String type = params.type() == null ? null : params.type().name();
-		List<VenueDistance> found = venues.searchPublic(lat, lng, type, eventId);
-		Map<Long, Venue> byId = venues.findAllWithPlaceAndAmenities(found.stream().map(VenueDistance::getVenueId).toList())
-				.stream().collect(Collectors.toMap(Venue::getId, Function.identity()));
+		String amenities = String.join(",", params.amenities());
+		boolean area = params.hasBounds();
+		Double swLat = area ? params.swLat() : null;
+		Double swLng = area ? params.swLng() : null;
+		Double neLat = area ? params.neLat() : null;
+		Double neLng = area ? params.neLng() : null;
 
-		List<Venue> matching = found.stream()
-				.map(d -> byId.get(d.getVenueId()))
-				.filter(v -> hasAllAmenities(v, params))
-				.toList();
-		Map<Long, FixtureSummary> next = nextScreenings(matching);
-		Map<Long, Double> distances = found.stream()
-				.collect(Collectors.toMap(VenueDistance::getVenueId, VenueDistance::getDistanceKm));
-
-		List<VenueCard> cards = matching.stream()
-				.map(v -> card(v, distances.get(v.getId()), next.get(v.getId())))
-				.toList();
-		return new VenueSearchResult(originLabel, lat, lng, cards);
+		long total = venues.countPublic(type, eventId, amenities, params.amenities().size(), swLat, swLng, neLat, neLng, null);
+		List<VenueDistance> page = venues.searchPublic(lat, lng, type, eventId, amenities, params.amenities().size(),
+				swLat, swLng, neLat, neLng, null, PAGE_SIZE, params.page() * PAGE_SIZE);
+		boolean hasMore = (long) (params.page() + 1) * PAGE_SIZE < total;
+		return new VenueSearchResult(area ? "a área do mapa" : originLabel, lat, lng, total, params.page(), hasMore,
+				area, cards(page));
 	}
 
-	private static boolean hasAllAmenities(Venue venue, VenueSearchParams params) {
-		var slugs = venue.getAmenities().stream().map(Amenity::getSlug).collect(Collectors.toSet());
-		return slugs.containsAll(params.amenities());
+	/** Os bares mais próximos de um bar, sem ele mesmo. */
+	@Transactional(readOnly = true)
+	public List<VenueCard> nearby(Venue venue) {
+		return cards(venues.searchPublic(venue.getPlace().getLatitude(), venue.getPlace().getLongitude(), null, null, "",
+				0, null, null, null, null, venue.getId(), NEARBY_SIZE, 0));
+	}
+
+	private List<VenueCard> cards(List<VenueDistance> page) {
+		Map<Long, Venue> byId = venues.findAllWithPlaceAndAmenities(page.stream().map(VenueDistance::getVenueId).toList())
+				.stream().collect(Collectors.toMap(Venue::getId, Function.identity()));
+		List<Venue> ordered = page.stream().map(d -> byId.get(d.getVenueId())).toList();
+		Map<Long, FixtureSummary> next = nextScreenings(ordered);
+		return page.stream()
+				.map(d -> card(byId.get(d.getVenueId()), d.getDistanceKm(), next.get(d.getVenueId())))
+				.toList();
 	}
 
 	/** O próximo evento visível do catálogo de cada local (ao vivo ou o primeiro a começar). */
@@ -133,6 +148,12 @@ public class VenueSearchService {
 				place.getLatitude(),
 				place.getLongitude(),
 				venue.getAmenities().stream().map(Amenity::getName).sorted(Comparator.naturalOrder()).toList(),
+				hasAmenity(venue, "game_sound"),
+				hasAmenity(venue, "big_screen"),
 				next);
+	}
+
+	private static boolean hasAmenity(Venue venue, String slug) {
+		return venue.getAmenities().stream().anyMatch(a -> a.getSlug().equals(slug));
 	}
 }

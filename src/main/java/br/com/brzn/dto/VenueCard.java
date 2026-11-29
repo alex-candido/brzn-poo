@@ -14,5 +14,9 @@ public record VenueCard(
 		double latitude,
 		double longitude,
 		List<String> amenities,
+		/** O jogo passa com som (comodidade game_sound). */
+		boolean gameSound,
+		/** Tem telão (comodidade big_screen). */
+		boolean bigScreen,
 		FixtureSummary nextScreening) {
 }

@@ -12,6 +12,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import br.com.brzn.dto.AmenityOption;
+import br.com.brzn.dto.AmenityView;
 import br.com.brzn.dto.FixtureSummary;
 import br.com.brzn.dto.NeighborhoodOption;
 import br.com.brzn.dto.VenueDetail;
@@ -35,13 +36,15 @@ public class VenueService {
 	private final AmenityRepository amenities;
 	private final ScreeningRepository screenings;
 	private final Clock clock;
+	private final VenueSearchService searchService;
 
 	public VenueService(VenueRepository venues, AmenityRepository amenities, ScreeningRepository screenings,
-			Clock clock) {
+			Clock clock, VenueSearchService searchService) {
 		this.venues = venues;
 		this.amenities = amenities;
 		this.screenings = screenings;
 		this.clock = clock;
+		this.searchService = searchService;
 	}
 
 	/** Só locais públicos (aprovados e não arquivados) têm página (RN20). */
@@ -57,6 +60,7 @@ public class VenueService {
 				.toList();
 		var place = venue.getPlace();
 		String number = place.getNumber() == null ? "s/n" : place.getNumber();
+		String handle = venue.getInstagram() == null ? null : venue.getInstagram().replace("@", "");
 		return new VenueDetail(
 				venue.getSlug(),
 				venue.getName(),
@@ -64,13 +68,22 @@ public class VenueService {
 				venue.getDescription(),
 				venue.getPhone(),
 				venue.getInstagram(),
+				handle == null ? null : "https://www.instagram.com/" + handle,
+				place.getNeighborhood(),
+				place.getCity(),
 				place.getStreet() + ", " + number + " · " + place.getNeighborhood() + ", " + place.getCity() + "/"
 						+ place.getState(),
 				place.getLatitude(),
 				place.getLongitude(),
-				venue.getAmenities().stream().map(Amenity::getName).sorted().toList(),
+				"https://www.google.com/maps/dir/?api=1&destination=" + place.getLatitude() + "," + place.getLongitude(),
+				venue.getAmenities().stream()
+						.sorted(Comparator.comparing(Amenity::getName))
+						.map(a -> new AmenityView(a.getSlug(), a.getName(), VenueLabels.amenityIcon(a.getSlug())))
+						.toList(),
 				venue.getOpeningHours().stream().map(VenueLabels::opening).toList(),
-				upcoming);
+				screenings.findSportNamesByVenue(venue),
+				upcoming,
+				searchService.nearby(venue));
 	}
 
 	@Transactional(readOnly = true)

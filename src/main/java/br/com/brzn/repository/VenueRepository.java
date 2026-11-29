@@ -30,20 +30,40 @@ public interface VenueRepository extends JpaRepository<Venue, Long> {
 	List<Venue> findAllWithPlaceAndAmenities(Collection<Long> ids);
 
 	/**
-	 * Locais públicos (aprovados e não arquivados, RN20), do mais perto ao mais longe da origem
-	 * (PostGIS). O tipo e o evento são filtros opcionais: o evento restringe aos locais que o têm
-	 * no catálogo de exibição (RF05).
+	 * Filtros da busca pública, comuns à listagem e à contagem. Todos opcionais (nulo = sem filtro):
+	 * tipo, evento no catálogo de exibição (RF05), comodidades (todas exigidas, RF07), área visível do
+	 * mapa ("Buscar nesta área") e um local a excluir (bares próximos de um bar).
 	 */
-	@Query(nativeQuery = true, value = """
-			select v.id as venue_id,
-			       ST_Distance(p.location, ST_SetSRID(ST_MakePoint(:lng, :lat), 4326)::geography) / 1000 as distance_km
+	String PUBLIC_FILTERS = """
 			from venue v
 			join place p on p.id = v.place_id
 			where v.status = 'APPROVED'
 			  and v.archived_at is null
+			  and (cast(:excludeId as bigint) is null or v.id <> cast(:excludeId as bigint))
 			  and (cast(:type as varchar) is null or v.type = cast(:type as varchar))
 			  and (cast(:eventId as bigint) is null
 			       or exists (select 1 from screening s where s.venue_id = v.id and s.event_id = cast(:eventId as bigint)))
-			order by distance_km""")
-	List<VenueDistance> searchPublic(double lat, double lng, String type, Long eventId);
+			  and (:amenityCount = 0
+			       or (select count(distinct a.slug) from venue_amenity va join amenity a on a.id = va.amenity_id
+			           where va.venue_id = v.id and a.slug = any(string_to_array(cast(:amenities as text), ','))) = :amenityCount)
+			  and (cast(:swLat as double precision) is null
+			       or ST_Intersects(p.location::geometry, ST_MakeEnvelope(cast(:swLng as double precision), cast(:swLat as double precision),
+			                                                              cast(:neLng as double precision), cast(:neLat as double precision), 4326)))
+			""";
+
+	/** Locais públicos do mais perto ao mais longe da origem (PostGIS), paginados. */
+	@Query(nativeQuery = true, value = """
+			select v.id as venue_id,
+			       ST_Distance(p.location, ST_SetSRID(ST_MakePoint(:lng, :lat), 4326)::geography) / 1000 as distance_km
+			""" + PUBLIC_FILTERS + """
+			order by distance_km
+			limit :limit offset :offset""")
+	List<VenueDistance> searchPublic(double lat, double lng, String type, Long eventId, String amenities,
+			int amenityCount, Double swLat, Double swLng, Double neLat, Double neLng, Long excludeId, int limit,
+			int offset);
+
+	/** Quantos locais a busca encontra (para "N locais" e "Ver mais"). */
+	@Query(nativeQuery = true, value = "select count(*) " + PUBLIC_FILTERS)
+	long countPublic(String type, Long eventId, String amenities, int amenityCount, Double swLat, Double swLng,
+			Double neLat, Double neLng, Long excludeId);
 }

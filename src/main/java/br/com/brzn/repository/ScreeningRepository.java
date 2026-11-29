@@ -26,4 +26,12 @@ public interface ScreeningRepository extends JpaRepository<Screening, Long> {
 			where s.venue in :venues and e.startsAt >= :from
 			order by e.startsAt""")
 	List<Screening> findUpcoming(Collection<Venue> venues, Instant from);
+
+	/** Esportes dos eventos que o local já colocou no catálogo ("Esportes favoritos"). */
+	@Query("""
+			select distinct sp.name from Screening s
+			join s.event e join e.competition c join c.sport sp
+			where s.venue = :venue
+			order by sp.name""")
+	List<String> findSportNamesByVenue(Venue venue);
 }

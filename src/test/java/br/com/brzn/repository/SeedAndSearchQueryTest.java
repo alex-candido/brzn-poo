@@ -34,26 +34,40 @@ class SeedAndSearchQueryTest {
 		return ids.stream().map(byId::get).toList();
 	}
 
+	List<VenueDistance> search(String type, Long eventId) {
+		return venues.searchPublic(LAT, LNG, type, eventId, "", 0, null, null, null, null, null, 100, 0);
+	}
+
+	@Test
+	void shouldFilterByAllAmenitiesAndArea() {
+		var withScreen = venues.searchPublic(LAT, LNG, null, null, "big_screen", 1, null, null, null, null, null, 100, 0);
+		assertThat(slugs(withScreen)).containsExactlyInAnyOrderElementsOf(SeedData.venuesWithAmenity("big_screen"));
+		// uma área pequena em volta do centro da Aldeota só traz os bares de lá
+		var area = venues.searchPublic(LAT, LNG, null, null, "", 0, -3.745, -38.505, -3.728, -38.490, null, 100, 0);
+		assertThat(area).isNotEmpty().hasSizeLessThan(SeedData.venueCount());
+		assertThat(venues.countPublic(null, null, "", 0, -3.745, -38.505, -3.728, -38.490, null)).isEqualTo(area.size());
+	}
+
 	Event event(String slug) {
 		return events.findAll().stream().filter(e -> e.getSlug().equals(slug)).findFirst().orElseThrow();
 	}
 
 	@Test
 	void shouldOrderPublicVenuesByDistance() {
-		List<VenueDistance> result = venues.searchPublic(LAT, LNG, null, null);
+		List<VenueDistance> result = search(null, null);
 		assertThat(result).hasSize(SeedData.venueCount());
 		assertThat(result).extracting(VenueDistance::getDistanceKm).isSorted();
 	}
 
 	@Test
 	void shouldFilterByEventInCatalog() {
-		assertThat(slugs(venues.searchPublic(LAT, LNG, null, event("fortaleza-x-ceara").getId())))
+		assertThat(slugs(search(null, event("fortaleza-x-ceara").getId())))
 				.containsExactlyInAnyOrderElementsOf(SeedData.venuesShowing("fortaleza-x-ceara"));
 	}
 
 	@Test
 	void shouldFilterByType() {
-		assertThat(slugs(venues.searchPublic(LAT, LNG, "BREWERY", null)))
+		assertThat(slugs(search("BREWERY", null)))
 				.containsExactlyInAnyOrderElementsOf(SeedData.venuesOfType("BREWERY"));
 	}
 

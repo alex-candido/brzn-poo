@@ -24,6 +24,23 @@ public final class VenueLabels {
 		};
 	}
 
+	/** Ícone Lucide de cada comodidade (docs/frontend/03-design-system.md, seção Ícones). */
+	public static String amenityIcon(String slug) {
+		return switch (slug) {
+			case "big_screen" -> "monitor";
+			case "multiple_screens" -> "tv";
+			case "game_sound" -> "volume-2";
+			case "outdoor_area" -> "trees";
+			case "food" -> "utensils";
+			case "pet_friendly" -> "paw-print";
+			case "wifi" -> "wifi";
+			case "air_conditioning" -> "snowflake";
+			case "accessible" -> "accessibility";
+			case "parking" -> "square-parking";
+			default -> "check";
+		};
+	}
+
 	/** "Sexta: 17:00 às 02:00" */
 	public static String opening(OpeningPeriod period) {
 		return day(period.day()) + ": " + period.opens() + " às " + period.closes();
