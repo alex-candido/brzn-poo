@@ -5,7 +5,7 @@ COPY package.json package-lock.json ./
 RUN npm ci
 COPY tailwind.config.js .
 COPY src/main/resources/assets ./src/main/resources/assets
-COPY src/main/resources/javascript ./src/main/resources/javascript
+COPY src/main/resources/js ./src/main/resources/js
 COPY src/main/resources/templates ./src/main/resources/templates
 COPY src/main/java ./src/main/java
 RUN npm run build

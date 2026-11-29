@@ -13,7 +13,7 @@ Tudo fica em `src/main/resources/assets/`, como no Rails:
 | `assets/stylesheets/application.tailwind.css` | **Tokens** (variáveis `--brzn-*` em `:root`) e **componentes base** (`@layer components`, com `@apply`) |
 | `tailwind.config.js` | Liga os tokens ao Tailwind (cores, fontes, sombras, texturas) e define onde procurar classes |
 | `assets/builds/application.css` | CSS **compilado** (não versionado), servido em `/assets/application.css` |
-| `src/main/resources/javascript/application.js` | **fonte** do JS (importa `htmx.org`, `maplibre-gl` e `lucide` do npm) |
+| `src/main/resources/js/application.js` | **fonte** do JS (importa `htmx.org`, `maplibre-gl` e `lucide` do npm) |
 | `assets/builds/application.js` | **bundle** gerado pelo esbuild, servido em `/assets/application.js` |
 | `package.json` | versões fixas das dependências de front e scripts `build`/`watch` (esbuild + Tailwind) |
 | `assets/images/` | marca e favicon, servidos em `/assets/...` |

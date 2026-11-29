@@ -27,15 +27,15 @@ block content
             +brandMark
 
     section(class="panel")
-      h2(class="section-title") Abstract logo · estádio
+      h2(class="section-title") Abstract logo · refinamento
       p(class="lead mt-2") Variações da linha "estádio visto de cima": uma cor, inclinada para dar movimento. Ao lado do wordmark BRZN; sozinha vira ícone de app e favicon.
-      div(class="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3")
+      div(class="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4")
         each v in logoVariants
           div(class="overflow-hidden rounded-2xl ring-1 ring-line")
             div(class="flex h-40 items-center justify-center gap-3 bg-pitch-900")
               span(class="text-volt-400")
                 +logoMark(v.key, 'h-14 w-14')
-              span(class="display text-5xl text-white") BRZN
+              span(class="display text-4xl text-white") BRZN
             div(class="flex h-24 items-center justify-center gap-3 bg-white")
               span(class="text-pitch-900")
                 +logoMark(v.key, 'h-10 w-10')

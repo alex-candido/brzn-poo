@@ -66,40 +66,37 @@ mixin mapPin(state)
       circle(cx="16" cy="15.5" r="4.5" class="fill-pitch-900")
 
 //-
-  Abstract logo "Estádio" · variações em avaliação no /styleguide. Base: o estádio visto de cima
-  (anel oval), inclinado para dar movimento, numa cor só (currentColor).
-  variant: aberto | arquibancada | campo | holofotes | ferradura | perspectiva
+  Abstract logo "Estádio" · refinamento das escolhidas (Arquibancada e Perspectiva), em avaliação
+  no /styleguide. Uma cor (currentColor), inclinada para dar movimento.
 mixin logoMark(variant, cls)
   svg(viewBox="0 0 48 48" class=cls aria-hidden="true")
-    g(transform="translate(24 24) skewX(-12) translate(-24 -24)")
-      if variant == 'aberto'
-        //- anel com uma abertura diagonal: o estádio em movimento, a entrada da torcida
-        rect(x="3.5" y="11" width="41" height="26" rx="13" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" pathLength="100" stroke-dasharray="84 16" stroke-dashoffset="-8")
-        circle(cx="24" cy="24" r="4.5" fill="currentColor")
-      else if variant == 'arquibancada'
-        //- anéis concêntricos: os anéis da arquibancada em volta do gramado
-        rect(x="2.5" y="8.5" width="43" height="31" rx="15.5" fill="none" stroke="currentColor" stroke-width="4")
-        rect(x="10.5" y="15" width="27" height="18" rx="9" fill="none" stroke="currentColor" stroke-width="4" opacity=".55")
-        rect(x="17.5" y="21" width="13" height="6" rx="3" fill="currentColor")
-      else if variant == 'campo'
-        //- o anel com as marcações do campo dentro: linha do meio e círculo central
-        rect(x="3" y="10" width="42" height="28" rx="14" fill="none" stroke="currentColor" stroke-width="4.5")
-        rect(x="22.25" y="14" width="3.5" height="20" rx="1.75" fill="currentColor")
-        circle(cx="24" cy="24" r="5.5" fill="none" stroke="currentColor" stroke-width="3.5")
-      else if variant == 'holofotes'
-        //- o anel com os quatro refletores acesos nos cantos: jogo à noite
-        rect(x="8" y="13" width="32" height="22" rx="11" fill="none" stroke="currentColor" stroke-width="5")
-        rect(x="17" y="21.5" width="14" height="5" rx="2.5" fill="currentColor")
-        g(stroke="currentColor" stroke-width="3.5" stroke-linecap="round")
-          path(d="M4 8l3.5 3")
-          path(d="M44 8l-3.5 3")
-          path(d="M4 40l3.5-3")
-          path(d="M44 40l-3.5-3")
-      else if variant == 'ferradura'
-        //- estádio em ferradura, aberto de um lado, com a bola indo para fora: o lance
-        path(d="M40 11.5H17a12.5 12.5 0 0 0 0 25h23" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round")
-        circle(cx="31" cy="24" r="6" fill="currentColor")
+    g(transform="translate(24 24) skewX(-12) translate(-24 -24)" fill="none" stroke="currentColor")
+      if variant == 'arquibancada'
+        rect(x="2.5" y="8.5" width="43" height="31" rx="15.5" stroke-width="4")
+        rect(x="10.5" y="15" width="27" height="18" rx="9" stroke-width="4" opacity=".55")
+        rect(x="17.5" y="21" width="13" height="6" rx="3" fill="currentColor" stroke="none")
+      else if variant == 'arq-tres-aneis'
+        rect(x="2.5" y="7" width="43" height="34" rx="17" stroke-width="3.5")
+        rect(x="9" y="12.5" width="30" height="23" rx="11.5" stroke-width="3.5" opacity=".7")
+        rect(x="15.5" y="18" width="17" height="12" rx="6" stroke-width="3.5" opacity=".45")
+        rect(x="20" y="22.25" width="8" height="3.5" rx="1.75" fill="currentColor" stroke="none")
+      else if variant == 'arq-aberta'
+        rect(x="2.5" y="8.5" width="43" height="31" rx="15.5" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="85 15" stroke-dashoffset="-6")
+        rect(x="10.5" y="15" width="27" height="18" rx="9" stroke-width="4" opacity=".55")
+        rect(x="17.5" y="21" width="13" height="6" rx="3" fill="currentColor" stroke="none")
+      else if variant == 'arq-gramado'
+        rect(x="2.5" y="8.5" width="43" height="31" rx="15.5" stroke-width="4.5")
+        rect(x="11" y="15.5" width="26" height="17" rx="8.5" fill="currentColor" stroke="none")
       else if variant == 'perspectiva'
-        //- o estádio em perspectiva: a borda do anel e o gramado lá embaixo
-        ellipse(cx="24" cy="21" rx="21" ry="11" fill="none" stroke="currentColor" stroke-width="5")
-        ellipse(cx="24" cy="25.5" rx="9.5" ry="4" fill="currentColor")
+        ellipse(cx="24" cy="21" rx="21" ry="11" stroke-width="5")
+        ellipse(cx="24" cy="25.5" rx="9.5" ry="4" fill="currentColor" stroke="none")
+      else if variant == 'persp-arquibancada'
+        ellipse(cx="24" cy="20" rx="21.5" ry="11.5" stroke-width="4.5")
+        ellipse(cx="24" cy="23.5" rx="14" ry="6.5" stroke-width="3.5" opacity=".55")
+        ellipse(cx="24" cy="26.5" rx="7" ry="2.8" fill="currentColor" stroke="none")
+      else if variant == 'persp-aberta'
+        ellipse(cx="24" cy="21" rx="21" ry="11" stroke-width="5" stroke-linecap="round" pathLength="100" stroke-dasharray="84 16" stroke-dashoffset="-4")
+        ellipse(cx="24" cy="25.5" rx="9.5" ry="4" fill="currentColor" stroke="none")
+      else if variant == 'persp-forte'
+        ellipse(cx="24" cy="20.5" rx="21.5" ry="12" stroke-width="6.5")
+        ellipse(cx="24" cy="26" rx="11" ry="4.6" fill="currentColor" stroke="none")

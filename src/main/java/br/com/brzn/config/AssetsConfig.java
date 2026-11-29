@@ -10,7 +10,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
  * <li>builds/: gerados pelo build (npm run build): application.css (Tailwind) e application.js (esbuild);</li>
  * <li>images/: marca e favicon.</li>
  * </ul>
- * Os fontes (assets/stylesheets/ e src/main/resources/javascript/) não são servidos.
+ * Os fontes (assets/stylesheets/ e src/main/resources/js/) não são servidos.
  */
 @Configuration
 public class AssetsConfig implements WebMvcConfigurer {

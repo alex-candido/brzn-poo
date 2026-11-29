@@ -27,12 +27,14 @@ public class StyleguideController {
 			Map.of("name", "live", "hex", "#ff3b30", "cls", "bg-live"));
 
 	private static final List<Map<String, String>> LOGO_VARIANTS = List.of(
-			Map.of("key", "aberto", "name", "1 · Aberto", "idea", "anel com abertura diagonal e a bola no centro"),
-			Map.of("key", "arquibancada", "name", "2 · Arquibancada", "idea", "anéis da arquibancada em volta do gramado"),
-			Map.of("key", "campo", "name", "3 · Campo", "idea", "o anel com a linha do meio e o círculo central"),
-			Map.of("key", "holofotes", "name", "4 · Holofotes", "idea", "os refletores acesos nos cantos"),
-			Map.of("key", "ferradura", "name", "5 · Ferradura", "idea", "estádio aberto com a bola saindo"),
-			Map.of("key", "perspectiva", "name", "6 · Perspectiva", "idea", "a borda do anel e o gramado lá embaixo"));
+			Map.of("key", "arquibancada", "name", "2 · Arquibancada", "idea", "a escolhida, como está"),
+			Map.of("key", "arq-tres-aneis", "name", "2b · Três anéis", "idea", "mais um anel de arquibancada"),
+			Map.of("key", "arq-aberta", "name", "2c · Arquibancada aberta", "idea", "abertura no anel externo: movimento"),
+			Map.of("key", "arq-gramado", "name", "2d · Gramado cheio", "idea", "um anel e o gramado preenchido"),
+			Map.of("key", "perspectiva", "name", "6 · Perspectiva", "idea", "a escolhida, como está"),
+			Map.of("key", "persp-arquibancada", "name", "6b · Perspectiva + arquibancada", "idea", "híbrida: os anéis em perspectiva"),
+			Map.of("key", "persp-aberta", "name", "6c · Perspectiva aberta", "idea", "abertura no anel: movimento"),
+			Map.of("key", "persp-forte", "name", "6d · Perspectiva forte", "idea", "anel mais grosso, melhor em tamanho pequeno"));
 
 	private final EventService eventService;
 
