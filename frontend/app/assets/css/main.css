@@ -134,6 +134,11 @@
 @utility map-pin-anchor { display: block; }
 @utility map-pin { @apply block cursor-pointer origin-bottom transition-transform duration-150 hover:scale-110; filter: drop-shadow(0 2px 3px rgb(10 31 22 / 0.35)); }
 @utility map-cluster { @apply flex h-10 w-10 items-center justify-center rounded-full bg-pitch-900 font-display text-base font-bold italic text-volt-400 shadow-lift ring-4 ring-volt-400/40; }
+/* "você está aqui": ponto azul com um pulso em volta (o mesmo padrão dos apps de mapa) */
+@utility map-me {
+  @apply relative block h-4 w-4 rounded-full bg-sky-500 shadow-lift ring-4 ring-white;
+  & > span { @apply absolute inset-0 animate-ping rounded-full bg-sky-500/60; }
+}
 
 @layer components {
   .map-pin[data-state="selected"] { @apply z-10 scale-125; }

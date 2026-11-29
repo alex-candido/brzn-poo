@@ -1,4 +1,4 @@
-// Estilos de mapa avaliados no /styleguide (todos vetoriais, abertos para o MapLibre).
+// Estilos de mapa avaliados em /docs/brand (todos vetoriais, abertos para o MapLibre).
 // Fonte única: o mapa da aplicação usa BRZN_MAP_STYLE; os demais ficam para comparação.
 
 export const MAP_STYLES = {

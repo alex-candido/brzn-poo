@@ -2,7 +2,7 @@
 
 Identidade **"Gramado à noite"**: o verde-campo escuro do gramado sob os refletores e o verde-limão elétrico da luz do estádio. A estrutura das telas segue o FANZO (`01-fanzo-mapeamento.md`); a identidade é própria.
 
-Ao vivo: **`/styleguide`** mostra todos os tokens, átomos e moléculas renderizados.
+Ao vivo: **`/docs/brand`** mostra a logomarca, as cores, as fontes, os componentes e o mapa, renderizados com o código real do app (componentes em `frontend/app/components/docs/`).
 
 ## 1. Onde fica cada coisa
 

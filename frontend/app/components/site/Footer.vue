@@ -36,6 +36,7 @@ const { current: region } = useRegion()
             <li><NuxtLink to="/about" class="footer-link">Sobre</NuxtLink></li>
             <li><NuxtLink to="/venues" class="footer-link">Bares</NuxtLink></li>
             <li><NuxtLink to="/" class="footer-link">Jogos</NuxtLink></li>
+            <li><NuxtLink to="/docs/brand" class="footer-link">Marca e design</NuxtLink></li>
           </ul>
         </div>
         <div class="footer-column">
