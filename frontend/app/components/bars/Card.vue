@@ -9,7 +9,7 @@ defineProps<{ venue: VenueCard; selected?: boolean }>()
 <template>
   <article :id="`venue-${venue.slug}`" class="card transition-shadow hover:shadow-lift" :class="selected && 'ring-2 ring-volt-500'">
     <NuxtLink :to="`/venues/${venue.slug}`" class="block" :aria-label="venue.name">
-      <VenuesCover :slug="venue.slug" :name="venue.name" :type-label="venue.typeLabel" class="h-44" />
+      <BarsCover :slug="venue.slug" :name="venue.name" :type-label="venue.typeLabel" class="h-44" />
     </NuxtLink>
     <div class="p-4">
       <NuxtLink :to="`/venues/${venue.slug}`" class="card-title text-[17px] hover:underline">{{ venue.name }}</NuxtLink>

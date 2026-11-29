@@ -14,9 +14,9 @@ export function useVenues() {
 }
 
 /** Tira os vazios e junta as comodidades em "a,b" (o Spring lê como Set). */
-function toQuery(query: Record<string, unknown>) {
+function toQuery(query: object) {
   const out: Record<string, string | number> = {}
-  for (const [key, value] of Object.entries(query)) {
+  for (const [key, value] of Object.entries(query) as [string, unknown][]) {
     if (value === undefined || value === null || value === '') continue
     if (Array.isArray(value)) {
       if (value.length) out[key] = value.join(',')

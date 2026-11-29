@@ -42,7 +42,7 @@ watch(() => route.fullPath, () => { open.value = false })
             </h3>
             <div class="grid gap-2 sm:grid-cols-2">
               <NuxtLink
-                v-for="hit in group.hits" :key="hit.href + hit.title" :to="hit.href"
+                v-for="hit in group.hits" :key="`${hit.href}${hit.title}`" :to="hit.href"
                 class="flex items-center gap-3 rounded-xl p-3 ring-1 ring-line transition hover:ring-pitch-900"
               >
                 <SharedCrest v-if="hit.badge" :short="hit.badge" />

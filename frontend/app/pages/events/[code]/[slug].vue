@@ -13,7 +13,7 @@ useSeoMeta({ title: `${fixture.value.displayTitle}: onde assistir em Fortaleza Â
 <template>
   <div v-if="fixture">
     <FixturesHero :fixture="fixture" />
-    <FixturesVenuesHeader />
-    <VenuesSearch :event-code="code" />
+    <FixturesBarsHeader />
+    <BarsSearch :event-code="code" />
   </div>
 </template>

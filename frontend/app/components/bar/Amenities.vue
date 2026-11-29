@@ -11,12 +11,17 @@ const ICONS: Record<string, unknown> = {
 </script>
 
 <template>
-  <div class="grid grid-cols-2 gap-4 sm:grid-cols-3">
-    <div v-for="a in amenities" :key="a.slug" class="flex items-center gap-2.5 text-sm font-medium">
-      <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-mist">
-        <component :is="ICONS[a.icon ?? ''] ?? Check" class="h-4 w-4 text-pitch-700" />
-      </span>
+  <ul class="brzn-bar-amenities">
+    <li v-for="a in amenities" :key="a.slug" class="amenities-item">
+      <SharedIconBadge :icon="ICONS[a.icon ?? ''] ?? Check" />
       {{ a.name }}
-    </div>
-  </div>
+    </li>
+  </ul>
 </template>
+
+<style>
+.brzn-bar-amenities {
+  @apply grid grid-cols-2 gap-4 sm:grid-cols-3;
+  .amenities-item { @apply flex items-center gap-2.5 text-sm font-medium; }
+}
+</style>

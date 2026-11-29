@@ -139,3 +139,9 @@
   .map-pin[data-state="selected"] { @apply z-10 scale-125; }
   .live-dot { @apply h-1.5 w-1.5 animate-pulse rounded-full bg-white; }
 }
+
+/* ícones e texto secundário (os mais repetidos nos componentes) */
+@utility icon { @apply h-4 w-4 shrink-0; }
+@utility icon-sm { @apply h-3.5 w-3.5 shrink-0; }
+@utility icon-md { @apply h-5 w-5 shrink-0; }
+@utility meta { @apply text-sm text-muted-foreground; }

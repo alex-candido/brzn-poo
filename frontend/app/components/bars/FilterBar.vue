@@ -17,7 +17,7 @@ function toggleAmenity(slug: string) {
     <div class="container-page flex flex-col gap-3 py-3 lg:flex-row lg:items-center">
       <div class="flex gap-2 lg:w-[26rem] lg:shrink-0">
         <div class="flex-1">
-          <VenuesLocationPicker
+          <BarsLocationPicker
             :neighborhoods="options?.neighborhoods" :label="locationLabel"
             @neighborhood="slug => emit('update', { neighborhood: slug, lat: undefined, lng: undefined })"
             @device="(lat, lng) => emit('update', { lat, lng, neighborhood: undefined })"

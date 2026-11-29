@@ -9,7 +9,7 @@
           <p>É para quem quer transformar um gol no fim em uma lembrança dividida com a torcida.</p>
         </div>
       </div>
-      <VenuesCover slug="por-que-existimos" name="Torcida Junta" class="aspect-[4/3] rounded-2xl" />
+      <BarsCover slug="por-que-existimos" name="Torcida Junta" class="aspect-[4/3] rounded-2xl" />
     </div>
   </section>
 </template>

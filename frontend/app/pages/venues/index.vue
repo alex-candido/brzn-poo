@@ -5,7 +5,7 @@ useSeoMeta({ title: 'Bares para assistir jogos em Fortaleza · BRZN', descriptio
 
 <template>
   <div>
-    <VenuesPageHeader />
-    <VenuesSearch />
+    <BarsPageHeader />
+    <BarsSearch />
   </div>
 </template>

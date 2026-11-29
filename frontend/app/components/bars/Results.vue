@@ -34,12 +34,12 @@ const origin = computed<[number, number]>(() => [props.result?.originLongitude ?
           </template>
           <span v-else class="inline-block h-4 w-56 animate-pulse rounded bg-line" />
         </p>
-        <div v-if="!result || pending" class="grid gap-4"><VenuesCardSkeleton v-for="i in 3" :key="i" /></div>
+        <div v-if="!result || pending" class="grid gap-4"><BarsCardSkeleton v-for="i in 3" :key="i" /></div>
         <SharedEmptyState v-else-if="!venues.length" :icon="SearchX" text="Nenhum bar encontrado com esses filtros.">
           <button type="button" class="btn-outline btn-sm" @click="emit('clear')">Limpar filtros</button>
         </SharedEmptyState>
         <div v-else class="grid gap-4">
-          <VenuesCard
+          <BarsCard
             v-for="venue in venues" :key="venue.slug" :venue="venue" :selected="venue.slug === selected"
             @mouseenter="hovered = venue.slug!" @mouseleave="hovered = null"
           />
@@ -53,7 +53,7 @@ const origin = computed<[number, number]>(() => [props.result?.originLongitude ?
       <div class="order-first lg:order-none">
         <div class="h-72 lg:sticky lg:top-[9.5rem] lg:h-[calc(100vh-11rem)]">
           <ClientOnly>
-            <VenuesMap
+            <BarsMap
               :venues="venues" :origin="origin" :hovered="hovered" :selected="selected" :area-search="areaSearch"
               @select="select" @search-area="b => emit('search-area', b)"
             />

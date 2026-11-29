@@ -25,8 +25,8 @@ const clear = () => router.replace({ query: {}, path: route.path })
 
 <template>
   <div>
-    <VenuesFilterBar :filters="filters" :options="options" :location-label="locationLabel" @update="update" />
-    <VenuesResults
+    <BarsFilterBar :filters="filters" :options="options" :location-label="locationLabel" @update="update" />
+    <BarsResults
       :result="result" :venues="venues" :pending="pending" :has-more="hasMore" :loading-more="loadingMore"
       :area-search="areaSearch" @load-more="loadMore" @search-area="searchArea" @clear="clear"
     />

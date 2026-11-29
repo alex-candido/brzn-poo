@@ -15,8 +15,8 @@ useSeoMeta({
 
 <template>
   <div v-if="venue">
-    <VenueBody :venue="venue" />
-    <VenueLocationMap :venue="venue" />
-    <VenueNearby :venues="venue.nearby ?? []" />
+    <BarBody :venue="venue" />
+    <BarLocationMap :venue="venue" />
+    <BarNearby :venues="venue.nearby ?? []" />
   </div>
 </template>
