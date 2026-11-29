@@ -16,7 +16,7 @@ const TONES = ['from-pitch-900 to-pitch-700', 'from-pitch-950 to-pitch-800', 'fr
 
 const hash = computed(() => [...(props.slug ?? '')].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7))
 const pattern = computed(() => PATTERNS[hash.value % PATTERNS.length])
-const tone = computed(() => TONES[(hash.value >> 3) % TONES.length])
+const tone = computed(() => TONES[(hash.value >>> 3) % TONES.length])
 const initials = computed(() => (props.name ?? '').split(/\s+/).filter(w => w.length > 2 || /^\d/.test(w)).slice(0, 2).map(w => w[0]).join('').toUpperCase())
 </script>
 
