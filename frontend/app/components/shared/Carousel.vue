@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight } from '@lucide/vue'
 
 /** Trilho horizontal com setas e snap. Título no slot "title"; cada item no slot padrão (v-for por fora). */
 const track = ref<HTMLElement>()
-const scroll = (d: number) => track.value?.scrollBy({ left: d * track.value.clientWidth * 0.8, behavior: 'smooth' })
+const { canPrev, canNext, scroll } = useScrollRail(track)
 </script>
 
 <template>
@@ -11,8 +11,8 @@ const scroll = (d: number) => track.value?.scrollBy({ left: d * track.value.clie
     <div class="carousel-head">
       <slot name="title" />
       <div class="carousel-arrows">
-        <button type="button" class="btn-icon" aria-label="Anteriores" @click="scroll(-1)"><ChevronLeft class="icon" /></button>
-        <button type="button" class="btn-icon" aria-label="Próximos" @click="scroll(1)"><ChevronRight class="icon" /></button>
+        <button type="button" class="btn-icon" aria-label="Anteriores" :disabled="!canPrev" @click="scroll(-1)"><ChevronLeft class="icon" /></button>
+        <button type="button" class="btn-icon" aria-label="Próximos" :disabled="!canNext" @click="scroll(1)"><ChevronRight class="icon" /></button>
       </div>
     </div>
     <div ref="track" class="carousel-track"><slot /></div>
