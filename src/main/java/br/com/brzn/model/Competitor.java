@@ -11,6 +11,35 @@ import jakarta.persistence.Table;
 
 import br.com.brzn.model.support.TimestampedEntity;
 
+// == Schema Information (mantido à mão a partir das migrations, como no BRZN) ==
+//
+// Table name: competitor
+//
+//  id          bigint                    not null, primary key, identity
+//  sport_id    bigint                    not null
+//  slug        character varying(120)    not null
+//  type        character varying(20)     not null
+//  name        character varying(150)    not null
+//  short_name  character varying(50)     null
+//  created_at  timestamp with time zone  not null, default now()
+//  updated_at  timestamp with time zone  not null, default now()
+//
+// Indexes:
+//  competitor_pkey: UNIQUE btree (id)
+//  uq_competitor_slug: UNIQUE btree (sport_id, slug)
+//
+// Foreign keys:
+//  competitor_sport_id_fkey: FOREIGN KEY (sport_id) REFERENCES sport(id)
+//
+// Checks:
+//  ck_competitor_slug: CHECK (((slug)::text ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::text))
+//  competitor_type_check: CHECK (((type)::text = ANY ((ARRAY['CLUB'::character varying, 'NATIONAL_TEAM'::character varying, 'ATHLETE'::character varying])::text[])))
+//
+// Referenced by:
+//  event (event_away_competitor_id_fkey)
+//  event (event_home_competitor_id_fkey)
+//
+// == End of Schema Information ==
 /**
  * Quem disputa um evento: clube, seleção ou atleta. O "Flamengo" do futebol e o do basquete são
  * competidores diferentes, cada um com o seu slug dentro do esporte (D16).

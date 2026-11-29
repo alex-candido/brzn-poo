@@ -18,6 +18,47 @@ import jakarta.persistence.Table;
 import br.com.brzn.model.support.PublicCode;
 import br.com.brzn.model.support.TimestampedEntity;
 
+// == Schema Information (mantido à mão a partir das migrations, como no BRZN) ==
+//
+// Table name: event
+//
+//  id                  bigint                    not null, primary key, identity
+//  competition_id      bigint                    not null
+//  code                character(8)              not null
+//  slug                character varying(160)    not null
+//  home_competitor_id  bigint                    null
+//  away_competitor_id  bigint                    null
+//  title               character varying(200)    null
+//  season              character varying(20)     null
+//  round               character varying(100)    null
+//  starts_at           timestamp with time zone  not null
+//  status              character varying(20)     not null, default 'SCHEDULED'::character varying
+//  created_at          timestamp with time zone  not null, default now()
+//  updated_at          timestamp with time zone  not null, default now()
+//
+// Indexes:
+//  event_pkey: UNIQUE btree (id)
+//  ix_event_competition_starts_at: btree (competition_id, starts_at)
+//  ix_event_starts_at: btree (starts_at)
+//  uq_event_code: UNIQUE btree (code)
+//
+// Foreign keys:
+//  event_away_competitor_id_fkey: FOREIGN KEY (away_competitor_id) REFERENCES competitor(id)
+//  event_competition_id_fkey: FOREIGN KEY (competition_id) REFERENCES competition(id)
+//  event_home_competitor_id_fkey: FOREIGN KEY (home_competitor_id) REFERENCES competitor(id)
+//
+// Checks:
+//  ck_event_code: CHECK ((code ~ '^[0-9A-HJKMNP-TV-Z]{8}$'::text))
+//  ck_event_competitors: CHECK (((home_competitor_id IS DISTINCT FROM away_competitor_id) OR (home_competitor_id IS NULL)))
+//  ck_event_identity: CHECK (((title IS NOT NULL) OR ((home_competitor_id IS NOT NULL) AND (away_competitor_id IS NOT NULL))))
+//  ck_event_slug: CHECK (((slug)::text ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::text))
+//  ck_event_status: CHECK (((status)::text = ANY ((ARRAY['SCHEDULED'::character varying, 'LIVE'::character varying, 'FINISHED'::character varying, 'POSTPONED'::character varying, 'CANCELLED'::character varying])::text[])))
+//
+// Referenced by:
+//  event_broadcast (event_broadcast_event_id_fkey)
+//  screening (screening_event_id_fkey)
+//
+// == End of Schema Information ==
 /**
  * O jogo, a luta ou a corrida. No BRZN vem sempre do provedor (RN06, D14); aqui vem do seed.
  * Tem mandante e visitante ou um título (UFC 320, GP de Interlagos), e passa em um ou mais canais.

@@ -23,6 +23,49 @@ import jakarta.persistence.Table;
 import br.com.brzn.model.support.Archivable;
 import br.com.brzn.model.support.PublicEntity;
 
+// == Schema Information (mantido à mão a partir das migrations, como no BRZN) ==
+//
+// Table name: venue
+//
+//  id               bigint                    not null, primary key, identity
+//  public_id        uuid                      not null
+//  organization_id  bigint                    not null
+//  place_id         bigint                    not null
+//  slug             character varying(120)    not null
+//  name             character varying(150)    not null
+//  type             character varying(20)     not null
+//  description      text                      null
+//  phone            character varying(30)     null
+//  instagram        character varying(60)     null
+//  opening_hours    jsonb                     not null, default '[]'::jsonb
+//  status           character varying(20)     not null, default 'DRAFT'::character varying
+//  archived_at      timestamp with time zone  null
+//  created_at       timestamp with time zone  not null, default now()
+//  updated_at       timestamp with time zone  not null, default now()
+//
+// Indexes:
+//  ix_venue_organization: btree (organization_id)
+//  ix_venue_place: btree (place_id)
+//  ix_venue_status: btree (status)
+//  uq_venue_public_id: UNIQUE btree (public_id)
+//  uq_venue_slug: UNIQUE btree (slug)
+//  venue_pkey: UNIQUE btree (id)
+//
+// Foreign keys:
+//  venue_organization_id_fkey: FOREIGN KEY (organization_id) REFERENCES organization(id)
+//  venue_place_id_fkey: FOREIGN KEY (place_id) REFERENCES place(id)
+//
+// Checks:
+//  ck_venue_opening_hours: CHECK ((jsonb_typeof(opening_hours) = 'array'::text))
+//  ck_venue_slug: CHECK (((slug)::text ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::text))
+//  ck_venue_status: CHECK (((status)::text = ANY ((ARRAY['DRAFT'::character varying, 'PENDING'::character varying, 'APPROVED'::character varying, 'SUSPENDED'::character varying])::text[])))
+//  ck_venue_type: CHECK (((type)::text = ANY ((ARRAY['BAR'::character varying, 'PUB'::character varying, 'SPORTS_BAR'::character varying, 'RESTAURANT'::character varying, 'BREWERY'::character varying, 'GYM'::character varying, 'OTHER'::character varying])::text[])))
+//
+// Referenced by:
+//  venue_amenity (venue_amenity_venue_id_fkey)
+//  screening (screening_venue_id_fkey)
+//
+// == End of Schema Information ==
 /**
  * O local onde se assiste aos jogos (bar, pub, academia...). Pertence a uma {@link Organization}
  * e fica num {@link Place}, que pode ser compartilhado com outros locais (DER, Parte A).

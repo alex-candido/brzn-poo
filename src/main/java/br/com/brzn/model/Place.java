@@ -13,6 +13,34 @@ import jakarta.persistence.Table;
 
 import br.com.brzn.model.support.TimestampedEntity;
 
+// == Schema Information (mantido à mão a partir das migrations, como no BRZN) ==
+//
+// Table name: place
+//
+//  id            bigint                    not null, primary key, identity
+//  street        character varying(200)    not null
+//  number        character varying(20)     null
+//  complement    character varying(100)    null
+//  neighborhood  character varying(100)    null
+//  city          character varying(100)    not null
+//  state         character(2)              not null
+//  postal_code   character(8)              not null
+//  location      geography(Point,4326)     not null
+//  created_at    timestamp with time zone  not null, default now()
+//  updated_at    timestamp with time zone  not null, default now()
+//
+// Indexes:
+//  ix_place_location: gist (location)
+//  place_pkey: UNIQUE btree (id)
+//
+// Checks:
+//  ck_place_postal_code: CHECK ((postal_code ~ '^[0-9]{8}$'::text))
+//  ck_place_state: CHECK ((state ~ '^[A-Z]{2}$'::text))
+//
+// Referenced by:
+//  venue (venue_place_id_fkey)
+//
+// == End of Schema Information ==
 /**
  * O lugar no mapa: geografia pura, sem dono, compartilhado entre locais (DER, Parte A; RN26).
  * Nunca é acessado direto pela API: vem dentro do local (D16).

@@ -9,6 +9,32 @@ import jakarta.persistence.Table;
 
 import br.com.brzn.model.support.TimestampedEntity;
 
+// == Schema Information (mantido à mão a partir das migrations, como no BRZN) ==
+//
+// Table name: competition
+//
+//  id          bigint                    not null, primary key, identity
+//  sport_id    bigint                    not null
+//  slug        character varying(120)    not null
+//  name        character varying(150)    not null
+//  country     character varying(100)    null
+//  created_at  timestamp with time zone  not null, default now()
+//  updated_at  timestamp with time zone  not null, default now()
+//
+// Indexes:
+//  competition_pkey: UNIQUE btree (id)
+//  uq_competition_slug: UNIQUE btree (sport_id, slug)
+//
+// Foreign keys:
+//  competition_sport_id_fkey: FOREIGN KEY (sport_id) REFERENCES sport(id)
+//
+// Checks:
+//  ck_competition_slug: CHECK (((slug)::text ~ '^[a-z0-9]+(-[a-z0-9]+)*$'::text))
+//
+// Referenced by:
+//  event (event_competition_id_fkey)
+//
+// == End of Schema Information ==
 /**
  * Campeonato ou torneio (Brasileirão, Libertadores, UFC...). No BRZN vem do provedor esportivo;
  * aqui vem do seed. É endereçado pelo {@code slug} dentro do esporte (D16).
