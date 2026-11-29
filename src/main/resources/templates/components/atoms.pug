@@ -64,3 +64,42 @@ mixin mapPin(state)
     else
       path(d="M16 1.5C8 1.5 1.5 8 1.5 16c0 10 12.1 20.5 13.6 21.8a1.4 1.4 0 0 0 1.8 0C18.4 36.5 30.5 26 30.5 16 30.5 8 24 1.5 16 1.5z" class="fill-white stroke-pitch-900" stroke-width="2.5")
       circle(cx="16" cy="15.5" r="4.5" class="fill-pitch-900")
+
+//-
+  Abstract logo "Estádio" · variações em avaliação no /styleguide. Base: o estádio visto de cima
+  (anel oval), inclinado para dar movimento, numa cor só (currentColor).
+  variant: aberto | arquibancada | campo | holofotes | ferradura | perspectiva
+mixin logoMark(variant, cls)
+  svg(viewBox="0 0 48 48" class=cls aria-hidden="true")
+    g(transform="translate(24 24) skewX(-12) translate(-24 -24)")
+      if variant == 'aberto'
+        //- anel com uma abertura diagonal: o estádio em movimento, a entrada da torcida
+        rect(x="3.5" y="11" width="41" height="26" rx="13" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" pathLength="100" stroke-dasharray="84 16" stroke-dashoffset="-8")
+        circle(cx="24" cy="24" r="4.5" fill="currentColor")
+      else if variant == 'arquibancada'
+        //- anéis concêntricos: os anéis da arquibancada em volta do gramado
+        rect(x="2.5" y="8.5" width="43" height="31" rx="15.5" fill="none" stroke="currentColor" stroke-width="4")
+        rect(x="10.5" y="15" width="27" height="18" rx="9" fill="none" stroke="currentColor" stroke-width="4" opacity=".55")
+        rect(x="17.5" y="21" width="13" height="6" rx="3" fill="currentColor")
+      else if variant == 'campo'
+        //- o anel com as marcações do campo dentro: linha do meio e círculo central
+        rect(x="3" y="10" width="42" height="28" rx="14" fill="none" stroke="currentColor" stroke-width="4.5")
+        rect(x="22.25" y="14" width="3.5" height="20" rx="1.75" fill="currentColor")
+        circle(cx="24" cy="24" r="5.5" fill="none" stroke="currentColor" stroke-width="3.5")
+      else if variant == 'holofotes'
+        //- o anel com os quatro refletores acesos nos cantos: jogo à noite
+        rect(x="8" y="13" width="32" height="22" rx="11" fill="none" stroke="currentColor" stroke-width="5")
+        rect(x="17" y="21.5" width="14" height="5" rx="2.5" fill="currentColor")
+        g(stroke="currentColor" stroke-width="3.5" stroke-linecap="round")
+          path(d="M4 8l3.5 3")
+          path(d="M44 8l-3.5 3")
+          path(d="M4 40l3.5-3")
+          path(d="M44 40l-3.5-3")
+      else if variant == 'ferradura'
+        //- estádio em ferradura, aberto de um lado, com a bola indo para fora: o lance
+        path(d="M40 11.5H17a12.5 12.5 0 0 0 0 25h23" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round")
+        circle(cx="31" cy="24" r="6" fill="currentColor")
+      else if variant == 'perspectiva'
+        //- o estádio em perspectiva: a borda do anel e o gramado lá embaixo
+        ellipse(cx="24" cy="21" rx="21" ry="11" fill="none" stroke="currentColor" stroke-width="5")
+        ellipse(cx="24" cy="25.5" rx="9.5" ry="4" fill="currentColor")

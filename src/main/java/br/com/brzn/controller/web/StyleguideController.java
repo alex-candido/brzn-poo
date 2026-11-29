@@ -26,6 +26,14 @@ public class StyleguideController {
 			Map.of("name", "muted", "hex", "#6b756e", "cls", "bg-muted"),
 			Map.of("name", "live", "hex", "#ff3b30", "cls", "bg-live"));
 
+	private static final List<Map<String, String>> LOGO_VARIANTS = List.of(
+			Map.of("key", "aberto", "name", "1 · Aberto", "idea", "anel com abertura diagonal e a bola no centro"),
+			Map.of("key", "arquibancada", "name", "2 · Arquibancada", "idea", "anéis da arquibancada em volta do gramado"),
+			Map.of("key", "campo", "name", "3 · Campo", "idea", "o anel com a linha do meio e o círculo central"),
+			Map.of("key", "holofotes", "name", "4 · Holofotes", "idea", "os refletores acesos nos cantos"),
+			Map.of("key", "ferradura", "name", "5 · Ferradura", "idea", "estádio aberto com a bola saindo"),
+			Map.of("key", "perspectiva", "name", "6 · Perspectiva", "idea", "a borda do anel e o gramado lá embaixo"));
+
 	private final EventService eventService;
 
 	public StyleguideController(EventService eventService) {
@@ -37,6 +45,7 @@ public class StyleguideController {
 		EventPanel panel = eventService.panel("futebol", "today");
 		model.addAttribute("nav", "");
 		model.addAttribute("swatches", SWATCHES);
+		model.addAttribute("logoVariants", LOGO_VARIANTS);
 		model.addAttribute("days", panel.days());
 		model.addAttribute("sample", panel.groups().isEmpty() ? null : panel.groups().getFirst().events().getFirst());
 		return "pages/styleguide";

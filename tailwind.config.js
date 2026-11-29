@@ -5,12 +5,12 @@
  * elétrico (a luz do estádio). Guia completo em docs/frontend/03-design-system.md.
  *
  * As cores NÃO são definidas aqui: vêm das variáveis CSS --brzn-* declaradas em
- * frontend/css/app.css (:root), no formato "R G B". Assim:
+ * src/main/resources/assets/stylesheets/application.tailwind.css (:root), no formato "R G B". Assim:
  *   - existe uma única fonte de verdade para as cores (CSS), usada também pelo JS do mapa;
  *   - os modificadores de opacidade continuam funcionando (ex.: bg-pitch-900/80).
  *
  * Os componentes base (container-page, section, card, btn-*, pill-*, chip...) ficam em
- * frontend/css/app.css com @apply; os templates usam essas classes em vez de repetir utilitários.
+ * src/main/resources/assets/stylesheets/application.tailwind.css com @apply; os templates usam essas classes em vez de repetir utilitários.
  */
 
 /** Cor a partir de uma variável CSS "R G B", com suporte a opacidade do Tailwind. */
@@ -22,7 +22,7 @@ module.exports = {
   // (caminhos relativos à raiz do projeto, de onde o Tailwind é executado)
   content: [
     './src/main/resources/templates/**/*.pug',
-    './src/main/resources/static/js/**/*.js',
+    './src/main/resources/assets/bundles/**/*.js',
     // classes montadas no Java (ex.: amostras de cor do /styleguide)
     './src/main/java/**/*.java',
   ],

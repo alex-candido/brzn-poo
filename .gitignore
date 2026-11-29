@@ -4,5 +4,6 @@ target/
 .vscode/
 .env
 # CSS compilado pelo Tailwind (serviço "css" no dev, estágio "css" no Dockerfile)
-src/main/resources/static/css/app.css
+src/main/resources/assets/builds/*
+!src/main/resources/assets/builds/.keep
 node_modules/

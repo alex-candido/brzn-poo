@@ -6,13 +6,16 @@ Ao vivo: **`/styleguide`** mostra todos os tokens, átomos e moléculas renderiz
 
 ## 1. Onde fica cada coisa
 
+Tudo fica em `src/main/resources/assets/`, como no Rails:
+
 | Arquivo | Conteúdo |
 |---|---|
-| `frontend/css/app.css` | **Tokens** (variáveis `--brzn-*` em `:root`) e **componentes base** (`@layer components`, com `@apply`) |
-| `frontend/tailwind.config.js` | Liga os tokens ao Tailwind (cores, fontes, sombras, texturas) e define onde procurar classes |
-| `src/main/resources/static/css/app.css` | CSS **compilado** (não versionado) |
+| `assets/stylesheets/application.tailwind.css` | **Tokens** (variáveis `--brzn-*` em `:root`) e **componentes base** (`@layer components`, com `@apply`) |
+| `tailwind.config.js` | Liga os tokens ao Tailwind (cores, fontes, sombras, texturas) e define onde procurar classes |
+| `assets/builds/application.css` | CSS **compilado** (não versionado), servido em `/assets/application.css` |
+| `assets/bundles/application.js` | JS da aplicação (mapa, HTMX, ícones), servido em `/assets/application.js` |
+| `assets/images/` | marca e favicon, servidos em `/assets/...` |
 | `templates/components/atoms.pug`, `molecules.pug`, `organisms/` | Componentes Pug (mixins) que usam as classes acima |
-| `static/img/brzn-symbol.svg`, `static/favicon.svg` | Símbolo da marca |
 
 **Compilação:**
 - no desenvolvimento, `docker compose up css dev`: o serviço `css` recompila a cada mudança nos templates;
@@ -20,7 +23,7 @@ Ao vivo: **`/styleguide`** mostra todos os tokens, átomos e moléculas renderiz
 
 ## 2. Tokens
 
-As cores são variáveis CSS no formato `R G B`. O `frontend/tailwind.config.js` as lê com `rgb(var(--brzn-x) / <alpha-value>)`, então a opacidade funciona (`bg-pitch-900/80`). **Para mudar a identidade, mude só o `:root` do `app.css`.**
+As cores são variáveis CSS no formato `R G B`. O `tailwind.config.js` as lê com `rgb(var(--brzn-x) / <alpha-value>)`, então a opacidade funciona (`bg-pitch-900/80`). **Para mudar a identidade, mude só o `:root` do `application.tailwind.css`.**
 
 ### Cores
 | Token | Variável | Hex | Uso |

@@ -1,6 +1,7 @@
 /*
  * BRZN POO: Tailwind + tokens da marca + componentes base (@apply).
- * Compilado para src/main/resources/static/css/app.css (serviço "css" no dev; estágio "css" no Dockerfile).
+ * Compilado para assets/builds/application.css (serviço "css" no dev; estágio "css" no Dockerfile),
+ * servido em /assets/application.css.
  * O compilado é gerado e não é versionado: edite só este arquivo.
  * Guia: docs/frontend/03-design-system.md
  */
