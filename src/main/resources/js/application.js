@@ -1,13 +1,28 @@
 // BRZN POO: JS da aplicação (fonte). O esbuild gera assets/builds/application.js.
 // Ícones (Lucide), mapa dos locais (MapLibre + OpenFreeMap), HTMX e "usar minha localização".
+//
+// Stack de front (docs/frontend/03-design-system.md):
+//   - HTMX: o que vem do servidor (filtros, painel, busca, autocomplete);
+//   - Alpine.js: estado na tela (gaveta, overlay, acordeões, carrossel, card x pino do mapa),
+//     com os plugins Focus (foco preso em gaveta/modal) e Collapse (acordeões);
+//   - HTML nativo quando basta (<dialog>, <details>, scroll-snap).
 import htmx from "htmx.org";
+import Alpine from "alpinejs";
+import focus from "@alpinejs/focus";
+import collapse from "@alpinejs/collapse";
 import maplibregl from "maplibre-gl";
 import { createIcons, icons } from "lucide";
+import { createPin, clusterHtml, meHtml } from "./map/pins.js";
+import { MAP_STYLES, BRZN_MAP_STYLE, FORTALEZA } from "./map/styles.js";
 
 window.htmx = htmx;
+Alpine.plugin(focus);
+Alpine.plugin(collapse);
+window.Alpine = Alpine;
+Alpine.start();
 
 (function () {
-  const STYLE = "https://tiles.openfreemap.org/styles/liberty";
+  const STYLE = BRZN_MAP_STYLE;
   let map = null;
 
   function renderIcons() {
@@ -33,7 +48,7 @@ window.htmx = htmx;
       link.href = "/venues/" + m.slug;
       link.textContent = m.name;
       link.style.fontWeight = "600";
-      new maplibregl.Marker({ color: "#059669" })
+      new maplibregl.Marker({ element: createPin("default"), anchor: "bottom" })
         .setLngLat([m.lng, m.lat])
         .setPopup(new maplibregl.Popup({ offset: 24 }).setDOMContent(link))
         .addTo(map);
@@ -62,7 +77,27 @@ window.htmx = htmx;
     }, true);
   }
 
-  function init() { renderIcons(); renderMap(); bindLocation(); }
+  // /styleguide: mini-mapas de cada estilo, com os pinos em todos os estados
+  function renderStyleDemos() {
+    document.querySelectorAll("[data-map-demo]").forEach((el) => {
+      if (el.dataset.ready) return;
+      el.dataset.ready = "1";
+      const style = MAP_STYLES[el.dataset.mapDemo];
+      const demo = new maplibregl.Map({ container: el, style: style.url, center: [-38.4975, -3.733], zoom: 13.2,
+        interactive: false, attributionControl: { compact: true } });
+      const add = (element, lngLat) => new maplibregl.Marker({ element, anchor: element.classList.contains("map-pin") ? "bottom" : "center" }).setLngLat(lngLat).addTo(demo);
+      add(createPin("default"), [-38.5065, -3.7262]);
+      add(createPin("default"), [-38.4925, -3.7385]);
+      add(createPin("hover"), [-38.4875, -3.7300]);
+      add(createPin("selected"), [-38.4990, -3.7345]);
+      const cluster = document.createElement("div"); cluster.innerHTML = clusterHtml(12);
+      add(cluster.firstElementChild, [-38.5140, -3.7410]);
+      const me = document.createElement("div"); me.innerHTML = meHtml();
+      add(me.firstElementChild, [-38.5030, -3.7425]);
+    });
+  }
+
+  function init() { renderIcons(); renderMap(); renderStyleDemos(); bindLocation(); }
 
   document.addEventListener("DOMContentLoaded", init);
   document.addEventListener("htmx:afterSwap", init);

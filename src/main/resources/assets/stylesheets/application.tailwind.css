@@ -107,6 +107,11 @@
 
   /* ---------- mapa ---------- */
   .map-frame { @apply relative overflow-hidden rounded-2xl bg-line ring-1 ring-line; }
-  .map-pin { @apply block cursor-pointer transition-transform duration-150 hover:scale-110; }
+  .map-pin { @apply block cursor-pointer origin-bottom transition-transform duration-150 hover:scale-110 [filter:drop-shadow(0_2px_3px_rgb(10_31_22/0.35))]; }
+  .map-pin[data-state="selected"] { @apply z-10 scale-125 hover:scale-125; }
+  .map-cluster { @apply flex h-10 w-10 items-center justify-center rounded-full bg-pitch-900 font-display text-base font-bold italic text-volt-400 shadow-lift ring-4 ring-volt-400/40; }
+  .map-me { @apply relative flex h-5 w-5 items-center justify-center; }
+  .map-me::before { content: ""; @apply absolute inset-0 animate-ping rounded-full bg-sky-500/40; }
+  .map-me > span { @apply relative h-4 w-4 rounded-full bg-sky-500 ring-[3px] ring-white shadow-card; }
   .map-control { @apply btn-outline btn-sm shadow-card; }
 }

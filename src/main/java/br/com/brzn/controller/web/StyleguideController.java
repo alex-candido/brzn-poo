@@ -26,6 +26,21 @@ public class StyleguideController {
 			Map.of("name", "muted", "hex", "#6b756e", "cls", "bg-muted"),
 			Map.of("name", "live", "hex", "#ff3b30", "cls", "bg-live"));
 
+	/** Estilos de mapa comparados no /styleguide (os mesmos de js/map/styles.js). */
+	private static final List<Map<String, Object>> MAP_STYLES = List.of(
+			Map.of("key", "openfreemap-positron", "name", "OpenFreeMap · Positron", "recommended", true,
+					"notes", "Claro e dessaturado, o mais próximo do FANZO: os pinos saltam. Gratuito, sem chave e sem limite."),
+			Map.of("key", "carto-dark-matter", "name", "CARTO · Dark Matter", "recommended", false,
+					"notes", "Escuro, casa com o \"Gramado à noite\". Gratuito com atribuição; limites para uso comercial."),
+			Map.of("key", "carto-positron", "name", "CARTO · Positron", "recommended", false,
+					"notes", "Claro e limpo, ótima tipografia. Gratuito com atribuição; limites para uso comercial."),
+			Map.of("key", "carto-voyager", "name", "CARTO · Voyager", "recommended", false,
+					"notes", "Claro com cores suaves. Gratuito com atribuição; limites para uso comercial."),
+			Map.of("key", "openfreemap-liberty", "name", "OpenFreeMap · Liberty", "recommended", false,
+					"notes", "Colorido, estilo Google. Gratuito e sem chave; os pinos destacam menos."),
+			Map.of("key", "openfreemap-bright", "name", "OpenFreeMap · Bright", "recommended", false,
+					"notes", "OSM clássico, muitas cores. Gratuito e sem chave; compete com a marca."));
+
 	private final EventService eventService;
 
 	public StyleguideController(EventService eventService) {
@@ -37,6 +52,7 @@ public class StyleguideController {
 		EventPanel panel = eventService.panel("futebol", "today");
 		model.addAttribute("nav", "");
 		model.addAttribute("swatches", SWATCHES);
+		model.addAttribute("mapStyles", MAP_STYLES);
 		model.addAttribute("days", panel.days());
 		model.addAttribute("sample", panel.groups().isEmpty() ? null : panel.groups().getFirst().events().getFirst());
 		return "pages/styleguide";

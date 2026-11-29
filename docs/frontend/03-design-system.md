@@ -107,3 +107,22 @@ As duas vêm do Google Fonts, carregadas no layout.
 | Ar-condicionado | `snowflake` |
 | Acessível | `accessibility` |
 | Estacionamento | `square-parking` |
+
+## 6. Stack de comportamento
+
+| Camada | Ferramenta | Responsável por |
+|---|---|---|
+| Servidor → tela | **HTMX** | filtros, painel de jogos, busca global, autocomplete de bairros, "ver mais" (fragmentos Pug) |
+| Estado na tela | **Alpine.js** + plugins **Focus** e **Collapse** | gaveta do menu, overlay de busca, acordeões, carrossel, sincronia entre card e pino do mapa |
+| Nativo | `<dialog>`, `<details>`, CSS scroll-snap | modais simples, acordeões sem estado, carrosséis |
+
+Tudo entra no bundle `assets/builds/application.js` (esbuild), com versões fixas no `package.json`. Não há CDN. Os componentes de referência são o **Pines UI** (Alpine + Tailwind), adaptados ao nosso visual.
+
+## 7. Mapa
+
+| Item | Escolha |
+|---|---|
+| Biblioteca | **MapLibre GL** (vetorial, aberta) |
+| Estilo | **OpenFreeMap · Positron**: claro e dessaturado, sem chave e sem limite (`js/map/styles.js`, `BRZN_MAP_STYLE`). Comparação ao vivo no `/styleguide` |
+| Pinos | gota com o símbolo Arquibancada: **padrão** (branco), **destaque** (verde-campo, no hover do card), **selecionado** (limão, maior), **agrupamento** (bolha com a quantidade) e **você está aqui** (ponto azul pulsante). Mesmo desenho no Pug (`+mapPin`) e no JS (`js/map/pins.js`) |
+| Interações | zoom cooperativo (Ctrl + rolagem), "Buscar nesta área", sincronia entre card e pino, recentralizar |
