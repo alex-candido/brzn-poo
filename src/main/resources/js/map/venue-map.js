@@ -27,7 +27,13 @@ export class VenueMap {
       cooperativeGestures: true,
       locale: LOCALE,
       attributionControl: { compact: true },
+      // busca de bares não precisa girar nem inclinar o mapa (como no FANZO): os pinos ficam em pé
+      dragRotate: false,
+      pitchWithRotate: false,
+      touchPitch: false,
     });
+    this.map.touchZoomRotate.disableRotation();
+    this.map.keyboard.disableRotation();
     this.map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
     // de onde vêm os pinos: o bloco indicado em data-markers (página do bar) ou a página toda (busca)
     this.scope = el.dataset.markers ? document.querySelector(el.dataset.markers) : document;
@@ -43,8 +49,8 @@ export class VenueMap {
       const slug = card.dataset.slug;
       if (!slug || this.pins.has(slug)) return;
       const el = createPin(card.hasAttribute("data-selected") ? "selected" : "default");
-      el.setAttribute("aria-label", card.dataset.name);
-      el.addEventListener("click", (e) => { e.stopPropagation(); this.select(slug, true); });
+      el.pin.setAttribute("aria-label", card.dataset.name);
+      el.pin.addEventListener("click", (e) => { e.stopPropagation(); this.select(slug, true); });
       const marker = new maplibregl.Marker({ element: el, anchor: "bottom" })
         .setLngLat([parseFloat(card.dataset.lng), parseFloat(card.dataset.lat)])
         .addTo(this.map);

@@ -36,17 +36,26 @@ export function meHtml() {
   return `<span class="map-me"><span></span></span>`;
 }
 
-/** Elemento DOM de um pino, com troca de estado por classe (usado pelo MapLibre como Marker). */
+/**
+ * Elemento DOM de um pino para o MapLibre (Marker). O MapLibre move o elemento externo com
+ * transform: translate(...) a cada quadro; por isso ele NÃO pode ter transform nem transição própria
+ * (senão o pino fica atrasado ao mover/girar o mapa). O hover, o scale e a transição ficam no
+ * elemento interno (.map-pin).
+ */
 export function createPin(state = "default") {
+  const wrapper = document.createElement("div");
+  wrapper.className = "map-pin-anchor";
   const el = document.createElement("button");
   el.type = "button";
   el.className = "map-pin";
   el.dataset.state = state;
   el.innerHTML = pinSvg(state);
-  el.setState = (next) => {
+  wrapper.appendChild(el);
+  wrapper.setState = (next) => {
     if (el.dataset.state === next) return;
     el.dataset.state = next;
     el.innerHTML = pinSvg(next);
   };
-  return el;
+  wrapper.pin = el;
+  return wrapper;
 }
