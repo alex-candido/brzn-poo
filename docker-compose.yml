@@ -1,0 +1,37 @@
+services:
+  # Aplicação empacotada (o que o manual usa): docker compose up --build
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+
+  # Desenvolvimento: código montado, templates Pug recarregados sem rebuild
+  dev:
+    image: maven:3-eclipse-temurin-25
+    working_dir: /app
+    user: "${UID:-1000}:${GID:-1000}"
+    environment:
+      MAVEN_CONFIG: /var/maven/.m2
+      MAVEN_OPTS: -Duser.home=/var/maven
+    volumes:
+      - ./:/app
+      - m2:/var/maven/.m2
+    ports:
+      - "8080:8080"
+    command: mvn -B spring-boot:run -Dspring-boot.run.profiles=dev
+
+  # Testes: docker compose run --rm test
+  test:
+    image: maven:3-eclipse-temurin-25
+    working_dir: /app
+    user: "${UID:-1000}:${GID:-1000}"
+    environment:
+      MAVEN_CONFIG: /var/maven/.m2
+      MAVEN_OPTS: -Duser.home=/var/maven
+    volumes:
+      - ./:/app
+      - m2:/var/maven/.m2
+    command: mvn -B verify
+
+volumes:
+  m2:
