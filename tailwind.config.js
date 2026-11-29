@@ -22,7 +22,7 @@ module.exports = {
   // (caminhos relativos à raiz do projeto, de onde o Tailwind é executado)
   content: [
     './src/main/resources/templates/**/*.pug',
-    './src/main/resources/assets/bundles/**/*.js',
+    './src/main/resources/javascript/**/*.js',
     // classes montadas no Java (ex.: amostras de cor do /styleguide)
     './src/main/java/**/*.java',
   ],

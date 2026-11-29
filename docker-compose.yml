@@ -60,8 +60,8 @@ services:
       - "${BRZN_APP_PORT:-8080}:8080"
     command: mvn -B spring-boot:run -Dspring-boot.run.profiles=dev
 
-  # CSS em modo watch (desenvolvimento): recompila o Tailwind a cada mudança nos templates
-  css:
+  # Assets em modo watch (desenvolvimento): esbuild (JS) e Tailwind (CSS) recompilam a cada mudança
+  assets:
     image: node:22-alpine
     working_dir: /app
     user: "${UID:-1000}:${GID:-1000}"
@@ -69,7 +69,7 @@ services:
       npm_config_cache: /tmp/.npm
     volumes:
       - ./:/app
-    command: npx --yes tailwindcss@3.4.17 -c tailwind.config.js -i src/main/resources/assets/stylesheets/application.tailwind.css -o src/main/resources/assets/builds/application.css --watch=always
+    command: sh -c "npm install && npm run watch"
 
   # Testes: docker compose run --rm test (base separada brzn_test; brzn.* em src/test/resources)
   test:

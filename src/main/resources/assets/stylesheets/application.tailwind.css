@@ -5,6 +5,9 @@
  * O compilado é gerado e não é versionado: edite só este arquivo.
  * Guia: docs/frontend/03-design-system.md
  */
+/* CSS do MapLibre, empacotado junto (o Tailwind resolve o @import a partir de node_modules) */
+@import "maplibre-gl/dist/maplibre-gl.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

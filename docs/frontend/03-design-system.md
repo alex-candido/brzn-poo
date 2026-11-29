@@ -13,13 +13,17 @@ Tudo fica em `src/main/resources/assets/`, como no Rails:
 | `assets/stylesheets/application.tailwind.css` | **Tokens** (variáveis `--brzn-*` em `:root`) e **componentes base** (`@layer components`, com `@apply`) |
 | `tailwind.config.js` | Liga os tokens ao Tailwind (cores, fontes, sombras, texturas) e define onde procurar classes |
 | `assets/builds/application.css` | CSS **compilado** (não versionado), servido em `/assets/application.css` |
-| `assets/bundles/application.js` | JS da aplicação (mapa, HTMX, ícones), servido em `/assets/application.js` |
+| `src/main/resources/javascript/application.js` | **fonte** do JS (importa `htmx.org`, `maplibre-gl` e `lucide` do npm) |
+| `assets/builds/application.js` | **bundle** gerado pelo esbuild, servido em `/assets/application.js` |
+| `package.json` | versões fixas das dependências de front e scripts `build`/`watch` (esbuild + Tailwind) |
 | `assets/images/` | marca e favicon, servidos em `/assets/...` |
 | `templates/components/atoms.pug`, `molecules.pug`, `organisms/` | Componentes Pug (mixins) que usam as classes acima |
 
+**Build (como `jsbundling-rails` + `tailwindcss-rails`):** `npm run build` gera os dois arquivos em `assets/builds/`.
+
 **Compilação:**
-- no desenvolvimento, `docker compose up css dev`: o serviço `css` recompila a cada mudança nos templates;
-- no build, o estágio `css` do `Dockerfile` gera o arquivo minificado antes do Maven empacotar.
+- no desenvolvimento, `docker compose up assets dev`: o serviço `assets` recompila o JS e o CSS a cada mudança;
+- no build, o estágio `assets` do `Dockerfile` roda `npm ci && npm run build` antes do Maven empacotar.
 
 ## 2. Tokens
 

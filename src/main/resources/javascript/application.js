@@ -1,15 +1,22 @@
-// BRZN POO: ícones, mapa dos locais (MapLibre + OpenFreeMap) e "usar minha localização".
+// BRZN POO: JS da aplicação (fonte). O esbuild gera assets/builds/application.js.
+// Ícones (Lucide), mapa dos locais (MapLibre + OpenFreeMap), HTMX e "usar minha localização".
+import htmx from "htmx.org";
+import maplibregl from "maplibre-gl";
+import { createIcons, icons } from "lucide";
+
+window.htmx = htmx;
+
 (function () {
   const STYLE = "https://tiles.openfreemap.org/styles/liberty";
   let map = null;
 
   function renderIcons() {
-    if (window.lucide) window.lucide.createIcons();
+    createIcons({ icons });
   }
 
   function renderMap() {
     const el = document.getElementById("venue-map");
-    if (!el || !window.maplibregl) return;
+    if (!el) return;
     if (map) { map.remove(); map = null; }
 
     const markers = [...document.querySelectorAll("[data-marker]")].map((m) => ({
