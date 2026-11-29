@@ -114,13 +114,23 @@ function recenter() {
 </script>
 
 <template>
-  <div class="relative h-full w-full overflow-hidden rounded-2xl bg-line ring-1 ring-line">
-    <div ref="container" class="h-full w-full" />
-    <button v-if="showAreaButton" type="button" class="btn-outline btn-sm absolute bottom-4 left-4 z-10 shadow-card" @click="searchArea">
-      <ScanSearch class="h-4 w-4" /> Buscar nesta área
+  <div class="brzn-bars-map">
+    <div ref="container" class="map-canvas" />
+    <button v-if="showAreaButton" type="button" class="map-area-button btn-outline btn-sm" @click="searchArea">
+      <ScanSearch class="icon" /> Buscar nesta área
     </button>
-    <button type="button" class="btn-icon absolute right-4 bottom-4 z-10 shadow-card" aria-label="Recentralizar" @click="recenter">
-      <LocateFixed class="h-4 w-4" />
+    <button type="button" class="map-recenter-button btn-icon" aria-label="Recentralizar" @click="recenter">
+      <LocateFixed class="icon" />
     </button>
   </div>
 </template>
+
+<style>
+.brzn-bars-map {
+  @apply relative h-full w-full overflow-hidden rounded-2xl bg-line ring-1 ring-line;
+
+  .map-canvas { @apply h-full w-full; }
+  .map-area-button { @apply absolute bottom-4 left-4 z-10 shadow-card; }
+  .map-recenter-button { @apply absolute right-4 bottom-4 z-10 shadow-card; }
+}
+</style>

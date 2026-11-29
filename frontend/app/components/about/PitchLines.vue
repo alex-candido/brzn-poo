@@ -1,6 +1,6 @@
 <template>
   <!-- Desenho de um campo em linhas finas (fundo decorativo, SVG próprio) -->
-  <svg viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+  <svg class="brzn-about-pitch-lines" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
     <rect x="40" y="40" width="1120" height="560" rx="8" />
     <path d="M600 40v560" />
     <circle cx="600" cy="320" r="90" />

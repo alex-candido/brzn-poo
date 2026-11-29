@@ -7,5 +7,5 @@ const svg = computed(() => pinSvg(props.state))
 </script>
 
 <template>
-  <span class="map-pin inline-block" :data-state="state" v-html="svg" />
+  <span class="brzn-shared-map-pin map-pin inline-block" :data-state="state" v-html="svg" />
 </template>

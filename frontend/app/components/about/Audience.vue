@@ -10,19 +10,35 @@ const cards = [
 
 <template>
   <!-- "Diga quem você é…" com cards por público, sobre o desenho de um campo (como no FANZO) -->
-  <section id="para-bares" class="relative overflow-hidden bg-pitch-800 text-white">
-    <AboutPitchLines class="pointer-events-none absolute inset-0 h-full w-full text-white/[0.06]" />
-    <div class="container-page relative py-16 lg:py-20">
-      <h2 class="section-title max-w-4xl">Diga quem você é, <em class="text-volt-400">e a gente mostra</em> como o BRZN ajuda</h2>
-      <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <NuxtLink v-for="card in cards" :key="card.title" :to="card.to" class="group flex flex-col justify-between gap-6 rounded-2xl bg-pitch-900/80 p-5 ring-1 ring-white/10 transition hover:bg-pitch-700">
+  <section id="para-bares" class="brzn-about-audience">
+    <AboutPitchLines class="audience-pitch" />
+    <div class="audience-content container-page">
+      <h2 class="audience-title section-title">Diga quem você é, <em class="text-volt-400">e a gente mostra</em> como o BRZN ajuda</h2>
+      <div class="audience-grid">
+        <NuxtLink v-for="card in cards" :key="card.title" :to="card.to" class="audience-card">
           <div>
-            <h3 class="display text-3xl text-white">{{ card.title }}</h3>
-            <p class="mt-2 text-sm text-white/70">{{ card.text }}</p>
+            <h3 class="audience-card-title">{{ card.title }}</h3>
+            <p class="audience-card-text">{{ card.text }}</p>
           </div>
-          <span class="flex items-center justify-between rounded-xl bg-white/5 px-4 py-2.5 text-sm font-semibold group-hover:bg-white/10">{{ card.cta }} <ChevronRight class="h-4 w-4" /></span>
+          <span class="audience-card-cta">{{ card.cta }} <ChevronRight class="icon" /></span>
         </NuxtLink>
       </div>
     </div>
   </section>
 </template>
+
+<style>
+.brzn-about-audience {
+  @apply relative overflow-hidden bg-pitch-800 text-white;
+
+  .audience-pitch { @apply pointer-events-none absolute inset-0 h-full w-full text-white/[0.06]; }
+  .audience-content { @apply relative py-16 lg:py-20; }
+  .audience-title { @apply max-w-4xl; }
+  .audience-grid { @apply mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3; }
+  .audience-card { @apply flex flex-col justify-between gap-6 rounded-2xl bg-pitch-900/80 p-5 ring-1 ring-white/10 transition hover:bg-pitch-700; }
+  .audience-card-title { @apply display text-3xl text-white; }
+  .audience-card-text { @apply mt-2 text-sm text-white/70; }
+  .audience-card-cta { @apply flex items-center justify-between rounded-xl bg-white/5 px-4 py-2.5 text-sm font-semibold; }
+  .audience-card:hover .audience-card-cta { @apply bg-white/10; }
+}
+</style>

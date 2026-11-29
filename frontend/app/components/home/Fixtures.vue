@@ -8,10 +8,19 @@ const sport = defineModel<string | undefined>('sport')
 </script>
 
 <template>
-  <section class="bg-[linear-gradient(to_bottom,#fff_0,#fff_14rem,var(--color-mist)_14rem)] pt-12 pb-16">
+  <section class="brzn-home-fixtures">
     <div class="container-page">
-      <h2 class="hero-title text-center text-ink">Próximos jogos</h2>
+      <h2 class="fixtures-title hero-title">Próximos jogos</h2>
       <FixturesBoard v-model:day="day" v-model:sport="sport" :panel="panel" :pending="pending" class="mt-8" />
     </div>
   </section>
 </template>
+
+<style>
+/* fundo em dois tons: branco atrás do título, cinza atrás da grade (como no FANZO) */
+.brzn-home-fixtures {
+  @apply bg-[linear-gradient(to_bottom,#fff_0,#fff_14rem,var(--color-mist)_14rem)] pt-12 pb-16;
+
+  .fixtures-title { @apply text-center text-ink; }
+}
+</style>

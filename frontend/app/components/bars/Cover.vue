@@ -21,13 +21,26 @@ const initials = computed(() => (props.name ?? '').split(/\s+/).filter(w => w.le
 </script>
 
 <template>
-  <div class="relative overflow-hidden">
-    <img v-if="imageUrl" :src="imageUrl" :alt="name" class="h-full w-full object-cover">
-    <div v-else class="h-full w-full bg-gradient-to-br" :class="tone">
-      <div class="absolute inset-0" :style="{ background: pattern }" />
-      <SharedBrandSymbol class="absolute -right-6 -bottom-8 h-40 w-40 text-white/[0.07]" />
-      <span class="display absolute bottom-3 left-4 text-6xl text-volt-400/90">{{ initials }}</span>
+  <div class="brzn-bars-cover">
+    <img v-if="imageUrl" :src="imageUrl" :alt="name" class="cover-image">
+    <div v-else class="cover-art" :class="tone">
+      <div class="cover-pattern" :style="{ background: pattern }" />
+      <SharedBrandSymbol class="cover-symbol" />
+      <span class="cover-initials display">{{ initials }}</span>
     </div>
-    <span v-if="typeLabel" class="badge-type absolute top-3 right-3">{{ typeLabel }}</span>
+    <span v-if="typeLabel" class="cover-type badge-type">{{ typeLabel }}</span>
   </div>
 </template>
+
+<style>
+.brzn-bars-cover {
+  @apply relative overflow-hidden;
+
+  .cover-image { @apply h-full w-full object-cover; }
+  .cover-art { @apply h-full w-full bg-gradient-to-br; }
+  .cover-pattern { @apply absolute inset-0; }
+  .cover-symbol { @apply absolute -right-6 -bottom-8 h-40 w-40 text-white/[0.07]; }
+  .cover-initials { @apply absolute bottom-3 left-4 text-6xl text-volt-400/90; }
+  .cover-type { @apply absolute top-3 right-3; }
+}
+</style>

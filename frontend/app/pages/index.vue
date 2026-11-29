@@ -27,6 +27,6 @@ const { data: panel, pending } = await useAsyncData('panel', () => fetchPanel({ 
     <HomeBanner />
     <HomeFixtures v-model:day="day" v-model:sport="sport" :panel="panel" :pending="pending" />
     <HomeHowItWorks />
-    <HomeVenueCta />
+    <HomeBarCta />
   </div>
 </template>

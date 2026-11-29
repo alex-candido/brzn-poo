@@ -24,7 +24,7 @@ const clear = () => router.replace({ query: {}, path: route.path })
 </script>
 
 <template>
-  <div>
+  <div class="brzn-bars-search">
     <BarsFilterBar :filters="filters" :options="options" :location-label="locationLabel" @update="update" />
     <BarsResults
       :result="result" :venues="venues" :pending="pending" :has-more="hasMore" :loading-more="loadingMore"

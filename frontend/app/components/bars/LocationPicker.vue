@@ -22,26 +22,46 @@ function pick(slug: string) {
 <template>
   <Popover v-model:open="open">
     <PopoverTrigger as-child>
-      <button type="button" class="flex h-11 w-full items-center justify-between gap-2 rounded-full border border-line bg-white px-4 text-left text-sm transition hover:border-pitch-900">
-        <span class="flex items-center gap-2 truncate"><MapPin class="h-4 w-4 text-muted-foreground" />{{ props.label }}</span>
-        <ChevronDown class="h-4 w-4 text-muted-foreground" />
+      <button type="button" class="brzn-bars-location-picker">
+        <span class="location-picker-label"><MapPin class="icon text-muted-foreground" />{{ props.label }}</span>
+        <ChevronDown class="icon text-muted-foreground" />
       </button>
     </PopoverTrigger>
-    <PopoverContent align="start" class="w-72 rounded-2xl p-2">
-      <button type="button" class="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-sm font-semibold text-pitch-700 hover:bg-mist" @click="useDevice">
-        <LocateFixed class="h-4 w-4" /> Usar minha localização
+    <PopoverContent align="start" class="brzn-bars-location-picker-menu">
+      <button type="button" class="location-picker-device" @click="useDevice">
+        <LocateFixed class="icon" /> Usar minha localização
       </button>
-      <div class="my-1 h-px bg-line" />
-      <div class="max-h-72 overflow-y-auto">
+      <div class="location-picker-divider" />
+      <div class="location-picker-list">
         <button
           v-for="n in neighborhoods" :key="n.slug" type="button"
-          class="flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-sm hover:bg-mist"
-          :class="n.selected && 'bg-mist font-semibold'"
+          class="location-picker-option" :class="{ 'is-selected': n.selected }"
           @click="pick(n.slug!)"
         >
-          {{ n.name }} <Check v-if="n.selected" class="h-4 w-4 text-pitch-700" />
+          {{ n.name }} <Check v-if="n.selected" class="icon text-pitch-700" />
         </button>
       </div>
     </PopoverContent>
   </Popover>
 </template>
+
+<style>
+.brzn-bars-location-picker {
+  @apply flex h-11 w-full items-center justify-between gap-2 rounded-full border border-line bg-white px-4 text-left text-sm transition hover:border-pitch-900;
+
+  .location-picker-label { @apply flex items-center gap-2 truncate; }
+}
+
+/* o menu é renderizado fora (portal do Popover), por isso tem rótulo próprio */
+.brzn-bars-location-picker-menu {
+  @apply w-72 rounded-2xl p-2;
+
+  .location-picker-device { @apply flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-sm font-semibold text-pitch-700 hover:bg-mist; }
+  .location-picker-divider { @apply my-1 h-px bg-line; }
+  .location-picker-list { @apply max-h-72 overflow-y-auto; }
+  .location-picker-option {
+    @apply flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-sm hover:bg-mist;
+    &.is-selected { @apply bg-mist font-semibold; }
+  }
+}
+</style>

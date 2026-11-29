@@ -1,3 +1,3 @@
 <template>
-  <span class="pill-time"><slot /></span>
+  <span class="brzn-shared-time-pill pill-time"><slot /></span>
 </template>

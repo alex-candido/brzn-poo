@@ -14,23 +14,32 @@ const sportName = computed(() => props.panel?.sports?.find(s => s.selected)?.nam
 </script>
 
 <template>
-  <div>
+  <div class="brzn-fixtures-board">
     <FixturesDateTabs v-model="day" :days="panel?.days" />
-    <div v-if="sportName" class="mt-4 flex justify-center">
-      <button type="button" class="chip chip-active" @click="sport = undefined">{{ sportName }} <X class="h-3.5 w-3.5" /></button>
+    <div v-if="sportName" class="board-sport">
+      <button type="button" class="chip chip-active" @click="sport = undefined">{{ sportName }} <X class="icon-sm" /></button>
     </div>
-    <div class="mt-8">
+    <div class="board-content">
       <FixturesBoardSkeleton v-if="!panel || pending" />
-      <div v-else-if="panel.fixtures?.length" class="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+      <div v-else-if="panel.fixtures?.length" class="board-grid">
         <FixturesCard v-for="fixture in panel.fixtures" :key="fixture.code" :fixture="fixture" />
       </div>
-      <div v-else class="mx-auto max-w-md">
+      <div v-else class="board-empty">
         <SharedEmptyState :icon="CalendarX" text="Nenhum jogo neste dia.">
           <button v-if="panel.nextDayWithEvents" type="button" class="btn-outline btn-sm" @click="day = panel.nextDayWithEvents.param!">
-            Ver jogos de {{ panel.nextDayWithEvents.label }} <ArrowRight class="h-4 w-4" />
+            Ver jogos de {{ panel.nextDayWithEvents.label }} <ArrowRight class="icon" />
           </button>
         </SharedEmptyState>
       </div>
     </div>
   </div>
 </template>
+
+<style>
+.brzn-fixtures-board {
+  .board-sport { @apply mt-4 flex justify-center; }
+  .board-content { @apply mt-8; }
+  .board-grid { @apply grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5; }
+  .board-empty { @apply mx-auto max-w-md; }
+}
+</style>
