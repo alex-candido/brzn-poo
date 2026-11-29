@@ -23,20 +23,12 @@ class BrznPropertiesTest {
 
 	@Test
 	void shouldStartWithValidConfig() {
-		runner.withPropertyValues("brzn.seed.enabled=true", "brzn.search.default-neighborhood=aldeota")
+		runner.withPropertyValues("brzn.seed.enabled=true")
 				.run(ctx -> assertThat(ctx).hasNotFailed());
 	}
 
 	@Test
 	void shouldFailWhenSeedFlagIsMissing() {
-		runner.withPropertyValues("brzn.search.default-neighborhood=aldeota")
-				.run(ctx -> assertThat(ctx.getStartupFailure()).rootCause().hasMessageContaining("BRZN_SEED_ENABLED"));
-	}
-
-	@Test
-	void shouldFailWithUnknownNeighborhood() {
-		runner.withPropertyValues("brzn.seed.enabled=true", "brzn.search.default-neighborhood=copacabana")
-				.run(ctx -> assertThat(ctx.getStartupFailure()).rootCause()
-						.hasMessageContaining("BRZN_SEARCH_DEFAULT_NEIGHBORHOOD"));
+		runner.run(ctx -> assertThat(ctx.getStartupFailure()).rootCause().hasMessageContaining("BRZN_SEED_ENABLED"));
 	}
 }

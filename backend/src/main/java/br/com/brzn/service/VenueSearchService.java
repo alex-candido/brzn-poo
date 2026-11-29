@@ -13,7 +13,6 @@ import java.util.stream.Collectors;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import br.com.brzn.config.BrznProperties;
 import br.com.brzn.dto.FixtureSummary;
 import br.com.brzn.dto.VenueCard;
 import br.com.brzn.dto.VenueSearchParams;
@@ -21,6 +20,7 @@ import br.com.brzn.dto.VenueSearchResult;
 import br.com.brzn.exception.NotFoundException;
 import br.com.brzn.model.Amenity;
 import br.com.brzn.model.Event;
+import br.com.brzn.model.Region;
 import br.com.brzn.model.Screening;
 import br.com.brzn.model.Venue;
 import br.com.brzn.repository.EventRepository;
@@ -29,8 +29,6 @@ import br.com.brzn.repository.VenueRepository;
 import br.com.brzn.repository.VenueRepository.VenueDistance;
 import br.com.brzn.service.support.EventVisibility;
 import br.com.brzn.service.support.Formats;
-import br.com.brzn.service.support.Neighborhoods;
-import br.com.brzn.service.support.Neighborhoods.Neighborhood;
 import br.com.brzn.service.support.VenueLabels;
 
 /**
@@ -48,15 +46,15 @@ public class VenueSearchService {
 	private final EventRepository events;
 	private final ScreeningRepository screenings;
 	private final Clock clock;
-	private final Neighborhood defaultOrigin;
+	private final RegionService regions;
 
 	public VenueSearchService(VenueRepository venues, EventRepository events, ScreeningRepository screenings,
-			Clock clock, BrznProperties properties) {
+			Clock clock, RegionService regions) {
 		this.venues = venues;
 		this.events = events;
 		this.screenings = screenings;
 		this.clock = clock;
-		this.defaultOrigin = Neighborhoods.find(properties.search().defaultNeighborhood()).orElseThrow();
+		this.regions = regions;
 	}
 
 	/** Locais por página na busca ("Ver mais bares" traz a próxima). */
@@ -72,18 +70,22 @@ public class VenueSearchService {
 			eventId = events.findByCode(eventCode).orElseThrow(() -> new NotFoundException("event.not-found")).getId();
 		}
 
-		String originLabel;
-		double lat;
-		double lng;
+		// a origem: o aparelho, um bairro da região ou o centro da região
+		Region region = regions.resolve(params.region());
+		String originLabel = region.getLabel();
+		double lat = region.getLatitude();
+		double lng = region.getLongitude();
 		if (params.hasDeviceLocation()) {
 			originLabel = "sua localização";
 			lat = params.lat();
 			lng = params.lng();
 		} else {
-			Neighborhood origin = Neighborhoods.find(params.neighborhood()).orElse(defaultOrigin);
-			originLabel = origin.name();
-			lat = origin.latitude();
-			lng = origin.longitude();
+			var neighborhood = regions.neighborhood(region, params.neighborhood());
+			if (neighborhood.isPresent()) {
+				originLabel = neighborhood.get().name();
+				lat = neighborhood.get().latitude();
+				lng = neighborhood.get().longitude();
+			}
 		}
 
 		String type = params.type() == null ? null : params.type().name();
@@ -94,19 +96,20 @@ public class VenueSearchService {
 		Double neLat = area ? params.neLat() : null;
 		Double neLng = area ? params.neLng() : null;
 
-		long total = venues.countPublic(type, eventId, amenities, params.amenities().size(), swLat, swLng, neLat, neLng, null);
+		long total = venues.countPublic(type, eventId, amenities, params.amenities().size(), swLat, swLng, neLat, neLng, null,
+				region.getId());
 		List<VenueDistance> page = venues.searchPublic(lat, lng, type, eventId, amenities, params.amenities().size(),
-				swLat, swLng, neLat, neLng, null, PAGE_SIZE, params.page() * PAGE_SIZE);
+				swLat, swLng, neLat, neLng, null, region.getId(), PAGE_SIZE, params.page() * PAGE_SIZE);
 		boolean hasMore = (long) (params.page() + 1) * PAGE_SIZE < total;
 		return new VenueSearchResult(area ? "a área do mapa" : originLabel, lat, lng, total, params.page(), hasMore,
 				area, cards(page));
 	}
 
-	/** Os bares mais próximos de um bar, sem ele mesmo. */
+	/** Os bares mais próximos de um bar (na mesma região), sem ele mesmo. */
 	@Transactional(readOnly = true)
-	public List<VenueCard> nearby(Venue venue) {
+	public List<VenueCard> nearby(Venue venue, Region region) {
 		return cards(venues.searchPublic(venue.getPlace().getLatitude(), venue.getPlace().getLongitude(), null, null, "",
-				0, null, null, null, null, venue.getId(), NEARBY_SIZE, 0));
+				0, null, null, null, null, venue.getId(), region.getId(), NEARBY_SIZE, 0));
 	}
 
 	private List<VenueCard> cards(List<VenueDistance> page) {

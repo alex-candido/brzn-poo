@@ -33,6 +33,8 @@ public interface VenueRepository extends JpaRepository<Venue, Long> {
 	 * Filtros da busca pública, comuns à listagem e à contagem. Todos opcionais (nulo = sem filtro):
 	 * tipo, evento no catálogo de exibição (RF05), comodidades (todas exigidas, RF07), área visível do
 	 * mapa ("Buscar nesta área") e um local a excluir (bares próximos de um bar).
+	 * O bar precisa estar dentro de uma região ativa (a {@code regionId}, ou qualquer uma se nulo):
+	 * bares de cidades que a plataforma não atende não aparecem.
 	 */
 	String PUBLIC_FILTERS = """
 			from venue v
@@ -40,6 +42,10 @@ public interface VenueRepository extends JpaRepository<Venue, Long> {
 			where v.status = 'APPROVED'
 			  and v.archived_at is null
 			  and (cast(:excludeId as bigint) is null or v.id <> cast(:excludeId as bigint))
+			  and exists (select 1 from region r
+			              where r.active
+			                and (cast(:regionId as bigint) is null or r.id = cast(:regionId as bigint))
+			                and ST_DWithin(p.location, r.center, r.radius_km * 1000))
 			  and (cast(:type as varchar) is null or v.type = cast(:type as varchar))
 			  and (cast(:eventId as bigint) is null
 			       or exists (select 1 from screening s where s.venue_id = v.id and s.event_id = cast(:eventId as bigint)))
@@ -59,11 +65,11 @@ public interface VenueRepository extends JpaRepository<Venue, Long> {
 			order by distance_km
 			limit :limit offset :offset""")
 	List<VenueDistance> searchPublic(double lat, double lng, String type, Long eventId, String amenities,
-			int amenityCount, Double swLat, Double swLng, Double neLat, Double neLng, Long excludeId, int limit,
-			int offset);
+			int amenityCount, Double swLat, Double swLng, Double neLat, Double neLng, Long excludeId, Long regionId,
+			int limit, int offset);
 
 	/** Quantos locais a busca encontra (para "N locais" e "Ver mais"). */
 	@Query(nativeQuery = true, value = "select count(*) " + PUBLIC_FILTERS)
 	long countPublic(String type, Long eventId, String amenities, int amenityCount, Double swLat, Double swLng,
-			Double neLat, Double neLng, Long excludeId);
+			Double neLat, Double neLng, Long excludeId, Long regionId);
 }

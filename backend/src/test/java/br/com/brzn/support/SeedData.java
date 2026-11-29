@@ -38,4 +38,9 @@ public final class SeedData {
 	public static int venueCount() {
 		return CsvSeedFile.read("venues.csv").size();
 	}
+
+	/** Bairros distintos dos locais (venues.csv): a lista do "Perto de" sai deles. */
+	public static Set<String> neighborhoods() {
+		return CsvSeedFile.read("venues.csv").stream().map(r -> r.require("neighborhood")).collect(Collectors.toSet());
+	}
 }

@@ -8,7 +8,6 @@ x-app-env: &app-env
   BRZN_DB_USER: ${BRZN_DB_USER:?defina BRZN_DB_USER no .env}
   BRZN_DB_PASSWORD: ${BRZN_DB_PASSWORD:?defina BRZN_DB_PASSWORD no .env}
   BRZN_SEED_ENABLED: ${BRZN_SEED_ENABLED:?defina BRZN_SEED_ENABLED no .env}
-  BRZN_SEARCH_DEFAULT_NEIGHBORHOOD: ${BRZN_SEARCH_DEFAULT_NEIGHBORHOOD:?defina BRZN_SEARCH_DEFAULT_NEIGHBORHOOD no .env}
 
 x-maven: &maven
   image: maven:3-eclipse-temurin-25

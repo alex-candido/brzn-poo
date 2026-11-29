@@ -7,24 +7,26 @@ import br.com.brzn.model.VenueType;
 /**
  * Parâmetros da busca de locais (RF06, RF07). Todos opcionais:
  * <ul>
- * <li>localização: {@code neighborhood} ou {@code lat}+{@code lng} ("usar minha localização"); sem
- * nenhum, a busca parte do bairro padrão (BRZN_SEARCH_DEFAULT_NEIGHBORHOOD);</li>
+ * <li>{@code region}: a região atendida (slug); desconhecida ou inativa vira a região padrão. A busca
+ * só traz bares dentro do raio dela;</li>
+ * <li>localização: {@code neighborhood} (um bairro da região) ou {@code lat}+{@code lng} ("usar minha
+ * localização"); sem nenhum, a busca parte do centro da região;</li>
  * <li>{@code type} e {@code amenities} (todas exigidas);</li>
  * <li>{@code swLat, swLng, neLat, neLng}: a área visível do mapa ("Buscar nesta área");</li>
  * <li>{@code page}: paginação incremental ("Ver mais bares"), começando em 0.</li>
  * </ul>
  */
-public record VenueSearchParams(String neighborhood, Double lat, Double lng, VenueType type, Set<String> amenities,
-		Double swLat, Double swLng, Double neLat, Double neLng, Integer page) {
+public record VenueSearchParams(String region, String neighborhood, Double lat, Double lng, VenueType type,
+		Set<String> amenities, Double swLat, Double swLng, Double neLat, Double neLng, Integer page) {
 
 	public VenueSearchParams {
 		amenities = amenities == null ? Set.of() : Set.copyOf(amenities);
 		page = page == null || page < 0 ? 0 : page;
 	}
 
-	/** Atalho para buscas sem área do mapa nem paginação. */
+	/** Atalho para buscas na região padrão, sem área do mapa nem paginação. */
 	public VenueSearchParams(String neighborhood, Double lat, Double lng, VenueType type, Set<String> amenities) {
-		this(neighborhood, lat, lng, type, amenities, null, null, null, null, 0);
+		this(null, neighborhood, lat, lng, type, amenities, null, null, null, null, 0);
 	}
 
 	public boolean hasDeviceLocation() {

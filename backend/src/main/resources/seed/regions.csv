@@ -1,0 +1,6 @@
+# Regiões atendidas (tabela region): centro + raio. Um bar pertence à região se está dentro do raio.
+# active: aparece no site. default: a região de quem chega sem escolher (só uma, e ativa).
+# Recife fica inativa de propósito: mostra que a plataforma liga e desliga cidades sem mexer no código.
+slug;name;state;latitude;longitude;radius_km;active;default
+fortaleza;Fortaleza;CE;-3.7275;-38.5270;40;true;true
+recife;Recife;PE;-8.0631;-34.8711;35;false;false

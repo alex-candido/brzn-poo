@@ -1,6 +1,7 @@
 package br.com.brzn.controller.api;
 
 import static org.hamcrest.Matchers.hasSize;
+import static org.hamcrest.Matchers.startsWith;
 import static org.hamcrest.Matchers.not;
 import static org.hamcrest.Matchers.containsString;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -83,7 +84,15 @@ class ApiTest {
 				.andExpect(jsonPath("$.neighborhoods[?(@.slug == 'meireles')].selected").value(true))
 				.andExpect(jsonPath("$.amenities[?(@.slug == 'wifi')].selected").value(true));
 		mvc.perform(get("/api/v1/navigation")).andExpect(status().isOk())
-				.andExpect(jsonPath("$.sports[0].label").value("Futebol"));
+				.andExpect(jsonPath("$.sports[0].label").value("Futebol"))
+				.andExpect(jsonPath("$.neighborhoods[0].href").value(startsWith("/venues?region=fortaleza&neighborhood=")));
+		// só as regiões ativas: Recife existe no seed, mas está desligada
+		mvc.perform(get("/api/v1/regions")).andExpect(status().isOk())
+				.andExpect(jsonPath("$", hasSize(1)))
+				.andExpect(jsonPath("$[0].slug").value("fortaleza"))
+				.andExpect(jsonPath("$[0].isDefault").value(true));
+		mvc.perform(get("/api/v1/venues/boteco-do-mariano")).andExpect(status().isOk())
+				.andExpect(jsonPath("$.neighborhoodHref").value("/venues?region=fortaleza&neighborhood=meireles"));
 	}
 
 	@Test

@@ -24,7 +24,6 @@ import br.com.brzn.repository.CompetitorRepository;
 import br.com.brzn.repository.EventRepository;
 import br.com.brzn.repository.VenueRepository;
 import br.com.brzn.service.support.EventVisibility;
-import br.com.brzn.service.support.Neighborhoods;
 import br.com.brzn.service.support.VenueLabels;
 
 /**
@@ -46,18 +45,21 @@ public class SearchService {
 	private final VenueRepository venues;
 	private final EventRepository events;
 	private final Clock clock;
+	private final RegionService regions;
 
 	public SearchService(CompetitorRepository competitors, CompetitionRepository competitions, VenueRepository venues,
-			EventRepository events, Clock clock) {
+			EventRepository events, Clock clock, RegionService regions) {
 		this.competitors = competitors;
 		this.competitions = competitions;
 		this.venues = venues;
 		this.events = events;
 		this.clock = clock;
+		this.regions = regions;
 	}
 
+	/** Busca global. Bares: só os das regiões atendidas. Bairros: os da região que o site está mostrando. */
 	@Transactional(readOnly = true)
-	public SearchResults search(String query) {
+	public SearchResults search(String query, String regionSlug) {
 		String q = normalize(query);
 		if (q.length() < MIN_QUERY) {
 			return new SearchResults(query == null ? "" : query.trim(), true, List.of());
@@ -77,14 +79,17 @@ public class SearchService {
 		add(groups, "Bares", "beer", venues.findAll().stream()
 				.filter(Venue::isPublic)
 				.filter(v -> matches(v.getName(), q))
+				.filter(v -> regions.containing(v.getPlace().getLatitude(), v.getPlace().getLongitude()).isPresent())
 				.sorted(Comparator.comparing(Venue::getName))
 				.limit(GROUP_SIZE)
 				.map(v -> new SearchHit(v.getName(), VenueLabels.type(v.getType()), "/venues/" + v.getSlug(), null))
 				.toList());
-		add(groups, "Bairros", "map-pin", Neighborhoods.all().stream()
+		var region = regions.resolve(regionSlug);
+		add(groups, "Bairros", "map-pin", regions.neighborhoods(region).stream()
 				.filter(n -> matches(n.name(), q))
 				.limit(GROUP_SIZE)
-				.map(n -> new SearchHit(n.name(), "Bares perto de " + n.name(), "/venues?neighborhood=" + n.slug(), null))
+				.map(n -> new SearchHit(n.name(), "Bares perto de " + n.name(),
+						RegionService.neighborhoodHref(region, n.name()), null))
 				.toList());
 		add(groups, "Competições", "trophy", competitions.findAll().stream()
 				.filter(c -> matches(c.getName(), q))

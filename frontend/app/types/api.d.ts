@@ -62,7 +62,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Busca global: times, bares, bairros e competições (ignora acentos) */
+        /** Busca global: times, bares, bairros da região e competições (ignora acentos) */
         get: operations["search_1"];
         put?: never;
         post?: never;
@@ -79,8 +79,25 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Opções dos filtros da busca de bares, com o que está selecionado */
+        /** Opções dos filtros da busca de bares (bairros da região), com o que está selecionado */
         get: operations["searchOptions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/{version}/regions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Regiões atendidas (ativas), com a padrão marcada: o seletor do header */
+        get: operations["regions"];
         put?: never;
         post?: never;
         delete?: never;
@@ -96,7 +113,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Links do menu lateral e do rodapé (esportes, competições e bairros) */
+        /** Links do menu lateral e do rodapé (esportes, competições e bairros da região) */
         get: operations["navigation"];
         put?: never;
         post?: never;
@@ -282,6 +299,21 @@ export interface components {
             label?: string;
             selected?: boolean;
         };
+        RegionView: {
+            slug?: string;
+            name?: string;
+            state?: string;
+            label?: string;
+            /** Format: double */
+            latitude?: number;
+            /** Format: double */
+            longitude?: number;
+            /** Format: double */
+            radiusKm?: number;
+            /** Format: int64 */
+            venueCount?: number;
+            isDefault?: boolean;
+        };
         Link: {
             label?: string;
             href?: string;
@@ -352,6 +384,7 @@ export interface operations {
     search: {
         parameters: {
             query?: {
+                region?: string;
                 neighborhood?: string;
                 lat?: number;
                 lng?: number;
@@ -407,6 +440,7 @@ export interface operations {
         parameters: {
             query?: {
                 q?: string;
+                region?: string;
             };
             header?: never;
             path?: never;
@@ -428,6 +462,7 @@ export interface operations {
     searchOptions: {
         parameters: {
             query?: {
+                region?: string;
                 neighborhood?: string;
                 type?: "BAR" | "PUB" | "SPORTS_BAR" | "RESTAURANT" | "BREWERY" | "GYM" | "OTHER";
                 amenities?: string[];
@@ -449,9 +484,31 @@ export interface operations {
             };
         };
     };
-    navigation: {
+    regions: {
         parameters: {
             query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RegionView"][];
+                };
+            };
+        };
+    };
+    navigation: {
+        parameters: {
+            query?: {
+                region?: string;
+            };
             header?: never;
             path?: never;
             cookie?: never;

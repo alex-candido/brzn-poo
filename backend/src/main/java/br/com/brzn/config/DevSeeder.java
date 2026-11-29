@@ -23,6 +23,7 @@ import br.com.brzn.model.CompetitorType;
 import br.com.brzn.model.Event;
 import br.com.brzn.model.EventStatus;
 import br.com.brzn.model.OpeningPeriod;
+import br.com.brzn.model.Region;
 import br.com.brzn.model.Organization;
 import br.com.brzn.model.Place;
 import br.com.brzn.model.Screening;
@@ -37,12 +38,13 @@ import br.com.brzn.repository.CompetitorRepository;
 import br.com.brzn.repository.EventRepository;
 import br.com.brzn.repository.OrganizationRepository;
 import br.com.brzn.repository.PlaceRepository;
+import br.com.brzn.repository.RegionRepository;
 import br.com.brzn.repository.ScreeningRepository;
 import br.com.brzn.repository.SportRepository;
 import br.com.brzn.repository.VenueRepository;
 
 /**
- * Dados de desenvolvimento, lidos dos CSVs em {@code resources/seed/}: organizações, locais,
+ * Dados de desenvolvimento, lidos dos CSVs em {@code resources/seed/}: regiões atendidas, organizações, locais,
  * competições, competidores, canais, eventos e o catálogo de exibição. Esportes e comodidades são
  * dados de referência e vêm das migrations.
  *
@@ -60,6 +62,7 @@ public class DevSeeder implements CommandLineRunner {
 	private final EventRepository events;
 	private final OrganizationRepository organizations;
 	private final PlaceRepository places;
+	private final RegionRepository regions;
 	private final VenueRepository venues;
 	private final AmenityRepository amenities;
 	private final ScreeningRepository screenings;
@@ -68,7 +71,7 @@ public class DevSeeder implements CommandLineRunner {
 
 	public DevSeeder(SportRepository sports, CompetitionRepository competitions, CompetitorRepository competitors,
 			ChannelRepository channels, EventRepository events, OrganizationRepository organizations,
-			PlaceRepository places, VenueRepository venues, AmenityRepository amenities,
+			PlaceRepository places, RegionRepository regions, VenueRepository venues, AmenityRepository amenities,
 			ScreeningRepository screenings, Clock clock, BrznProperties properties) {
 		this.sports = sports;
 		this.competitions = competitions;
@@ -77,6 +80,7 @@ public class DevSeeder implements CommandLineRunner {
 		this.events = events;
 		this.organizations = organizations;
 		this.places = places;
+		this.regions = regions;
 		this.venues = venues;
 		this.amenities = amenities;
 		this.screenings = screenings;
@@ -89,6 +93,10 @@ public class DevSeeder implements CommandLineRunner {
 	public void run(String... args) {
 		if (!properties.seed().enabled()) {
 			return;
+		}
+		// separado do resto: bancos criados antes da tabela region também recebem as regiões
+		if (regions.count() == 0) {
+			seedRegions();
 		}
 		if (organizations.count() > 0) {
 			refreshEventTimes();
@@ -116,6 +124,17 @@ public class DevSeeder implements CommandLineRunner {
 				event.setStartsAt(now.plus(Duration.ofHours(Long.parseLong(row.require("starts_in_hours")))));
 				event.setStatus(EventStatus.valueOf(row.require("status")));
 			});
+		}
+	}
+
+	private void seedRegions() {
+		for (Row row : CsvSeedFile.read("regions.csv")) {
+			Region region = new Region(row.require("slug"), row.require("name"), row.require("state"),
+					Place.point(Double.parseDouble(row.require("latitude")), Double.parseDouble(row.require("longitude"))),
+					Double.parseDouble(row.require("radius_km")));
+			region.setActive(Boolean.parseBoolean(row.require("active")));
+			region.setDefault(Boolean.parseBoolean(row.require("default")));
+			regions.save(region);
 		}
 	}
 
@@ -185,7 +204,7 @@ public class DevSeeder implements CommandLineRunner {
 				.toList();
 		Map<String, Venue> bySlug = new HashMap<>();
 		for (Row row : CsvSeedFile.read("venues.csv")) {
-			Place place = new Place(row.require("street"), "Fortaleza", "CE", row.require("postal_code"),
+			Place place = new Place(row.require("street"), row.require("city"), row.require("state"), row.require("postal_code"),
 					Place.point(Double.parseDouble(row.require("latitude")), Double.parseDouble(row.require("longitude"))));
 			place.setNumber(row.get("number"));
 			place.setNeighborhood(row.get("neighborhood"));

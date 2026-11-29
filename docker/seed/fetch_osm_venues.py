@@ -127,6 +127,8 @@ def main():
             "street": tags["addr:street"],
             "number": tags.get("addr:housenumber", ""),
             "neighborhood": tags["addr:suburb"],
+            "city": tags.get("addr:city") or "Fortaleza",
+            "state": "CE",
             # o CEP é obrigatório no BRZN; sem CEP no OSM, usa o CEP genérico de Fortaleza
             "postal_code": postcode if len(postcode) == 8 else "60000000",
             "latitude": f"{lat:.6f}",

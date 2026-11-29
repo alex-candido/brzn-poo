@@ -14,18 +14,17 @@ import org.springframework.transaction.annotation.Transactional;
 import br.com.brzn.dto.AmenityOption;
 import br.com.brzn.dto.AmenityView;
 import br.com.brzn.dto.FixtureSummary;
-import br.com.brzn.dto.NeighborhoodOption;
 import br.com.brzn.dto.VenueDetail;
 import br.com.brzn.dto.VenueTypeOption;
 import br.com.brzn.exception.NotFoundException;
 import br.com.brzn.model.Amenity;
+import br.com.brzn.model.Region;
 import br.com.brzn.model.Venue;
 import br.com.brzn.model.VenueType;
 import br.com.brzn.repository.AmenityRepository;
 import br.com.brzn.repository.ScreeningRepository;
 import br.com.brzn.repository.VenueRepository;
 import br.com.brzn.service.support.EventVisibility;
-import br.com.brzn.service.support.Neighborhoods;
 import br.com.brzn.service.support.VenueLabels;
 
 /** Página do local (UC03) e as opções dos filtros de busca. */
@@ -37,20 +36,27 @@ public class VenueService {
 	private final ScreeningRepository screenings;
 	private final Clock clock;
 	private final VenueSearchService searchService;
+	private final RegionService regions;
 
 	public VenueService(VenueRepository venues, AmenityRepository amenities, ScreeningRepository screenings,
-			Clock clock, VenueSearchService searchService) {
+			Clock clock, VenueSearchService searchService, RegionService regions) {
 		this.venues = venues;
 		this.amenities = amenities;
 		this.screenings = screenings;
 		this.clock = clock;
 		this.searchService = searchService;
+		this.regions = regions;
 	}
 
-	/** Só locais públicos (aprovados e não arquivados) têm página (RN20). */
+	/**
+	 * Só locais públicos (aprovados e não arquivados, RN20) e dentro de uma região atendida têm página:
+	 * um bar de uma cidade que a plataforma ainda não atende não aparece.
+	 */
 	@Transactional(readOnly = true)
 	public VenueDetail detail(String slug) {
 		Venue venue = venues.findBySlug(slug).filter(Venue::isPublic)
+				.orElseThrow(() -> new NotFoundException("venue.not-found"));
+		Region region = regions.containing(venue.getPlace().getLatitude(), venue.getPlace().getLongitude())
 				.orElseThrow(() -> new NotFoundException("venue.not-found"));
 		Instant now = Instant.now(clock);
 		List<FixtureSummary> upcoming = screenings.findUpcoming(List.of(venue), now.minus(Duration.ofHours(6))).stream()
@@ -70,7 +76,7 @@ public class VenueService {
 				venue.getInstagram(),
 				handle == null ? null : "https://www.instagram.com/" + handle,
 				place.getNeighborhood(),
-				"/venues?neighborhood=" + Neighborhoods.nearest(place.getLatitude(), place.getLongitude()).slug(),
+				RegionService.neighborhoodHref(region, place.getNeighborhood()),
 				place.getCity(),
 				place.getStreet() + ", " + number + " · " + place.getNeighborhood() + ", " + place.getCity() + "/"
 						+ place.getState(),
@@ -84,19 +90,13 @@ public class VenueService {
 				venue.getOpeningHours().stream().map(VenueLabels::opening).toList(),
 				screenings.findSportNamesByVenue(venue),
 				upcoming,
-				searchService.nearby(venue));
+				searchService.nearby(venue, region));
 	}
 
 	@Transactional(readOnly = true)
 	public List<AmenityOption> amenities(Set<String> selected) {
 		return amenities.findAllByOrderByNameAsc().stream()
 				.map(a -> new AmenityOption(a.getSlug(), a.getName(), selected.contains(a.getSlug())))
-				.toList();
-	}
-
-	public List<NeighborhoodOption> neighborhoods(String selected) {
-		return Neighborhoods.all().stream()
-				.map(n -> new NeighborhoodOption(n.slug(), n.name(), n.slug().equals(selected)))
 				.toList();
 	}
 

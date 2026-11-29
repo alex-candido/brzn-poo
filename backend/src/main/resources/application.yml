@@ -34,5 +34,3 @@ springdoc:
 brzn:
   seed:
     enabled: ${BRZN_SEED_ENABLED:}
-  search:
-    default-neighborhood: ${BRZN_SEARCH_DEFAULT_NEIGHBORHOOD:}

@@ -35,17 +35,17 @@ class SeedAndSearchQueryTest {
 	}
 
 	List<VenueDistance> search(String type, Long eventId) {
-		return venues.searchPublic(LAT, LNG, type, eventId, "", 0, null, null, null, null, null, 100, 0);
+		return venues.searchPublic(LAT, LNG, type, eventId, "", 0, null, null, null, null, null, null, 100, 0);
 	}
 
 	@Test
 	void shouldFilterByAllAmenitiesAndArea() {
-		var withScreen = venues.searchPublic(LAT, LNG, null, null, "big_screen", 1, null, null, null, null, null, 100, 0);
+		var withScreen = venues.searchPublic(LAT, LNG, null, null, "big_screen", 1, null, null, null, null, null, null, 100, 0);
 		assertThat(slugs(withScreen)).containsExactlyInAnyOrderElementsOf(SeedData.venuesWithAmenity("big_screen"));
 		// uma área pequena em volta do centro da Aldeota só traz os bares de lá
-		var area = venues.searchPublic(LAT, LNG, null, null, "", 0, -3.745, -38.505, -3.728, -38.490, null, 100, 0);
+		var area = venues.searchPublic(LAT, LNG, null, null, "", 0, -3.745, -38.505, -3.728, -38.490, null, null, 100, 0);
 		assertThat(area).isNotEmpty().hasSizeLessThan(SeedData.venueCount());
-		assertThat(venues.countPublic(null, null, "", 0, -3.745, -38.505, -3.728, -38.490, null)).isEqualTo(area.size());
+		assertThat(venues.countPublic(null, null, "", 0, -3.745, -38.505, -3.728, -38.490, null, null)).isEqualTo(area.size());
 	}
 
 	Event event(String slug) {
