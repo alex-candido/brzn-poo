@@ -1,10 +1,16 @@
-# starts_in_hours: horas a partir do momento em que a aplicação sobe (negativo = já começou)
-# home/away (futebol) ou title (UFC, F1); channels separados por "|"
+# Jogos de demonstração entre clubes reais (os confrontos e horários são fictícios).
+# starts_in_hours: horas a partir do momento em que a aplicação sobe (negativo = já começou).
+# home/away (futebol, basquete) ou title (UFC, F1); channels separados por "|".
 competition;slug;home;away;title;season;round;starts_in_hours;status;channels
+brasileirao-serie-a;sao-paulo-x-gremio;sao-paulo;gremio;;2026;38ª rodada;-1;LIVE;premiere|globo
 brasileirao-serie-a;fortaleza-x-ceara;fortaleza;ceara;;2026;38ª rodada;2;SCHEDULED;globo|premiere
-brasileirao-serie-a;sao-paulo-x-gremio;sao-paulo;gremio;;2026;38ª rodada;-1;LIVE;premiere
-brasileirao-serie-a;flamengo-x-palmeiras;flamengo;palmeiras;;2026;38ª rodada;24;SCHEDULED;globo|premiere
+brasileirao-serie-a;flamengo-x-palmeiras;flamengo;palmeiras;;2026;38ª rodada;4;SCHEDULED;globo|premiere
+nba;lakers-x-celtics;lakers;celtics;;2026-27;Temporada regular;6;SCHEDULED;espn|prime-video
+brasileirao-serie-a;bahia-x-internacional;bahia;internacional;;2026;38ª rodada;26;SCHEDULED;premiere
 copa-do-brasil;ceara-x-corinthians;ceara;corinthians;;2026;Final;48;SCHEDULED;prime-video|sportv
+libertadores;botafogo-x-river-plate;botafogo;river-plate;;2026;Semifinal;50;SCHEDULED;globo|espn
 ufc;ufc-320;;;UFC 320: Pereira x Ankalaev;2026;;72;SCHEDULED;band|ufc-fight-pass
-brasileirao-serie-a;fortaleza-x-bahia;fortaleza;bahia;;2027;1ª rodada;96;SCHEDULED;premiere
-formula-1;gp-de-sao-paulo;;;GP de São Paulo;2026;;120;SCHEDULED;band
+copa-do-nordeste;fortaleza-x-sport;fortaleza;sport;;2027;1ª rodada;96;SCHEDULED;sportv|cazetv
+brasileirao-serie-a;cruzeiro-x-atletico-mineiro;cruzeiro;atletico-mineiro;;2027;1ª rodada;100;SCHEDULED;premiere|record
+formula-1;gp-de-sao-paulo;;;GP de São Paulo · Interlagos;2026;;120;SCHEDULED;band
+copa-do-nordeste;vitoria-x-ceara;vitoria;ceara;;2027;1ª rodada;144;SCHEDULED;cazetv

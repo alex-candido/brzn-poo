@@ -18,6 +18,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
 
 import br.com.brzn.repository.EventRepository;
+import br.com.brzn.support.SeedData;
 
 @SpringBootTest
 @org.springframework.context.annotation.Import(br.com.brzn.support.CleanDatabaseConfig.class)
@@ -36,8 +37,8 @@ class ApiTest {
 	void shouldSearchVenuesWithoutExposingIds() throws Exception {
 		mvc.perform(get("/api/v1/venues?neighborhood=aldeota&event=" + code("fortaleza-x-ceara")))
 				.andExpect(status().isOk())
-				.andExpect(jsonPath("$.venues", hasSize(4)))
-				.andExpect(jsonPath("$.venues[0].slug").value("arena-sports-bar"))
+				.andExpect(jsonPath("$.venues", hasSize(SeedData.venuesShowing("fortaleza-x-ceara").size())))
+				.andExpect(jsonPath("$.venues[0].neighborhood").value("Aldeota"))
 				.andExpect(content().string(not(containsString("\"id\""))));
 	}
 
@@ -56,13 +57,13 @@ class ApiTest {
 
 	@Test
 	void shouldManageCatalog() throws Exception {
-		String url = "/api/v1/venues/restaurante-do-centro/screenings";
+		String url = "/api/v1/venues/novos-boemios/screenings";
 		mvc.perform(post(url).contentType(MediaType.APPLICATION_JSON)
-				.content("{\"eventCode\":\"" + code("fortaleza-x-bahia") + "\"}"))
+				.content("{\"eventCode\":\"" + code("fortaleza-x-sport") + "\"}"))
 				.andExpect(status().isCreated())
-				.andExpect(jsonPath("$.displayTitle").value("Fortaleza x Bahia"));
+				.andExpect(jsonPath("$.displayTitle").value("Fortaleza x Sport"));
 		mvc.perform(post(url).contentType(MediaType.APPLICATION_JSON)
-				.content("{\"eventCode\":\"" + code("fortaleza-x-bahia") + "\"}"))
+				.content("{\"eventCode\":\"" + code("fortaleza-x-sport") + "\"}"))
 				.andExpect(status().isConflict())
 				.andExpect(jsonPath("$.code").value("screening.duplicate"));
 		mvc.perform(post(url).contentType(MediaType.APPLICATION_JSON)

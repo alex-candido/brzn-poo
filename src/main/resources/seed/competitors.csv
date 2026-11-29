@@ -1,9 +1,20 @@
+# Clubes e atletas reais (cadastro manual)
 sport;slug;type;name;short_name
 futebol;fortaleza;CLUB;Fortaleza;FOR
 futebol;ceara;CLUB;Ceará;CEA
 futebol;flamengo;CLUB;Flamengo;FLA
 futebol;palmeiras;CLUB;Palmeiras;PAL
-futebol;bahia;CLUB;Bahia;BAH
 futebol;corinthians;CLUB;Corinthians;COR
 futebol;sao-paulo;CLUB;São Paulo;SAO
 futebol;gremio;CLUB;Grêmio;GRE
+futebol;internacional;CLUB;Internacional;INT
+futebol;bahia;CLUB;Bahia;BAH
+futebol;vitoria;CLUB;Vitória;VIT
+futebol;sport;CLUB;Sport;SPT
+futebol;botafogo;CLUB;Botafogo;BOT
+futebol;fluminense;CLUB;Fluminense;FLU
+futebol;atletico-mineiro;CLUB;Atlético Mineiro;CAM
+futebol;cruzeiro;CLUB;Cruzeiro;CRU
+futebol;river-plate;CLUB;River Plate;RIV
+basquete;lakers;CLUB;Los Angeles Lakers;LAL
+basquete;celtics;CLUB;Boston Celtics;BOS

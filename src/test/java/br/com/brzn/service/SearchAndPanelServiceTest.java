@@ -3,21 +3,26 @@ package br.com.brzn.service;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import java.util.HashSet;
 import java.util.Set;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.annotation.Import;
 
+import br.com.brzn.dto.FixtureSummary;
 import br.com.brzn.dto.VenueCard;
 import br.com.brzn.dto.VenueSearchParams;
 import br.com.brzn.exception.NotFoundException;
 import br.com.brzn.model.VenueType;
 import br.com.brzn.repository.EventRepository;
+import br.com.brzn.support.CleanDatabaseConfig;
+import br.com.brzn.support.SeedData;
 
-/** Busca, página do local e painel sobre os dados do DevSeeder. */
+/** Busca, página do local e painel sobre os dados do seed. */
 @SpringBootTest
-@org.springframework.context.annotation.Import(br.com.brzn.support.CleanDatabaseConfig.class)
+@Import(CleanDatabaseConfig.class)
 class SearchAndPanelServiceTest {
 
 	@Autowired VenueSearchService search;
@@ -33,54 +38,62 @@ class SearchAndPanelServiceTest {
 		return new VenueSearchParams(neighborhood, null, null, null, null);
 	}
 
+	VenueCard card(String slug) {
+		return search.search(from("centro"), null).venues().stream().filter(c -> c.slug().equals(slug)).findFirst()
+				.orElseThrow();
+	}
+
 	@Test
 	void shouldSortByDistanceFromNeighborhood() {
 		var result = search.search(from("aldeota"), null);
 		assertThat(result.originLabel()).isEqualTo("Aldeota");
-		assertThat(result.venues()).extracting(VenueCard::slug).startsWith("arena-sports-bar", "octogono-bar");
+		assertThat(result.venues().getFirst().neighborhood()).isEqualTo("Aldeota");
+		assertThat(result.venues()).extracting(VenueCard::distanceKm).isSorted();
 	}
 
 	@Test
 	void shouldFallBackToDefaultOriginWithIncompleteLocation() {
 		var result = search.search(new VenueSearchParams("xyz", -3.7, null, null, null), null);
 		assertThat(result.originLabel()).isEqualTo("Centro");
-		assertThat(result.venues()).hasSize(8);
+		assertThat(result.venues()).hasSize(SeedData.venueCount());
 	}
 
 	@Test
 	void shouldFilterByEventTypeAndAmenities() {
 		String fortalezaCeara = code("fortaleza-x-ceara");
 		assertThat(search.search(from("aldeota"), fortalezaCeara).venues()).extracting(VenueCard::slug)
-				.containsExactlyInAnyOrder("arena-sports-bar", "octogono-bar", "meireles-pub", "boteco-da-varjota");
-		assertThat(search.search(new VenueSearchParams(null, null, null, null, Set.of("wifi")), fortalezaCeara).venues())
-				.extracting(VenueCard::slug).containsExactlyInAnyOrder("arena-sports-bar", "octogono-bar", "meireles-pub");
-		assertThat(search.search(new VenueSearchParams(null, null, null, VenueType.RESTAURANT, null), null).venues())
-				.extracting(VenueCard::slug).containsExactlyInAnyOrder("cantina-iracema", "restaurante-do-centro");
+				.containsExactlyInAnyOrderElementsOf(SeedData.venuesShowing("fortaleza-x-ceara"));
+
+		Set<String> withScreen = new HashSet<>(SeedData.venuesShowing("fortaleza-x-ceara"));
+		withScreen.retainAll(SeedData.venuesWithAmenity("big_screen"));
+		assertThat(search.search(new VenueSearchParams(null, null, null, null, Set.of("big_screen")), fortalezaCeara)
+				.venues()).extracting(VenueCard::slug).containsExactlyInAnyOrderElementsOf(withScreen);
+
+		assertThat(search.search(new VenueSearchParams(null, null, null, VenueType.BREWERY, null), null).venues())
+				.extracting(VenueCard::slug).containsExactlyInAnyOrderElementsOf(SeedData.venuesOfType("BREWERY"));
 	}
 
 	@Test
 	void shouldAttachNextScreeningWithLiveBadge() {
-		var cards = search.search(from("aldeota"), null).venues();
-		VenueCard arena = cards.stream().filter(c -> c.slug().equals("arena-sports-bar")).findFirst().orElseThrow();
-		assertThat(arena.nextScreening().displayTitle()).isEqualTo("São Paulo x Grêmio");
-		assertThat(arena.nextScreening().live()).isTrue();
-		VenueCard centro = cards.stream().filter(c -> c.slug().equals("restaurante-do-centro")).findFirst().orElseThrow();
-		assertThat(centro.nextScreening()).isNull();
+		FixtureSummary next = card("mago-dos-drinks").nextScreening();
+		assertThat(next.displayTitle()).isEqualTo("São Paulo x Grêmio");
+		assertThat(next.live()).isTrue();
+		assertThat(card("novos-boemios").nextScreening()).isNull();
 	}
 
 	@Test
 	void shouldBuildVenueDetailOrThrow() {
-		var detail = venueService.detail("octogono-bar");
-		assertThat(detail.typeLabel()).isEqualTo("Bar");
-		assertThat(detail.upcoming()).extracting(f -> f.displayTitle())
-				.containsExactly("Fortaleza x Ceará", "UFC 320: Pereira x Ankalaev");
+		var detail = venueService.detail("brewstone-pub");
+		assertThat(detail.typeLabel()).isEqualTo("Cervejaria");
+		assertThat(detail.upcoming()).extracting(FixtureSummary::displayTitle).containsExactly(
+				"Los Angeles Lakers x Boston Celtics", "UFC 320: Pereira x Ankalaev", "GP de São Paulo · Interlagos");
 		assertThatThrownBy(() -> venueService.detail("nao-existe")).isInstanceOf(NotFoundException.class);
 	}
 
 	@Test
 	void shouldBuildPanelWithSportTabsAndFallbacks() {
 		var panel = eventService.panel(null, "ontem");
-		assertThat(panel.sports()).extracting(t -> t.name()).containsExactly("Futebol", "MMA", "Fórmula 1");
+		assertThat(panel.sports()).extracting(t -> t.name()).containsExactly("Futebol", "MMA", "Fórmula 1", "Basquete");
 		assertThat(panel.selectedSport()).isEqualTo("futebol");
 		assertThat(panel.selectedDay()).isEqualTo("today");
 

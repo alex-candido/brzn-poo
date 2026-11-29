@@ -1,7 +1,12 @@
+# Canais reais de TV e streaming no Brasil (cadastrados à mão também no BRZN, D4)
 slug;name;type
 globo;Globo;OPEN_TV
-premiere;Premiere;PAY_TV
-sportv;SporTV;PAY_TV
 band;Band;OPEN_TV
+record;Record;OPEN_TV
+sportv;SporTV;PAY_TV
+premiere;Premiere;PAY_TV
+espn;ESPN;PAY_TV
 prime-video;Prime Video;STREAMING
+cazetv;CazéTV;STREAMING
+max;Max;STREAMING
 ufc-fight-pass;UFC Fight Pass;STREAMING

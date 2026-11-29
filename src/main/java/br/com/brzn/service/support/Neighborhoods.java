@@ -20,8 +20,11 @@ public final class Neighborhoods {
 			new Neighborhood("meireles", "Meireles", -3.7262, -38.4927),
 			new Neighborhood("varjota", "Varjota", -3.7330, -38.4860),
 			new Neighborhood("praia-de-iracema", "Praia de Iracema", -3.7205, -38.5160),
+			new Neighborhood("dionisio-torres", "Dionísio Torres", -3.7480, -38.5050),
 			CENTER,
-			new Neighborhood("benfica", "Benfica", -3.7400, -38.5390));
+			new Neighborhood("benfica", "Benfica", -3.7400, -38.5390),
+			new Neighborhood("parangaba", "Parangaba", -3.7760, -38.5640),
+			new Neighborhood("passare", "Passaré", -3.8030, -38.5340));
 
 	private Neighborhoods() {
 	}

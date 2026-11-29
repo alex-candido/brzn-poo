@@ -1,5 +1,9 @@
+# Competições reais (cadastro manual: não há API gratuita confiável; no BRZN elas vêm da API-Sports)
 sport;slug;name;country
 futebol;brasileirao-serie-a;Brasileirão Série A;Brasil
 futebol;copa-do-brasil;Copa do Brasil;Brasil
+futebol;libertadores;Copa Libertadores;América do Sul
+futebol;copa-do-nordeste;Copa do Nordeste;Brasil
 mma;ufc;UFC;
 f1;formula-1;Fórmula 1;
+basquete;nba;NBA;Estados Unidos

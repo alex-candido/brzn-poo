@@ -28,7 +28,7 @@ public record BrznProperties(
 	public record Search(
 			@NotBlank(message = "defina BRZN_SEARCH_DEFAULT_NEIGHBORHOOD no .env") String defaultNeighborhood) {
 
-		@AssertTrue(message = "BRZN_SEARCH_DEFAULT_NEIGHBORHOOD precisa ser um bairro conhecido (aldeota, meireles, varjota, praia-de-iracema, centro, benfica)")
+		@AssertTrue(message = "BRZN_SEARCH_DEFAULT_NEIGHBORHOOD precisa ser um dos bairros de service/support/Neighborhoods (ex.: centro, aldeota)")
 		public boolean isDefaultNeighborhoodKnown() {
 			return defaultNeighborhood == null || Neighborhoods.find(defaultNeighborhood).isPresent();
 		}

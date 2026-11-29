@@ -1,10 +1,23 @@
-# amenities: slugs da migration V7 separados por "|"
-organization;slug;name;type;street;number;neighborhood;postal_code;latitude;longitude;phone;instagram;amenities;description
-arena-group;arena-sports-bar;Arena Sports Bar;SPORTS_BAR;Av. Dom Luís;1200;Aldeota;60160230;-3.7360;-38.4975;(85) 3000-1001;@arenasportsbar;big_screen|multiple_screens|game_sound|wifi|food|air_conditioning;Oito telões, som do jogo em todas as áreas e chopp gelado.
-arena-group;octogono-bar;Octógono Bar;BAR;Rua Carlos Vasconcelos;850;Aldeota;60115170;-3.7380;-38.4995;(85) 3000-1002;@octogonobar;big_screen|game_sound|wifi;O bar das lutas: todo card do UFC no telão.
-arena-group;meireles-pub;Meireles Pub;PUB;Av. Beira Mar;2500;Meireles;60165121;-3.7262;-38.4927;(85) 3000-1003;@meirelespub;big_screen|outdoor_area|wifi|food;Pub de frente para o mar, com telão na área externa.
-botecos-de-fortaleza;boteco-da-varjota;Boteco da Varjota;BAR;Rua Frederico Borges;400;Varjota;60175040;-3.7340;-38.4875;(85) 3000-2001;@botecodavarjota;outdoor_area|food|pet_friendly;Boteco raiz, petiscos e o jogo na TV.
-botecos-de-fortaleza;bar-do-ze;Bar do Zé;BAR;Av. da Universidade;2100;Benfica;60020180;-3.7400;-38.5390;(85) 3000-2002;@bardoze;multiple_screens|outdoor_area|pet_friendly;Tradicional do Benfica, ponto de encontro da torcida.
-botecos-de-fortaleza;cervejaria-benfica;Cervejaria Benfica;BREWERY;Rua Marechal Deodoro;300;Benfica;60020060;-3.7415;-38.5370;(85) 3000-2003;@cervejariabenfica;big_screen|food|parking;Cervejas artesanais e as corridas de F1.
-cantinas-iracema;cantina-iracema;Cantina Iracema;RESTAURANT;Rua dos Tabajaras;150;Praia de Iracema;60060510;-3.7205;-38.5160;(85) 3000-3001;@cantinairacema;food|wifi|air_conditioning|accessible;Massas, pizzas e os jogos grandes no salão.
-cantinas-iracema;restaurante-do-centro;Restaurante do Centro;RESTAURANT;Rua Guilherme Rocha;100;Centro;60030140;-3.7275;-38.5270;(85) 3000-3002;@restaurantedocentro;food|accessible;Almoço executivo com TV ligada no noticiário esportivo.
+# Gerado por docker/seed/fetch_osm_venues.py. Dados © colaboradores do OpenStreetMap (ODbL).
+# amenities: slugs da migration V7 separados por "|" (telão e som do jogo são fictícios)
+organization;slug;name;type;street;number;neighborhood;postal_code;latitude;longitude;phone;instagram;amenities;description;osm_id
+boteco-stop-beer;boteco-stop-beer;Boteco Stop Beer;BAR;Avenida Doutor Silas Munguba;643;Parangaba;60740005;-3.779259;-38.559841;+55 85 99994 8330;@stopbeer_boteco;wifi|big_screen|game_sound;;node/10723431991
+boteco-do-mariano;boteco-do-mariano;Boteco do Mariano;PUB;Avenida Monsenhor Tabosa;1717;Meireles;60165010;-3.724531;-38.503679;+55 85 3067 4774;@botecodomariano;accessible|multiple_screens;;node/5891795710
+brewstone-pub;brewstone-pub;Brewstone Pub;BREWERY;Avenida Edilson Brasil Soares;1060;Parque Manibura;60821775;-3.790046;-38.484102;+55 85 3879 6451;;outdoor_area|big_screen;;way/1352023093
+mago-dos-drinks;mago-dos-drinks;Mago dos Drinks;BAR;Avenida Paraíso;1441;Planalto Ayrton Senna;60766280;-3.834167;-38.570925;+55 85 98174 4324;@magodosdrinks;game_sound;;node/13013672648
+teresa-jorge;teresa-jorge;Teresa & Jorge;PUB;Rua João Cordeiro;540;Centro;60110300;-3.725184;-38.513081;+55 85 3109 6124;;outdoor_area|big_screen;;node/7677158295
+5-elementos-pub;5-elementos-pub;5 Elementos Pub;PUB;Rua Ana Bilhar;1180;Meireles;60160110;-3.731576;-38.489602;+55 85 98505 5505;@5elementoscervejariaepub;multiple_screens;;node/12847418300
+bar-cultural-lions;bar-cultural-lions;Bar Cultural Lions;PUB;Rua General Bezerril;376;Centro;60055100;-3.726707;-38.526501;;@barculturallions;big_screen|game_sound;;node/11184346333
+bar-da-mocinha;bar-da-mocinha;Bar da Mocinha;PUB;Rua Padre Climério;140;Meireles;60160000;-3.725349;-38.512784;+55 85 98869 2441;;outdoor_area;;node/7816218978
+bar-do-paraiba;bar-do-paraiba;Bar do Paraíba;BAR;Rua Paulino Nogueira;69;Benfica;60020270;-3.744074;-38.537764;;;accessible|big_screen;;node/9075113606
+boteco-maua;boteco-maua;Boteco Mauá;PUB;Rua Visconde de Mauá;3099;Dionísio Torres;60125161;-3.752461;-38.504508;;@botecomaua;game_sound|multiple_screens;;node/12826112396
+bulls-beer-house;bulls-beer-house;Bulls Beer House;PUB;Rua Coronel Jucá;700;Aldeota;60170288;-3.737859;-38.491486;+55 85 99152 5710;;big_screen;;node/10148409470
+buteco-passare;buteco-passare;Buteco Passaré;PUB;Avenida Heróis do Acre;716;Passaré;60743760;-3.803063;-38.535202;;;outdoor_area;;node/4876528488
+de-voisse-bar-e-karaoke;de-voisse-bar-e-karaoke;De Vóisse Bar e Karaokê;PUB;Rua dos Pracinhas;937;Benfica;60015331;-3.737897;-38.542726;+55 85 99752 7050;@devoisse;big_screen|game_sound;;node/13982465419
+donkey-head-cervejaria;donkey-head-cervejaria;Donkey Head Cervejaria;BREWERY;Rua Norvinda Pires;42;Aldeota;60150280;-3.736923;-38.501195;+55 85 3109 6070;;multiple_screens;;node/12590531395
+fuzue-bar;fuzue-bar;Fuzuê Bar;PUB;Rua Barão de Aracati;609;Meireles;60115080;-3.726783;-38.509825;;@fuzue.bar;big_screen;;node/11624940912
+gorila-reggae-bar;gorila-reggae-bar;Gorila Reggae Bar;PUB;Avenida Ministro Albuquerque Lima;719;Conjunto Ceará I;60533695;-3.770185;-38.605379;;@gorila_reggae_bar_novo;outdoor_area|game_sound;;node/12875125569
+hoots-gastropub;hoots-gastropub;Hoots Gastropub;PUB;Avenida Desembargador Moreira;125;Meireles;60170055;-3.728287;-38.495627;;@hootsgastropub;big_screen;;node/13985552721
+house-garden-pub;house-garden-pub;House Garden Pub;PUB;Rua Doutor José Lino;126;Varjota;60175426;-3.729438;-38.487814;;@housegardenpub;outdoor_area|multiple_screens;;node/9101947538
+moto-libre-bar;moto-libre-bar;Moto Libre Bar;PUB;Avenida Monsenhor Tabosa;299;Praia de Iracema;60165011;-3.723615;-38.516658;+55 85 99744 0299;@motolibrebar;big_screen|game_sound;;node/12847409762
+novos-boemios;novos-boemios;Novos Boêmios;PUB;Rua João Cordeiro;219;Meireles;60110355;-3.722293;-38.511904;;;wifi|accessible;;node/7105924496

@@ -7,14 +7,17 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.annotation.Import;
 import org.springframework.transaction.annotation.Transactional;
 
 import br.com.brzn.model.Event;
 import br.com.brzn.repository.VenueRepository.VenueDistance;
+import br.com.brzn.support.CleanDatabaseConfig;
+import br.com.brzn.support.SeedData;
 
-/** Migrations + entidades + seed + a busca por distância no PostGIS. */
+/** Migrations + entidades + seed (CSV) + a busca por distância no PostGIS. */
 @SpringBootTest
-@org.springframework.context.annotation.Import(br.com.brzn.support.CleanDatabaseConfig.class)
+@Import(CleanDatabaseConfig.class)
 @Transactional
 class SeedAndSearchQueryTest {
 
@@ -37,30 +40,27 @@ class SeedAndSearchQueryTest {
 
 	@Test
 	void shouldOrderPublicVenuesByDistance() {
-		List<String> result = slugs(venues.searchPublic(LAT, LNG, null, null));
-		assertThat(result).hasSize(8);
-		assertThat(result.subList(0, 2)).containsExactly("arena-sports-bar", "octogono-bar");
-		assertThat(result.getLast()).isIn("bar-do-ze", "cervejaria-benfica");
+		List<VenueDistance> result = venues.searchPublic(LAT, LNG, null, null);
+		assertThat(result).hasSize(SeedData.venueCount());
+		assertThat(result).extracting(VenueDistance::getDistanceKm).isSorted();
 	}
 
 	@Test
 	void shouldFilterByEventInCatalog() {
-		Event fortalezaCeara = event("fortaleza-x-ceara");
-		assertThat(slugs(venues.searchPublic(LAT, LNG, null, fortalezaCeara.getId())))
-				.containsExactlyInAnyOrder("arena-sports-bar", "octogono-bar", "meireles-pub", "boteco-da-varjota");
+		assertThat(slugs(venues.searchPublic(LAT, LNG, null, event("fortaleza-x-ceara").getId())))
+				.containsExactlyInAnyOrderElementsOf(SeedData.venuesShowing("fortaleza-x-ceara"));
 	}
 
 	@Test
 	void shouldFilterByType() {
-		assertThat(slugs(venues.searchPublic(LAT, LNG, "RESTAURANT", null)))
-				.containsExactlyInAnyOrder("cantina-iracema", "restaurante-do-centro");
+		assertThat(slugs(venues.searchPublic(LAT, LNG, "BREWERY", null)))
+				.containsExactlyInAnyOrderElementsOf(SeedData.venuesOfType("BREWERY"));
 	}
 
 	@Test
-	void shouldBuildDisplayTitleFromCompetitorsOrTitle() {
+	void shouldBuildDisplayTitleAndChannels() {
 		assertThat(events.findByCode(event("fortaleza-x-ceara").getCode()).orElseThrow().getDisplayTitle())
 				.isEqualTo("Fortaleza x Ceará");
-		assertThat(events.findByCode(event("ufc-320").getCode()).orElseThrow().getChannels())
-				.hasSize(2);
+		assertThat(events.findByCode(event("ufc-320").getCode()).orElseThrow().getChannels()).hasSize(2);
 	}
 }
