@@ -1,6 +1,6 @@
 # BRZN POO: design
 
-**Data:** 2026-11-29 · **Status:** aguardando aprovação · **Projeto:** `projects/brzn-poo`
+**Data:** 2026-11-29 · **Status:** aprovado (pelo desenvolvedor em 2026-11-29) · **Projeto:** `projects/brzn-poo`
 
 ## 1. Intenção
 
