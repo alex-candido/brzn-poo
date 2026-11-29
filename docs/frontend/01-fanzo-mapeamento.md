@@ -99,3 +99,11 @@ Levantado em 2026-11-29, navegando em fanzo.com (home, busca de bares, página d
 | Carrossel do card | Troca de foto sem sair da lista |
 | Card ou nome do bar | Abre a página do bar |
 | "Directions" | Abre a rota no app de mapas |
+
+### 3.5 About (`/about`)
+Página institucional, em blocos de largura total e com uma **linha vertical decorativa** à esquerda atravessando todas as seções:
+1. **Hero**: foto de torcida em tela cheia, escurecida; título display gigante "ABOUT US" e uma frase de missão em texto grande.
+2. **"Diga quem você é, nós dizemos como resolvemos seu problema"**: fundo cinza-escuro com o **desenho de um campo em linhas finas** (decorativo); título display gigante, com algumas palavras em itálico; **grade de cards por público** (torcedor, bar que transmite, marca, detentor de direitos, emissora). Cada card escuro tem o título display e uma barra "Learn more ›".
+3. **"Why we exist"**: fundo preto, duas colunas: o texto (3 parágrafos) e a foto P&B da torcida comemorando.
+4. **"Our partners"**: fundo na cor da marca, o símbolo da marca gigante cortado ao fundo, e um **carrossel de logos** em cards brancos com setas.
+5. Rodapé padrão.

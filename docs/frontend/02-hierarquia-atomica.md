@@ -78,6 +78,8 @@ Cada componente é um mixin Pug em `templates/components/{átomo|molécula|organ
 | `venueSection` | card branco com título display: Sobre, Avaliações **(futuro)**, Próximos jogos, Horário, Comodidades, Esportes favoritos | — |
 | `nearbyVenues` | carrossel de `venueCard`s próximos (PostGIS) | setas |
 | `venueLocationMap` | mapa em largura total com um card de informação | — |
+| `audienceCard` | card escuro com título display e a barra "Saiba mais ›" | — |
+| `pitchLines` | desenho de um campo em linhas finas (SVG próprio), usado como fundo decorativo | — |
 | `siteFooter` | `logo` + `socialLinks`; colunas Esportes, Times, Bairros, Competições, BRZN, Outros; barra legal; crédito do OSM | links reais para as páginas filtradas |
 
 ### Comportamento do `venueMap` (igual ao FANZO)
@@ -106,6 +108,7 @@ Cada componente é um mixin Pug em `templates/components/{átomo|molécula|organ
 | `/events/{code}/{slug}` | `fixtureHero` + `templates/search` filtrado pelo jogo |
 | `/venues` | `templates/search` ("Bares para assistir jogos em Fortaleza") |
 | `/venues/{slug}` | `venueHeader` + `venueGallery` + `templates/detail` (Sobre, Próximos jogos com `fixturesBoard`, Horário, Comodidades, Esportes favoritos) + `venueLocationMap` + `nearbyVenues` |
+| `/about` | `aboutHero` (foto **(futuro)**, com fallback de textura e degradê) + `audienceGrid` (cards por público: Torcedor, Bar que transmite, Marca **(futuro)**) sobre o desenho de um campo + `whySection` (texto + imagem) + `partnersStrip` (carrossel de logos **(futuro)**; fallback: créditos de dados, como o OpenStreetMap) |
 | busca global | `searchOverlay` (rota de fragmento: `/search?q=`) |
 | erro | `emptyState` em página cheia |
 
