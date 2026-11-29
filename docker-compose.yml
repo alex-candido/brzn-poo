@@ -1,6 +1,9 @@
 # Ambiente completo do BRZN POO.
 # Configuração no .env (copie de .env.example), lido automaticamente pelo Docker Compose.
-# Uso: docker compose up --build
+# Uso:
+#   docker compose up --build              db + api + web (build de produção): http://localhost:3000
+#   docker compose up -d db api web-dev     front com hot reload (perfil dev, chamado pelo nome)
+#   docker compose run --rm test            testes do backend (perfil test)
 name: brzn-poo
 
 x-app-env: &app-env
@@ -59,7 +62,9 @@ services:
       - api
 
   # Frontend em desenvolvimento (hot reload): docker compose up api web-dev
+  # Perfil dev: não sobe no "docker compose up" (usaria a mesma porta do web).
   web-dev:
+    profiles: [dev]
     image: oven/bun:1.4.5
     working_dir: /app
     user: "${UID:-1000}:${GID:-1000}"
@@ -77,17 +82,19 @@ services:
   # API em desenvolvimento: código montado (mvn spring-boot:run)
   api-dev:
     <<: *maven
+    profiles: [dev]
     environment:
       <<: *app-env
       MAVEN_CONFIG: /var/maven/.m2
       MAVEN_OPTS: -Duser.home=/var/maven
     ports:
-      - "${BRZN_APP_PORT:-8080}:8080"
+      - "${BRZN_API_PORT:-8080}:8080"
     command: mvn -B spring-boot:run -Dspring-boot.run.profiles=dev
 
   # Testes: docker compose run --rm test (base separada brzn_test; brzn.* em src/test/resources)
   test:
     <<: *maven
+    profiles: [test]
     environment:
       BRZN_DB_URL: jdbc:postgresql://db:5432/brzn_test
       BRZN_DB_USER: ${BRZN_DB_USER:?defina BRZN_DB_USER no .env}
