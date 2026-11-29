@@ -3,3 +3,6 @@ target/
 *.iml
 .vscode/
 .env
+# CSS compilado pelo Tailwind (serviço "css" no dev, estágio "css" no Dockerfile)
+src/main/resources/static/css/app.css
+node_modules/

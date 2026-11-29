@@ -1,0 +1,130 @@
+extends ../layouts/default
+
+block title
+  | Styleguide · BRZN
+
+block content
+  section(class="section-dark")
+    div(class="container-page py-12")
+      p(class="eyebrow text-volt-400") Design system
+      h1(class="page-title")
+        | Gramado à noite
+        +brandMark
+      p(class="lead mt-3 max-w-2xl text-white/70") Tokens, átomos e moléculas do BRZN. Fonte: docs/frontend/03-design-system.md.
+
+  div(class="container-page space-y-10 py-10")
+    section(class="panel")
+      h2(class="section-title") Marca
+      div(class="mt-6 grid gap-4 sm:grid-cols-3")
+        div(class="flex h-32 items-center justify-center rounded-2xl bg-pitch-900")
+          +logo('light')
+        div(class="flex h-32 items-center justify-center rounded-2xl bg-mist ring-1 ring-line")
+          +logo('dark')
+        div(class="flex h-32 items-center justify-center gap-6 rounded-2xl bg-pitch-800 bg-stripes")
+          +symbol('h-16 w-auto')
+          span(class="display text-5xl text-white")
+            | Gol
+            +brandMark
+
+    section(class="panel")
+      h2(class="section-title") Cores
+      div(class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7")
+        each c in swatches
+          div
+            div(class=('h-16 rounded-xl ring-1 ring-line ' + c.cls))
+            div(class="mt-2 text-xs font-bold")= c.name
+            div(class="text-[11px] text-muted")= c.hex
+
+    section(class="panel")
+      h2(class="section-title") Tipografia
+      div(class="mt-6 space-y-3")
+        p(class="page-title") Fortaleza x Ceará
+        p(class="section-title") Próximos jogos
+        p(class="card-title") Boteco do Mariano (título de card)
+        p(class="eyebrow") Brasileirão Série A (eyebrow)
+        p(class="lead") Texto de apoio em Barlow, para explicar o que a página faz.
+
+    section(class="panel")
+      h2(class="section-title") Botões e controles
+      div(class="mt-6 flex flex-wrap items-center gap-3")
+        button(class="btn-primary")
+          | Ver bares
+          +icon('chevron-right')
+        button(class="btn-dark") Reservar mesa
+        button(class="btn-outline")
+          +icon('navigation')
+          | Como chegar
+        button(class="btn-ghost") Ver mais
+        button(class="btn-primary btn-sm") Pequeno
+        button(class="btn-icon" aria-label="Anterior")
+          +icon('chevron-left')
+        button(class="btn-icon" aria-label="Próximo")
+          +icon('chevron-right')
+      div(class="mt-6 grid gap-3 sm:grid-cols-2")
+        label(class="input-pill")
+          +icon('map-pin', 'h-4 w-4 text-muted')
+          input(placeholder="Buscar bares por bairro")
+        select(class="select-pill")
+          option Todos os tipos
+
+    section(class="panel")
+      h2(class="section-title") Pílulas, chips e selos
+      div(class="mt-6 flex flex-wrap items-center gap-3")
+        +timePill('16:00')
+        +liveBadge
+        +tag('Telão')
+        +tag('Som do jogo')
+        span(class="chip") Área externa
+        span(class="chip chip-active") Telão
+        span(class="chip") Wi-Fi
+        span(class="badge-premium") premium
+        span(class="badge-bookable") reservável
+        +rating('4.6', 128)
+      div(class="mt-6 flex flex-wrap items-center gap-6")
+        each d in days
+          span(class=(d.selected ? 'date-tab date-tab-active' : 'date-tab'))= d.label
+
+    section(class="panel")
+      h2(class="section-title") Times e jogo
+      div(class="mt-6 grid gap-6 sm:grid-cols-2")
+        div(class="space-y-3")
+          +teamRow('Fortaleza', 'FOR')
+          div(class="pl-12")
+            span.versus x
+          +teamRow('Ceará', 'CEA')
+        if sample
+          div(class="card p-4")
+            +fixtureMini(sample)
+
+    section(class="panel")
+      h2(class="section-title") Comodidades
+      div(class="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4")
+        +facilityItem('monitor', '8 telões')
+        +facilityItem('volume-2', 'Som do jogo')
+        +facilityItem('trees', 'Área externa')
+        +facilityItem('wifi', 'Wi-Fi')
+        +facilityItem('utensils', 'Serve comida')
+        +facilityItem('paw-print', 'Pet friendly')
+        +facilityItem('snowflake', 'Ar-condicionado')
+        +facilityItem('accessibility', 'Acessível')
+
+    section(class="panel")
+      h2(class="section-title") Mapa
+      div(class="mt-6 flex items-end gap-6")
+        div(class="text-center")
+          +mapPin('default')
+          p(class="eyebrow mt-2") padrão
+        div(class="text-center")
+          +mapPin('hover')
+          p(class="eyebrow mt-2") destaque
+        div(class="text-center")
+          +mapPin('selected')
+          p(class="eyebrow mt-2") selecionado
+        button(class="map-control")
+          +icon('scan-search')
+          | Buscar nesta área
+
+    section
+      h2(class="section-title mb-6") Estado vazio
+      +emptyState('calendar-x', 'Nenhum jogo neste dia.')
+        a(href="#" class="btn-outline btn-sm") Ver jogos de quarta

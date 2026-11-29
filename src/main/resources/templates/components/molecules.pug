@@ -1,0 +1,54 @@
+//- Moléculas do BRZN (docs/frontend/02-hierarquia-atomica.md). Dependem de atoms.pug.
+
+//- Breadcrumbs: items = lista de {label, href}
+mixin breadcrumbs(items)
+  nav(class="breadcrumb text-white/80" aria-label="Você está em")
+    each item in items
+      if item.href
+        a(href=item.href class="breadcrumb-item hover:text-white")= item.label
+        +icon('chevron-right', 'h-3 w-3 opacity-50')
+      else
+        span(class="breadcrumb-item text-white")= item.label
+
+//- Linha de time: escudo + nome
+mixin teamRow(name, shortName)
+  div(class="flex items-center gap-3")
+    +crest(shortName, null, false)
+    span(class="card-title")= name
+
+//- Bloco "Próximo jogo" do card de local
+mixin fixtureMini(fixture)
+  a(href=fixture.path class="mt-3 block rounded-xl bg-mist p-3 ring-1 ring-line transition hover:ring-pitch-900")
+    div(class="flex items-center justify-between")
+      span.eyebrow Próximo jogo
+      if fixture.live
+        +liveBadge
+      else
+        span(class="flex items-center gap-2 text-xs font-semibold text-ink")
+          | #{fixture.dateLabel}
+          +timePill(fixture.timeLabel)
+    if fixture.title
+      div(class="mt-2 text-center text-sm font-bold")= fixture.title
+    else
+      div(class="mt-2 flex items-center justify-center gap-2 text-sm font-bold")
+        span= fixture.homeName
+        +crest(fixture.homeShort, null, false)
+        span.versus x
+        +crest(fixture.awayShort, null, false)
+        span= fixture.awayName
+
+//- Item de comodidade com ícone
+mixin facilityItem(icon, label)
+  div(class="flex items-center gap-2.5 text-sm font-medium")
+    span(class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-mist")
+      +icon(icon, 'h-4 w-4 text-pitch-700')
+    span= label
+
+//- Estado vazio
+mixin emptyState(icon, text)
+  div(class="card flex flex-col items-center gap-3 p-10 text-center")
+    span(class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-mist")
+      +icon(icon, 'h-5 w-5 text-muted')
+    p(class="text-sm text-muted")= text
+    if block
+      block

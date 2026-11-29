@@ -15,6 +15,7 @@ public final class Formats {
 	private static final DateTimeFormatter DATE_TIME = DateTimeFormatter.ofPattern("dd/MM · HH:mm", PT_BR);
 	private static final DateTimeFormatter TIME = DateTimeFormatter.ofPattern("HH:mm", PT_BR);
 	private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("EEE dd/MM", PT_BR);
+	private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("d MMM", PT_BR);
 
 	private Formats() {
 	}
@@ -27,6 +28,11 @@ public final class Formats {
 	/** "30/11 · 16:00" */
 	public static String dateTime(Instant instant) {
 		return DATE_TIME.format(instant.atZone(ZONE));
+	}
+
+	/** "30 nov" */
+	public static String date(Instant instant) {
+		return DATE.format(instant.atZone(ZONE)).replace(".", "");
 	}
 
 	/** "16:00" */
