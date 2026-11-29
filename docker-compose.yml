@@ -38,19 +38,45 @@ services:
       timeout: 3s
       retries: 20
 
-  # Aplicação empacotada (o que o manual usa)
-  app:
+  # API (Spring Boot): o que o manual usa, junto com o web
+  api:
     build: ./backend
     environment:
       <<: *app-env
     ports:
-      - "${BRZN_APP_PORT:-8080}:8080"
+      - "${BRZN_API_PORT:-8080}:8080"
     depends_on:
       db:
         condition: service_healthy
 
-  # Desenvolvimento: código montado, templates Pug recarregados sem rebuild
-  dev:
+  # Frontend (Nuxt, SSR): repassa /api/** para o serviço api. Abra http://localhost:3000
+  web:
+    build: ./frontend
+    environment:
+      BRZN_API_URL: http://api:8080
+    ports:
+      - "${BRZN_WEB_PORT:-3000}:3000"
+    depends_on:
+      - api
+
+  # Frontend em desenvolvimento (hot reload): docker compose up api web-dev
+  web-dev:
+    image: oven/bun:1.4.5
+    working_dir: /app
+    user: "${UID:-1000}:${GID:-1000}"
+    environment:
+      BRZN_API_URL: http://api:8080
+      BUN_INSTALL_CACHE_DIR: /tmp/.bun-cache
+    volumes:
+      - ./frontend:/app
+    ports:
+      - "${BRZN_WEB_PORT:-3000}:3000"
+    command: sh -c "bun install && bun run dev"
+    depends_on:
+      - api
+
+  # API em desenvolvimento: código montado (mvn spring-boot:run)
+  api-dev:
     <<: *maven
     environment:
       <<: *app-env

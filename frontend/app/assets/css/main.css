@@ -1,0 +1,141 @@
+/*
+ * BRZN POO · design system (Tailwind 4). Guia: docs/frontend/03-design-system.md
+ *
+ * Identidade "Gramado à noite": verde-campo escuro (o gramado sob os refletores) + verde-limão
+ * elétrico (a luz do estádio). Tudo nasce aqui:
+ *   1. @theme: os tokens da marca (cores, fontes, sombras). Cada token vira utilitário do Tailwind
+ *      (bg-pitch-900, text-volt-400...) e variável CSS (var(--color-pitch-900)), com opacidade (/80).
+ *   2. Os nomes que o shadcn-vue espera (background, primary, muted...) apontam para os tokens da marca.
+ *   3. @utility: os componentes base (container-page, btn-primary, pill-time...), compostos com @apply.
+ * Para mudar a identidade, mude só os tokens do passo 1.
+ */
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ------------------------------------------------------------------ 1. tokens da marca */
+@theme {
+  /* Verde-campo: fundos escuros (header, heroes, rodapé) */
+  --color-pitch-950: #05110c;
+  --color-pitch-900: #0a1f16; /* cor-base da marca: header, botão escuro, pílula de hora, escudo */
+  --color-pitch-800: #0f2e20; /* capa gráfica, hover do botão escuro */
+  --color-pitch-700: #16402c; /* ícones sobre fundo claro */
+  --color-pitch-600: #1f5a3d;
+
+  /* Verde-limão elétrico: o destaque (CTA, item ativo, hora, pino selecionado, símbolo) */
+  --color-volt-200: #eaff9e;
+  --color-volt-300: #dcff6b; /* hover do botão primário */
+  --color-volt-400: #c8f53a; /* destaque principal: nunca como texto sobre branco */
+  --color-volt-500: #aedb14; /* sublinhado da aba ativa, contorno do selecionado */
+  --color-volt-600: #86ad00;
+
+  /* Neutros e estados */
+  --color-ink: #121614;   /* texto principal */
+  --color-mist: #f3f5f1;  /* fundo da página e de blocos internos */
+  --color-line: #e2e7df;  /* bordas e divisores */
+  --color-live: #ff3b30;  /* "AO VIVO" */
+
+  /* Tipografia: títulos condensados (classe display) e texto */
+  --font-display: "Barlow Condensed", Impact, sans-serif;
+  --font-sans: "Barlow", system-ui, sans-serif;
+
+  --shadow-card: 0 1px 2px rgb(10 31 22 / 0.06), 0 4px 16px -4px rgb(10 31 22 / 0.08);
+  --shadow-lift: 0 8px 28px -8px rgb(10 31 22 / 0.25);
+
+  --radius: 0.75rem;
+}
+
+/* ------------------------------------------------------------------ 2. nomes do shadcn-vue */
+@theme inline {
+  --color-background: #ffffff;
+  --color-foreground: var(--color-ink);
+  --color-card: #ffffff;
+  --color-card-foreground: var(--color-ink);
+  --color-popover: #ffffff;
+  --color-popover-foreground: var(--color-ink);
+  --color-primary: var(--color-volt-400);
+  --color-primary-foreground: var(--color-pitch-900);
+  --color-secondary: var(--color-pitch-900);
+  --color-secondary-foreground: #ffffff;
+  --color-muted: var(--color-mist);
+  --color-muted-foreground: #6b756e; /* texto secundário */
+  --color-accent: var(--color-mist);
+  --color-accent-foreground: var(--color-ink);
+  --color-destructive: var(--color-live);
+  --color-border: var(--color-line);
+  --color-input: var(--color-line);
+  --color-ring: var(--color-volt-500);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  html { @apply scroll-smooth; }
+  body { @apply bg-mist font-sans text-ink antialiased; }
+  ::selection { @apply bg-volt-400 text-pitch-900; }
+}
+
+/* ------------------------------------------------------------------ 3. componentes base */
+
+/* layout */
+@utility container-page { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+@utility section { @apply py-12 lg:py-16; }
+
+/* tipografia */
+@utility display { @apply font-display font-extrabold uppercase italic leading-[0.9] tracking-tight; }
+@utility hero-title { @apply display text-6xl sm:text-7xl lg:text-8xl; }
+@utility page-title { @apply display text-5xl sm:text-6xl; }
+@utility section-title { @apply display text-4xl sm:text-5xl; }
+@utility panel-title { @apply display text-3xl sm:text-4xl; }
+@utility card-title { @apply text-base font-bold leading-snug text-ink; }
+@utility eyebrow { @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground; }
+
+/* superfícies */
+@utility card { @apply overflow-hidden rounded-2xl bg-white shadow-card ring-1 ring-line; }
+@utility panel { @apply card p-5 sm:p-6; }
+@utility cover { @apply relative overflow-hidden bg-pitch-800; background-image: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.045) 0 48px, transparent 48px 96px); }
+
+/* botões */
+@utility btn { @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold whitespace-nowrap transition focus-visible:ring-2 focus-visible:ring-volt-400 focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50; }
+@utility btn-primary { @apply btn bg-volt-400 text-pitch-900 hover:bg-volt-300; }
+@utility btn-dark { @apply btn bg-pitch-900 text-white hover:bg-pitch-800; }
+@utility btn-outline { @apply btn border border-line bg-white text-ink hover:border-pitch-900; }
+@utility btn-ghost-dark { @apply btn border border-white/20 text-white hover:border-white; }
+@utility btn-sm { @apply px-4 py-2 text-xs; }
+@utility btn-icon { @apply inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-line bg-white text-ink transition hover:border-pitch-900 disabled:opacity-40; }
+
+/* pílulas, chips e selos */
+@utility pill { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold whitespace-nowrap; }
+@utility pill-time { @apply pill bg-pitch-900 font-display text-sm font-bold italic tracking-wide text-volt-400; }
+@utility pill-live { @apply pill bg-live text-white; }
+@utility tag { @apply pill bg-mist font-medium text-ink/80; }
+@utility chip { @apply inline-flex h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-line bg-white px-4 text-sm font-medium whitespace-nowrap text-ink transition select-none hover:border-pitch-900 lg:h-11; }
+@utility chip-active { @apply border-pitch-900 bg-pitch-900 text-volt-400 hover:border-pitch-900; }
+@utility badge-type { @apply pill bg-pitch-900/80 px-2 py-0.5 text-[11px] font-bold text-white backdrop-blur; }
+
+/* navegação */
+@utility date-tab { @apply relative shrink-0 cursor-pointer px-2 py-2 font-display text-lg font-bold uppercase italic tracking-wide whitespace-nowrap text-muted-foreground transition hover:text-ink; }
+@utility date-tab-active { @apply text-ink after:absolute after:inset-x-2 after:-bottom-0.5 after:h-[3px] after:rounded-full after:bg-volt-500; }
+
+/* times */
+@utility crest { @apply inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-pitch-900 font-display text-xs font-bold italic text-volt-400 ring-2 ring-white; }
+@utility crest-lg { @apply crest h-16 w-16 text-xl; }
+
+/* rolagem horizontal com a borda direita esmaecendo (indica que há mais) */
+@utility fade-x { mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent); }
+@utility no-scrollbar { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+
+/* mapa: o MapLibre move o .map-pin-anchor com transform, então ele NÃO pode ter transform/transição */
+@utility map-pin-anchor { display: block; }
+@utility map-pin { @apply block cursor-pointer origin-bottom transition-transform duration-150 hover:scale-110; filter: drop-shadow(0 2px 3px rgb(10 31 22 / 0.35)); }
+@utility map-cluster { @apply flex h-10 w-10 items-center justify-center rounded-full bg-pitch-900 font-display text-base font-bold italic text-volt-400 shadow-lift ring-4 ring-volt-400/40; }
+
+@layer components {
+  .map-pin[data-state="selected"] { @apply z-10 scale-125; }
+  .live-dot { @apply h-1.5 w-1.5 animate-pulse rounded-full bg-white; }
+}
