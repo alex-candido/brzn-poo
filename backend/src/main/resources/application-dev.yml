@@ -1,0 +1,4 @@
+# Perfil de desenvolvimento (serviço "api-dev" do compose).
+logging:
+  level:
+    br.com.brzn: DEBUG

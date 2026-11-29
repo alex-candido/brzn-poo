@@ -3,7 +3,7 @@ target/
 *.iml
 .vscode/
 .env
-# CSS compilado pelo Tailwind (serviço "css" no dev, estágio "css" no Dockerfile)
-src/main/resources/assets/builds/*
-!src/main/resources/assets/builds/.keep
 node_modules/
+.nuxt/
+.output/
+.data/

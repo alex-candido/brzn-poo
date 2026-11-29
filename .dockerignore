@@ -1,6 +1,0 @@
-target/
-.git/
-docs/
-.superpowers/
-node_modules/
-src/main/resources/assets/builds/
