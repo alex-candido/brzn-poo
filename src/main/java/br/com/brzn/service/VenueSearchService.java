@@ -29,6 +29,7 @@ import br.com.brzn.repository.VenueRepository;
 import br.com.brzn.repository.VenueRepository.VenueDistance;
 import br.com.brzn.service.support.EventVisibility;
 import br.com.brzn.service.support.Formats;
+import br.com.brzn.service.support.MapCovers;
 import br.com.brzn.service.support.Neighborhoods;
 import br.com.brzn.service.support.Neighborhoods.Neighborhood;
 import br.com.brzn.service.support.VenueLabels;
@@ -150,6 +151,7 @@ public class VenueSearchService {
 				venue.getAmenities().stream().map(Amenity::getName).sorted(Comparator.naturalOrder()).toList(),
 				hasAmenity(venue, "game_sound"),
 				hasAmenity(venue, "big_screen"),
+				MapCovers.around(place.getLatitude(), place.getLongitude()),
 				next);
 	}
 

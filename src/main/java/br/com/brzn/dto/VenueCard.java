@@ -18,5 +18,7 @@ public record VenueCard(
 		boolean gameSound,
 		/** Tem telão (comodidade big_screen). */
 		boolean bigScreen,
+		/** Capa com o mapa real em volta do local (enquanto não há fotos). */
+		MapCover cover,
 		FixtureSummary nextScreening) {
 }

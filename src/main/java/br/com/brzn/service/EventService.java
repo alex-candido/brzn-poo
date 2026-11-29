@@ -43,14 +43,14 @@ public class EventService {
 	}
 
 	/**
-	 * @param sportSlug esporte da aba; inválido ou vazio seleciona o primeiro com jogos
-	 * @param day "today", "tomorrow" ou AAAA-MM-DD; inválido vira "today"
+	 * @param sportSlug esporte para filtrar; vazio ou inválido mostra todos
+	 * @param day "highlights" (padrão: toda a semana), "today", "tomorrow" ou AAAA-MM-DD; inválido vira "highlights"
 	 */
 	@Transactional(readOnly = true)
 	public EventPanel panel(String sportSlug, String day) {
 		Instant now = Instant.now(clock);
 		LocalDate today = LocalDate.ofInstant(now, Formats.ZONE);
-		LocalDate selectedDay = parseDay(day, today);
+		LocalDate selectedDay = parseDay(day, today); // nulo = destaques
 
 		List<Event> window = events.findWindow(
 				today.atStartOfDay(Formats.ZONE).toInstant().minusSeconds(6 * 3600),
@@ -62,7 +62,7 @@ public class EventService {
 				.filter(s -> window.stream().anyMatch(e -> sportOf(e).equals(s.getSlug())))
 				.toList();
 		String selectedSport = withEvents.stream().map(Sport::getSlug).filter(s -> s.equals(sportSlug)).findFirst()
-				.orElse(withEvents.isEmpty() ? null : withEvents.getFirst().getSlug());
+				.orElse(null);
 
 		List<SportTab> tabs = withEvents.stream()
 				.map(s -> new SportTab(s.getSlug(), s.getName(),
@@ -71,16 +71,21 @@ public class EventService {
 				.toList();
 
 		List<DayButton> days = new ArrayList<>();
+		days.add(new DayButton(EventPanel.HIGHLIGHTS, "Destaques", selectedDay == null));
 		for (int i = 0; i < WINDOW_DAYS; i++) {
 			LocalDate d = today.plusDays(i);
 			days.add(new DayButton(param(d, today), Formats.dayLabel(d, today), d.equals(selectedDay)));
 		}
 
-		List<Event> ofSport = window.stream().filter(e -> sportOf(e).equals(selectedSport)).toList();
-		List<CompetitionGroup> groups = group(ofSport.stream().filter(e -> dayOf(e, today).equals(selectedDay)).toList());
+		List<Event> ofSport = window.stream()
+				.filter(e -> selectedSport == null || sportOf(e).equals(selectedSport))
+				.toList();
+		List<Event> shown = ofSport.stream()
+				.filter(e -> selectedDay == null || dayOf(e, today).equals(selectedDay))
+				.toList();
 
 		DayButton next = null;
-		if (groups.isEmpty()) {
+		if (shown.isEmpty() && selectedDay != null) {
 			next = ofSport.stream()
 					.map(e -> dayOf(e, today))
 					.filter(d -> d.isAfter(selectedDay))
@@ -88,7 +93,7 @@ public class EventService {
 					.map(d -> new DayButton(param(d, today), Formats.dayLabel(d, today), false))
 					.orElse(null);
 		}
-		return new EventPanel(tabs, days, groups, next);
+		return new EventPanel(tabs, days, shown.stream().map(FixtureSummary::of).toList(), group(shown), next);
 	}
 
 	@Transactional(readOnly = true)
@@ -115,13 +120,15 @@ public class EventService {
 		return byCompetition.entrySet().stream().map(en -> new CompetitionGroup(en.getKey(), en.getValue())).toList();
 	}
 
+	/** O dia escolhido; nulo significa "Destaques" (a semana inteira). */
 	private static LocalDate parseDay(String day, LocalDate today) {
-		if (day == null || day.equals("today")) return today;
+		if (day == null || day.isBlank() || day.equals(EventPanel.HIGHLIGHTS)) return null;
+		if (day.equals("today")) return today;
 		if (day.equals("tomorrow")) return today.plusDays(1);
 		try {
 			return LocalDate.parse(day);
 		} catch (DateTimeParseException e) {
-			return today;
+			return null;
 		}
 	}
 

@@ -1,44 +1,39 @@
 extends ../layouts/default
 
 block content
+  //- Banner de destaque (como o banner de campanha do FANZO): compacto, os jogos logo abaixo
   section(class="section-dark relative overflow-hidden")
+    div(class="pointer-events-none absolute inset-0 bg-gradient-to-r from-pitch-950 via-pitch-900 to-pitch-700")
     div(class="pointer-events-none absolute inset-0 bg-stripes")
-    div(class="pointer-events-none absolute -right-20 top-1/2 hidden -translate-y-1/2 text-white/5 lg:block")
-      +symbol('h-[30rem] w-[30rem]')
-    div(class="container-page relative pb-24 pt-12 lg:pb-32 lg:pt-16")
-      p(class="eyebrow text-volt-400") Fortaleza · bares que transmitem jogos
-      h1(class="page-title mt-3 max-w-3xl")
-        | Onde assistir o jogo hoje?
-      p(class="lead mt-4 max-w-xl text-white/70") Escolha o jogo e descubra os bares perto de você que vão transmitir, com telão, som do jogo e clima de estádio.
-      div(class="mt-8 flex flex-wrap gap-3")
-        a(href="#jogos" class="btn-primary")
-          | Ver jogos de hoje
-          +icon('arrow-down', 'h-4 w-4')
-        a(href="/venues" class="btn border border-white/20 text-white hover:border-white")
-          +icon('map-pin', 'h-4 w-4')
-          | Bares perto de mim
+    div(class="pointer-events-none absolute -right-10 top-1/2 hidden -translate-y-1/2 text-volt-400/15 md:block")
+      +symbol('h-80 w-80')
+    div(class="container-page relative flex flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between lg:py-12")
+      div
+        p(class="eyebrow text-volt-400") Fortaleza · bares que transmitem jogos
+        h1(class="hero-title mt-2 max-w-3xl") Onde assistir o jogo
+        p(class="mt-3 max-w-lg text-white/70") Escolha o jogo e veja os bares perto de você que vão passar, com telão e som do jogo.
+      a(href="/venues" class="btn-primary relative shrink-0")
+        +icon('map-pin', 'h-4 w-4')
+        | Bares perto de mim
 
-  section#jogos(class="relative -mt-16 lg:-mt-20")
+  //- Próximos jogos: título centralizado, faixa de dias e a grade sobre o fundo em dois tons
+  section#jogos(class="bg-[linear-gradient(to_bottom,#fff_0,#fff_14rem,rgb(var(--brzn-mist))_14rem)] pb-16 pt-12")
     div(class="container-page")
-      div(class="panel shadow-lift")
-        h2(class="section-title")
-          | Próximos jogos
-          +brandMark
-        div(class="mt-6")
-          +fixturesBoard(panel, selectedSport, selectedDay)
+      h2(class="hero-title text-center text-ink") Próximos jogos
+      div(class="mt-8")
+        +fixturesBoard(panel, selectedSport, selectedDay)
 
-  section(class="section")
+  section(class="section bg-white")
     div(class="container-page")
-      h2(class="section-title")
+      h2(class="section-title text-center")
         | Como funciona
-        +brandMark
-      div(class="mt-8 grid gap-4 md:grid-cols-3")
+      div(class="mx-auto mt-10 grid max-w-5xl gap-8 md:grid-cols-3")
         each step in steps
-          div(class="panel")
-            span(class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-pitch-900 text-volt-400")
-              +icon(step.icon, 'h-5 w-5')
+          div(class="text-center")
+            span(class="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-pitch-900 text-volt-400")
+              +icon(step.icon, 'h-6 w-6')
             p(class="display mt-5 text-3xl")= step.title
-            p(class="mt-2 text-sm text-muted")= step.text
+            p(class="mx-auto mt-2 max-w-xs text-sm text-muted")= step.text
 
   section(class="section-dark relative overflow-hidden")
     div(class="pointer-events-none absolute inset-0 bg-stripes opacity-70")

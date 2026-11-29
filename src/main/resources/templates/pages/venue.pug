@@ -4,26 +4,31 @@ block title
   | #{venue.name}: bar para assistir jogos em #{venue.neighborhood} · BRZN
 
 block content
-  +venueHeader(venue)
-  div(class="bg-white pb-8")
-    +venueGallery(venue)
-  div(class="container-page grid gap-6 py-8 lg:grid-cols-[minmax(0,1fr)_22rem]")
-    div(class="order-2 space-y-6 lg:order-1")
+  //- Duas colunas desde o topo (como o FANZO): conteúdo à esquerda e o card fixo à direita
+  div(class="bg-white")
+    div(class="container-page grid gap-8 pb-10 pt-6 lg:grid-cols-[minmax(0,1fr)_22rem]")
+      div(class="space-y-6")
+        +venueHeader(venue)
+        +venueGallery(venue)
+      div(class="lg:row-span-2")
+        +venueSideCard(venue)
+  div(class="container-page grid gap-8 py-8 lg:grid-cols-[minmax(0,1fr)_22rem]")
+    div(class="space-y-6")
       if venue.description
         +venueSection('Sobre o bar')
           p(class="text-base text-ink/80")= venue.description
       +venueSection('Próximos jogos')
         if venue.upcoming
-          div(class="grid gap-4 sm:grid-cols-2")
+          div(class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3")
             each event in venue.upcoming
               +fixtureCard(event)
         else
           +emptyState('calendar-x', 'Este bar ainda não tem jogos programados.')
       if venue.openingHours
         +venueSection('Horário')
-          dl(class="grid gap-x-8 gap-y-2 sm:grid-cols-2")
+          dl(class="grid gap-x-8 sm:grid-cols-2")
             each line in venue.openingHours
-              div(class="flex justify-between border-b border-line py-2 text-sm")= line
+              div(class="border-b border-line py-2.5 text-sm")= line
       if venue.amenities
         +venueSection('Comodidades')
           div(class="grid grid-cols-2 gap-4 sm:grid-cols-3")
@@ -34,10 +39,8 @@ block content
           div(class="flex flex-wrap gap-2")
             each sport in venue.favouriteSports
               +tag(sport)
-    div(class="order-1 lg:order-2")
-      +venueSideCard(venue)
-  section(class="relative h-80 border-y border-line")
-    div#venue-map(class="h-full w-full" data-origin-lat=venue.latitude data-origin-lng=venue.longitude data-zoom="15")
+  section#venue-location(class="relative h-80 border-y border-line")
+    div#venue-map(class="h-full w-full" data-origin-lat=venue.latitude data-origin-lng=venue.longitude data-zoom="15" data-markers="#venue-location")
     div(class="hidden" data-marker data-slug=venue.slug data-name=venue.name data-lat=venue.latitude data-lng=venue.longitude data-selected)
     div(class="container-page pointer-events-none absolute inset-x-0 top-6")
       div(class="pointer-events-auto inline-block max-w-xs rounded-2xl bg-white p-4 shadow-lift")

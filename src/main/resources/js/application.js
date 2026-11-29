@@ -39,7 +39,7 @@ function renderMap() {
 // hover no card destaca o pino (delegação: vale para cards que chegam depois)
 document.addEventListener("mouseover", (e) => {
   const card = e.target.closest?.("[data-marker]");
-  if (card && venueMap) venueMap.highlight(card.dataset.slug, true);
+  if (card && venueMap && venueMap.scope.contains(card)) venueMap.highlight(card.dataset.slug, true);
 });
 document.addEventListener("mouseout", (e) => {
   const card = e.target.closest?.("[data-marker]");

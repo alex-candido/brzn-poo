@@ -25,6 +25,7 @@ import br.com.brzn.repository.AmenityRepository;
 import br.com.brzn.repository.ScreeningRepository;
 import br.com.brzn.repository.VenueRepository;
 import br.com.brzn.service.support.EventVisibility;
+import br.com.brzn.service.support.MapCovers;
 import br.com.brzn.service.support.Neighborhoods;
 import br.com.brzn.service.support.VenueLabels;
 
@@ -70,12 +71,14 @@ public class VenueService {
 				venue.getInstagram(),
 				handle == null ? null : "https://www.instagram.com/" + handle,
 				place.getNeighborhood(),
+				"/venues?neighborhood=" + Neighborhoods.nearest(place.getLatitude(), place.getLongitude()).slug(),
 				place.getCity(),
 				place.getStreet() + ", " + number + " · " + place.getNeighborhood() + ", " + place.getCity() + "/"
 						+ place.getState(),
 				place.getLatitude(),
 				place.getLongitude(),
 				"https://www.google.com/maps/dir/?api=1&destination=" + place.getLatitude() + "," + place.getLongitude(),
+				MapCovers.around(place.getLatitude(), place.getLongitude()),
 				venue.getAmenities().stream()
 						.sorted(Comparator.comparing(Amenity::getName))
 						.map(a -> new AmenityView(a.getSlug(), a.getName(), VenueLabels.amenityIcon(a.getSlug())))

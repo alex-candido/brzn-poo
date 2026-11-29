@@ -102,11 +102,15 @@ class SearchAndPanelServiceTest {
 	void shouldBuildPanelWithSportTabsAndFallbacks() {
 		var panel = eventService.panel(null, "ontem");
 		assertThat(panel.sports()).extracting(t -> t.name()).containsExactly("Futebol", "MMA", "Fórmula 1", "Basquete");
-		assertThat(panel.selectedSport()).isEqualTo("futebol");
-		assertThat(panel.selectedDay()).isEqualTo("today");
+		// padrão: Destaques, com todos os esportes da semana em ordem de horário
+		assertThat(panel.selectedSport()).isNull();
+		assertThat(panel.selectedDay()).isEqualTo("highlights");
+		assertThat(panel.fixtures()).hasSizeGreaterThan(5)
+				.extracting(f -> f.startsAt()).isSorted();
+		assertThat(panel.fixtures()).extracting(f -> f.sportName()).contains("Futebol", "MMA", "Fórmula 1");
 
 		var f1Today = eventService.panel("f1", "today");
-		assertThat(f1Today.groups()).isEmpty();
+		assertThat(f1Today.fixtures()).isEmpty();
 		assertThat(f1Today.nextDayWithEvents()).isNotNull();
 	}
 }

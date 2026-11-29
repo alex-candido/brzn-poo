@@ -29,7 +29,9 @@ export class VenueMap {
       attributionControl: { compact: true },
     });
     this.map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
-    this.addPins(document.querySelectorAll("[data-marker]"));
+    // de onde vêm os pinos: o bloco indicado em data-markers (página do bar) ou a página toda (busca)
+    this.scope = el.dataset.markers ? document.querySelector(el.dataset.markers) : document;
+    this.addPins(this.scope.querySelectorAll("[data-marker]"));
     this.fit();
     this.bindAreaSearch();
     this.bindRecenter();

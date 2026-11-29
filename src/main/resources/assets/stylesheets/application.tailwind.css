@@ -53,8 +53,10 @@
 
   /* ---------- tipografia ---------- */
   .display { @apply font-display font-extrabold uppercase italic leading-[0.9] tracking-tight; }
-  .page-title { @apply display text-5xl sm:text-6xl lg:text-7xl; }
+  .page-title { @apply display text-5xl sm:text-6xl; }
   .section-title { @apply display text-4xl sm:text-5xl; }
+  .panel-title { @apply display text-3xl sm:text-4xl; }
+  .hero-title { @apply display text-6xl sm:text-7xl lg:text-8xl; }
   .card-title { @apply text-base font-bold leading-snug text-ink; }
   .eyebrow { @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-muted; }
   .lead { @apply text-base text-muted sm:text-lg; }
@@ -104,6 +106,9 @@
   .crest { @apply inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-pitch-900 font-display text-xs font-bold italic text-volt-400 ring-2 ring-white; }
   .crest-lg { @apply crest h-16 w-16 text-xl; }
   .versus { @apply font-display text-xs font-bold uppercase italic text-muted; }
+
+  /* ---------- rolagem horizontal com a borda direita esmaecendo (indica que há mais) ---------- */
+  .fade-x { mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent); }
 
   /* ---------- mapa ---------- */
   .map-frame { @apply relative overflow-hidden rounded-2xl bg-line ring-1 ring-line; }

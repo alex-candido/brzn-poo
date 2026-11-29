@@ -66,3 +66,15 @@ mixin mapPin(state)
         g(transform="translate(24 24) skewX(-12) translate(-24 -24)" fill="none" stroke=markColor)
           rect(x="2.5" y="8.5" width="43" height="31" rx="15.5" stroke-width="5")
           rect(x="17.5" y="21" width="13" height="6" rx="3" fill=markColor stroke="none")
+
+//-
+  Capa de mapa: o mapa real em volta do local (tiles CARTO Light) com o pino no centro, enquanto
+  não há fotos. cover = MapCover (6 tiles 3x2 + deslocamento do ponto). cls define a altura.
+mixin mapCover(cover, cls)
+  div(class=('relative overflow-hidden bg-line ' + cls))
+    div(class="absolute left-1/2 top-1/2 grid w-[768px] grid-cols-3" style=('transform: translate(-' + cover.offsetX + 'px, -' + cover.offsetY + 'px)'))
+      each url in cover.tiles
+        img(src=url alt="" width="256" height="256" loading="lazy" class="block h-64 w-64 max-w-none select-none" draggable="false")
+    span(class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-full")
+      +mapPin('selected')
+    span(class="absolute bottom-1 right-2 text-[9px] text-ink/50") © OpenStreetMap © CARTO

@@ -33,6 +33,14 @@ public final class Neighborhoods {
 		return ALL;
 	}
 
+	/** O bairro da lista mais próximo de um ponto (aproximação plana: as distâncias são curtas). */
+	public static Neighborhood nearest(double latitude, double longitude) {
+		return ALL.stream()
+				.min(java.util.Comparator.comparingDouble(
+						n -> Math.pow(n.latitude() - latitude, 2) + Math.pow(n.longitude() - longitude, 2)))
+				.orElse(CENTER);
+	}
+
 	public static Optional<Neighborhood> find(String slug) {
 		return ALL.stream().filter(n -> n.slug().equals(slug)).findFirst();
 	}
