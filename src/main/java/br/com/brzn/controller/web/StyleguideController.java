@@ -27,14 +27,16 @@ public class StyleguideController {
 			Map.of("name", "live", "hex", "#ff3b30", "cls", "bg-live"));
 
 	private static final List<Map<String, String>> LOGO_VARIANTS = List.of(
-			Map.of("key", "arquibancada", "name", "2 · Arquibancada", "idea", "a escolhida, como está"),
-			Map.of("key", "arq-tres-aneis", "name", "2b · Três anéis", "idea", "mais um anel de arquibancada"),
-			Map.of("key", "arq-aberta", "name", "2c · Arquibancada aberta", "idea", "abertura no anel externo: movimento"),
-			Map.of("key", "arq-gramado", "name", "2d · Gramado cheio", "idea", "um anel e o gramado preenchido"),
-			Map.of("key", "perspectiva", "name", "6 · Perspectiva", "idea", "a escolhida, como está"),
-			Map.of("key", "persp-arquibancada", "name", "6b · Perspectiva + arquibancada", "idea", "híbrida: os anéis em perspectiva"),
-			Map.of("key", "persp-aberta", "name", "6c · Perspectiva aberta", "idea", "abertura no anel: movimento"),
-			Map.of("key", "persp-forte", "name", "6d · Perspectiva forte", "idea", "anel mais grosso, melhor em tamanho pequeno"));
+			Map.of("key", "arquibancada", "name", "2 · Arquibancada", "idea", "favorita (referência)"),
+			Map.of("key", "perspectiva", "name", "6 · Perspectiva", "idea", "favorita (referência)"),
+			Map.of("key", "fachada", "name", "15 · Fachada", "idea", "a cobertura e os arcos de entrada"),
+			Map.of("key", "refletor", "name", "16 · Refletor", "idea", "a torre de luz do estádio"),
+			Map.of("key", "planta", "name", "17 · Planta", "idea", "o campo visto de cima"),
+			Map.of("key", "degraus", "name", "18 · Degraus", "idea", "o corte da arquibancada"),
+			Map.of("key", "ola", "name", "19 · Ola", "idea", "a onda da torcida"),
+			Map.of("key", "tunel", "name", "20 · Túnel", "idea", "a entrada em campo, com a luz do gramado"),
+			Map.of("key", "coliseu", "name", "21 · Coliseu", "idea", "o estádio visto de lado"),
+			Map.of("key", "cobertura", "name", "22 · Cobertura", "idea", "o teto moderno sobre o gramado"));
 
 	private final EventService eventService;
 
