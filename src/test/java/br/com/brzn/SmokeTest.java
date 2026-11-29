@@ -12,6 +12,7 @@ import org.springframework.test.web.servlet.MockMvc;
 
 
 @SpringBootTest
+@org.springframework.context.annotation.Import(br.com.brzn.support.CleanDatabaseConfig.class)
 @AutoConfigureMockMvc
 class SmokeTest {
 

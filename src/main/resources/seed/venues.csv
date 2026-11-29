@@ -1,0 +1,10 @@
+# amenities: slugs da migration V7 separados por "|"
+organization;slug;name;type;street;number;neighborhood;postal_code;latitude;longitude;phone;instagram;amenities;description
+arena-group;arena-sports-bar;Arena Sports Bar;SPORTS_BAR;Av. Dom Luís;1200;Aldeota;60160230;-3.7360;-38.4975;(85) 3000-1001;@arenasportsbar;big_screen|multiple_screens|game_sound|wifi|food|air_conditioning;Oito telões, som do jogo em todas as áreas e chopp gelado.
+arena-group;octogono-bar;Octógono Bar;BAR;Rua Carlos Vasconcelos;850;Aldeota;60115170;-3.7380;-38.4995;(85) 3000-1002;@octogonobar;big_screen|game_sound|wifi;O bar das lutas: todo card do UFC no telão.
+arena-group;meireles-pub;Meireles Pub;PUB;Av. Beira Mar;2500;Meireles;60165121;-3.7262;-38.4927;(85) 3000-1003;@meirelespub;big_screen|outdoor_area|wifi|food;Pub de frente para o mar, com telão na área externa.
+botecos-de-fortaleza;boteco-da-varjota;Boteco da Varjota;BAR;Rua Frederico Borges;400;Varjota;60175040;-3.7340;-38.4875;(85) 3000-2001;@botecodavarjota;outdoor_area|food|pet_friendly;Boteco raiz, petiscos e o jogo na TV.
+botecos-de-fortaleza;bar-do-ze;Bar do Zé;BAR;Av. da Universidade;2100;Benfica;60020180;-3.7400;-38.5390;(85) 3000-2002;@bardoze;multiple_screens|outdoor_area|pet_friendly;Tradicional do Benfica, ponto de encontro da torcida.
+botecos-de-fortaleza;cervejaria-benfica;Cervejaria Benfica;BREWERY;Rua Marechal Deodoro;300;Benfica;60020060;-3.7415;-38.5370;(85) 3000-2003;@cervejariabenfica;big_screen|food|parking;Cervejas artesanais e as corridas de F1.
+cantinas-iracema;cantina-iracema;Cantina Iracema;RESTAURANT;Rua dos Tabajaras;150;Praia de Iracema;60060510;-3.7205;-38.5160;(85) 3000-3001;@cantinairacema;food|wifi|air_conditioning|accessible;Massas, pizzas e os jogos grandes no salão.
+cantinas-iracema;restaurante-do-centro;Restaurante do Centro;RESTAURANT;Rua Guilherme Rocha;100;Centro;60030140;-3.7275;-38.5270;(85) 3000-3002;@restaurantedocentro;food|accessible;Almoço executivo com TV ligada no noticiário esportivo.

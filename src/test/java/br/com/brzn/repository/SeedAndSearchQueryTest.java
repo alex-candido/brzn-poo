@@ -14,6 +14,7 @@ import br.com.brzn.repository.VenueRepository.VenueDistance;
 
 /** Migrations + entidades + seed + a busca por distância no PostGIS. */
 @SpringBootTest
+@org.springframework.context.annotation.Import(br.com.brzn.support.CleanDatabaseConfig.class)
 @Transactional
 class SeedAndSearchQueryTest {
 
@@ -59,7 +60,7 @@ class SeedAndSearchQueryTest {
 	void shouldBuildDisplayTitleFromCompetitorsOrTitle() {
 		assertThat(events.findByCode(event("fortaleza-x-ceara").getCode()).orElseThrow().getDisplayTitle())
 				.isEqualTo("Fortaleza x Ceará");
-		assertThat(events.findByCode(event("ufc-320-pereira-x-ankalaev").getCode()).orElseThrow().getChannels())
+		assertThat(events.findByCode(event("ufc-320").getCode()).orElseThrow().getChannels())
 				.hasSize(2);
 	}
 }

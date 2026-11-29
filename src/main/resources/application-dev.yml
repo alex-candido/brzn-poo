@@ -1,0 +1,10 @@
+# Perfil de desenvolvimento (serviço "dev" do compose): templates Pug lidos do código montado,
+# sem cache, para editar e ver na hora.
+spring:
+  pug4j:
+    cache: false
+    prefix: file:/app/src/main/resources/templates/
+
+logging:
+  level:
+    br.com.brzn: DEBUG

@@ -1,0 +1,7 @@
+slug;name;type
+globo;Globo;OPEN_TV
+premiere;Premiere;PAY_TV
+sportv;SporTV;PAY_TV
+band;Band;OPEN_TV
+prime-video;Prime Video;STREAMING
+ufc-fight-pass;UFC Fight Pass;STREAMING

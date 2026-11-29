@@ -1,9 +1,14 @@
-# Ambiente completo do BRZN POO. Uso: docker compose up --build
+# Ambiente completo do BRZN POO.
+# Configuração no .env (copie de .env.example), lido automaticamente pelo Docker Compose.
+# Uso: docker compose up --build
 name: brzn-poo
 
-x-db-env: &db-env
-  BRZN_DB_USER: brzn
-  BRZN_DB_PASSWORD: brzn
+x-app-env: &app-env
+  BRZN_DB_URL: ${BRZN_DB_URL:?defina BRZN_DB_URL no .env}
+  BRZN_DB_USER: ${BRZN_DB_USER:?defina BRZN_DB_USER no .env}
+  BRZN_DB_PASSWORD: ${BRZN_DB_PASSWORD:?defina BRZN_DB_PASSWORD no .env}
+  BRZN_SEED_ENABLED: ${BRZN_SEED_ENABLED:?defina BRZN_SEED_ENABLED no .env}
+  BRZN_SEARCH_DEFAULT_NEIGHBORHOOD: ${BRZN_SEARCH_DEFAULT_NEIGHBORHOOD:?defina BRZN_SEARCH_DEFAULT_NEIGHBORHOOD no .env}
 
 x-maven: &maven
   image: maven:3-eclipse-temurin-25
@@ -21,14 +26,14 @@ services:
   db:
     image: postgis/postgis:16-3.5
     environment:
-      POSTGRES_DB: brzn
-      POSTGRES_USER: brzn
-      POSTGRES_PASSWORD: brzn
+      POSTGRES_DB: ${BRZN_DB_NAME:?defina BRZN_DB_NAME no .env}
+      POSTGRES_USER: ${BRZN_DB_USER:?defina BRZN_DB_USER no .env}
+      POSTGRES_PASSWORD: ${BRZN_DB_PASSWORD:?defina BRZN_DB_PASSWORD no .env}
     volumes:
       - db-data:/var/lib/postgresql/data
       - ./docker/db/init-test-db.sql:/docker-entrypoint-initdb.d/init-test-db.sql:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U brzn -d brzn"]
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
       timeout: 3s
       retries: 20
@@ -37,10 +42,9 @@ services:
   app:
     build: .
     environment:
-      <<: *db-env
-      BRZN_DB_URL: jdbc:postgresql://db:5432/brzn
+      <<: *app-env
     ports:
-      - "8080:8080"
+      - "${BRZN_APP_PORT:-8080}:8080"
     depends_on:
       db:
         condition: service_healthy
@@ -49,20 +53,20 @@ services:
   dev:
     <<: *maven
     environment:
-      <<: *db-env
-      BRZN_DB_URL: jdbc:postgresql://db:5432/brzn
+      <<: *app-env
       MAVEN_CONFIG: /var/maven/.m2
       MAVEN_OPTS: -Duser.home=/var/maven
     ports:
-      - "8080:8080"
+      - "${BRZN_APP_PORT:-8080}:8080"
     command: mvn -B spring-boot:run -Dspring-boot.run.profiles=dev
 
-  # Testes: docker compose run --rm test
+  # Testes: docker compose run --rm test (base separada brzn_test; brzn.* em src/test/resources)
   test:
     <<: *maven
     environment:
-      <<: *db-env
       BRZN_DB_URL: jdbc:postgresql://db:5432/brzn_test
+      BRZN_DB_USER: ${BRZN_DB_USER:?defina BRZN_DB_USER no .env}
+      BRZN_DB_PASSWORD: ${BRZN_DB_PASSWORD:?defina BRZN_DB_PASSWORD no .env}
       MAVEN_CONFIG: /var/maven/.m2
       MAVEN_OPTS: -Duser.home=/var/maven
     command: mvn -B verify

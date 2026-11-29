@@ -1,0 +1,10 @@
+# starts_in_hours: horas a partir do momento em que a aplicação sobe (negativo = já começou)
+# home/away (futebol) ou title (UFC, F1); channels separados por "|"
+competition;slug;home;away;title;season;round;starts_in_hours;status;channels
+brasileirao-serie-a;fortaleza-x-ceara;fortaleza;ceara;;2026;38ª rodada;2;SCHEDULED;globo|premiere
+brasileirao-serie-a;sao-paulo-x-gremio;sao-paulo;gremio;;2026;38ª rodada;-1;LIVE;premiere
+brasileirao-serie-a;flamengo-x-palmeiras;flamengo;palmeiras;;2026;38ª rodada;24;SCHEDULED;globo|premiere
+copa-do-brasil;ceara-x-corinthians;ceara;corinthians;;2026;Final;48;SCHEDULED;prime-video|sportv
+ufc;ufc-320;;;UFC 320: Pereira x Ankalaev;2026;;72;SCHEDULED;band|ufc-fight-pass
+brasileirao-serie-a;fortaleza-x-bahia;fortaleza;bahia;;2027;1ª rodada;96;SCHEDULED;premiere
+formula-1;gp-de-sao-paulo;;;GP de São Paulo;2026;;120;SCHEDULED;band

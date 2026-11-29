@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: brzn-poo
+  # Toda configuração vem de variáveis de ambiente (lista em .env.example). As do banco são
+  # conferidas pelo próprio Spring (sem URL, a aplicação não sobe); as brzn.* por config/BrznProperties.
+  datasource:
+    url: ${BRZN_DB_URL:}
+    username: ${BRZN_DB_USER:}
+    password: ${BRZN_DB_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  flyway:
+    locations: classpath:db/migration
+  messages:
+    basename: messages
+    encoding: UTF-8
+    fallback-to-system-locale: false
+  web:
+    # Idioma das mensagens (pt-BR)
+    locale: pt_BR
+    locale-resolver: fixed
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+
+brzn:
+  seed:
+    enabled: ${BRZN_SEED_ENABLED:}
+  search:
+    default-neighborhood: ${BRZN_SEARCH_DEFAULT_NEIGHBORHOOD:}
