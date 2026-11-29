@@ -11,7 +11,12 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
   // composables da API ficam em composables/api/ (convenção do BRZN): auto-import também nessa pasta
   imports: { dirs: ['composables/api'] },
-  vite: { plugins: [tailwindcss()] },
+  vite: {
+    plugins: [tailwindcss()],
+    // o MapLibre 6 carrega o próprio worker (maplibre-gl-worker.mjs) ao lado do módulo:
+    // o pré-empacotamento do Vite separa os dois e o worker não carrega
+    optimizeDeps: { exclude: ['maplibre-gl'] },
+  },
   shadcn: { prefix: '', componentDir: './app/components/ui' },
   routeRules: {
     '/api/**': { proxy: `${apiUrl}/api/**` },

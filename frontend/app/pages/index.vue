@@ -25,14 +25,7 @@ const { data: panel, pending } = await useAsyncData('panel', () => fetchPanel({ 
 <template>
   <div>
     <HomeBanner />
-    <section class="bg-[linear-gradient(to_bottom,#fff_0,#fff_14rem,var(--color-mist)_14rem)] pt-12 pb-16">
-      <div class="container-page">
-        <h2 class="hero-title text-center text-ink">Próximos jogos</h2>
-        <div class="mt-8">
-          <FixturesBoard v-model:day="day" v-model:sport="sport" :panel="panel" :pending="pending" />
-        </div>
-      </div>
-    </section>
+    <HomeFixtures v-model:day="day" v-model:sport="sport" :panel="panel" :pending="pending" />
     <HomeHowItWorks />
     <HomeVenueCta />
   </div>

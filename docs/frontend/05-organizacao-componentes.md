@@ -29,3 +29,16 @@ Mesmo padrão da **área de treinamento do saruman** (`components/training-area/
 | `useVenues` | `GET /api/v1/venues` (busca paginada) e `GET /api/v1/search-options` |
 | `useVenue` | `GET /api/v1/venues/{slug}` |
 | `useSite` | `GET /api/v1/navigation` e `GET /api/v1/search` |
+
+## Páginas só instanciam componentes
+O `<template>` de uma página **não tem markup próprio** (seções, títulos, grids): só a lista de componentes de seção, com as props e os `v-model`. O `<script setup>` da página cuida da rota, do SEO e da busca de dados. Exemplo (`pages/index.vue`):
+```vue
+<template>
+  <div>
+    <HomeBanner />
+    <HomeFixtures v-model:day="day" v-model:sport="sport" :panel="panel" :pending="pending" />
+    <HomeHowItWorks />
+    <HomeVenueCta />
+  </div>
+</template>
+```
