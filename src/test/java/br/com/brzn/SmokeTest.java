@@ -24,7 +24,7 @@ class SmokeTest {
 		mvc.perform(get("/"))
 				.andExpect(status().isOk())
 				.andExpect(content().contentType("text/html;charset=UTF-8"))
-				.andExpect(content().string(org.hamcrest.Matchers.containsString("<h1>BRZN</h1>")));
+				.andExpect(content().string(org.hamcrest.Matchers.containsString("Onde assistir o jogo hoje?")));
 	}
 
 	@Test

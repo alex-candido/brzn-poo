@@ -1,0 +1,48 @@
+doctype html
+html(lang="pt-BR")
+  head
+    meta(charset="utf-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1")
+    title
+      block title
+        | BRZN · Onde assistir o jogo em Fortaleza
+    meta(name="description" content="Descubra os bares de Fortaleza que vão transmitir o jogo do seu time.")
+    script(src="https://cdn.tailwindcss.com/3.4.16")
+    script.
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: { 50: '#ecfdf5', 100: '#d1fae5', 500: '#10b981', 600: '#059669', 700: '#047857', 900: '#064e3b' },
+              pitch: { 900: '#0b1f17', 800: '#123326' }
+            },
+            fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+          }
+        }
+      }
+    link(rel="preconnect" href="https://fonts.googleapis.com")
+    link(rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap")
+    link(rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css")
+    script(src="https://unpkg.com/htmx.org@2.0.4" defer)
+    script(src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer)
+    script(src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer)
+    script(src="/js/app.js" defer)
+  body(class="min-h-screen bg-slate-50 text-slate-900 font-sans antialiased flex flex-col")
+    header(class="bg-pitch-900 text-white sticky top-0 z-30 shadow-sm")
+      div(class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between")
+        a(href="/" class="flex items-center gap-2 font-extrabold text-xl tracking-tight")
+          span(class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand-500 text-pitch-900")
+            i(data-lucide="tv" class="h-5 w-5")
+          | BRZN
+        nav(class="flex items-center gap-1 text-sm font-medium")
+          a(href="/" class=(nav == 'events' ? 'px-3 py-2 rounded-lg bg-white/10' : 'px-3 py-2 rounded-lg text-white/80 hover:bg-white/10')) Jogos
+          a(href="/venues" class=(nav == 'venues' ? 'px-3 py-2 rounded-lg bg-white/10' : 'px-3 py-2 rounded-lg text-white/80 hover:bg-white/10')) Bares
+    main(class="flex-1")
+      block content
+    footer(class="border-t border-slate-200 bg-white")
+      div(class="max-w-6xl mx-auto px-4 py-6 text-xs text-slate-500 flex flex-col sm:flex-row gap-2 sm:justify-between")
+        span BRZN POO · trabalho final de Programação Orientada a Objetos (SMD0017)
+        span
+          | Locais: &copy;&nbsp;
+          a(href="https://www.openstreetmap.org/copyright" class="underline" target="_blank" rel="noopener") colaboradores do OpenStreetMap
+          | . Programação de jogos fictícia, só para demonstração.

@@ -1,7 +1,26 @@
-doctype html
-html(lang="pt-BR")
-  head
-    meta(charset="utf-8")
-    title BRZN
-  body
-    h1 BRZN
+extends ../layouts/default
+
+block content
+  section(class="bg-pitch-900 text-white")
+    div(class="max-w-6xl mx-auto px-4 pt-10 pb-14")
+      p(class="text-sm font-semibold uppercase tracking-widest text-brand-500") Fortaleza
+      h1(class="mt-2 max-w-2xl text-3xl font-extrabold leading-tight sm:text-4xl") Onde assistir o jogo hoje?
+      p(class="mt-3 max-w-xl text-white/70") Escolha o jogo e descubra os bares perto de você que vão transmitir, com telão, som do jogo e clima de estádio.
+  section(class="max-w-6xl mx-auto px-4 -mt-8")
+    div(class="rounded-3xl bg-white p-4 shadow-lg ring-1 ring-slate-200 sm:p-6")
+      include ../fragments/event-panel
+  section(class="max-w-6xl mx-auto px-4 py-14")
+    h2(class="text-xl font-bold") Como funciona
+    div(class="mt-6 grid gap-4 sm:grid-cols-3")
+      div(class="rounded-2xl bg-white p-5 ring-1 ring-slate-200")
+        i(data-lucide="calendar-search" class="h-6 w-6 text-brand-600")
+        h3(class="mt-3 font-semibold") 1. Escolha o jogo
+        p(class="mt-1 text-sm text-slate-600") Futebol, MMA, Fórmula 1 e basquete, com o canal de cada transmissão.
+      div(class="rounded-2xl bg-white p-5 ring-1 ring-slate-200")
+        i(data-lucide="map-pinned" class="h-6 w-6 text-brand-600")
+        h3(class="mt-3 font-semibold") 2. Ache um bar
+        p(class="mt-1 text-sm text-slate-600") Veja quem vai passar o jogo, do mais perto ao mais longe, com telão e área externa.
+      div(class="rounded-2xl bg-white p-5 ring-1 ring-slate-200")
+        i(data-lucide="party-popper" class="h-6 w-6 text-brand-600")
+        h3(class="mt-3 font-semibold") 3. Vá torcer
+        p(class="mt-1 text-sm text-slate-600") Confira endereço, horário e comodidades na página do bar e chame a galera.

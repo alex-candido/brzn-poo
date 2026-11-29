@@ -1,0 +1,21 @@
+//- Filtros + lista + mapa. A página inclui este fragmento; com HX-Request o controller devolve só ele.
+include ../components/badge
+include ../components/fixture
+include ../components/venue-card
+include ../components/search-filters
+div#search
+  +searchFilters(filters)
+  div#venue-results(class="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]")
+    div
+      p(class="mb-3 text-sm text-slate-600")
+        strong(class="text-slate-900") #{search.count} #{search.count == 1 ? 'local' : 'locais'}
+        |  perto de #{search.originLabel}, do mais perto ao mais longe
+      if search.count == 0
+        div(class="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500")
+          | Nenhum local encontrado com esses filtros.
+      else
+        div(class="grid gap-3")
+          each venue in search.venues
+            +venueCard(venue)
+    div(class="lg:sticky lg:top-20 h-80 lg:h-[calc(100vh-7rem)] overflow-hidden rounded-2xl border border-slate-200 bg-slate-200")
+      div#venue-map(class="h-full w-full" data-origin-lat=search.originLatitude data-origin-lng=search.originLongitude)
